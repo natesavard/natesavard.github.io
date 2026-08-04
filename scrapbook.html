@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Scrapbook // Nate's World</title>
+  <link rel="stylesheet" href="site-flow.css" />
+  <style>
+    :root {
+      --bg: #040507;
+      --panel: rgba(8, 11, 16, 0.84);
+      --gold: #ffd86b;
+      --blue: #8ed6ff;
+      --text: #f5efdf;
+      --muted: #b7bfd0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 14% 14%, rgba(255, 216, 107, 0.08), transparent 18%),
+        radial-gradient(circle at 82% 18%, rgba(142, 214, 255, 0.08), transparent 22%),
+        linear-gradient(180deg, rgba(4, 5, 7, 0.98), rgba(2, 2, 3, 1));
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 2px,
+          transparent 4px
+        );
+      opacity: 0.16;
+      mix-blend-mode: screen;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+      padding: 28px 0 96px;
+    }
+
+    .empty-card {
+      border: 1px solid rgba(255, 216, 107, 0.16);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 216, 107, 0.08), transparent 24%),
+        linear-gradient(180deg, var(--panel), rgba(4, 5, 9, 0.94));
+      box-shadow: 0 20px 64px rgba(0, 0, 0, 0.42);
+    }
+
+    .system-kicker,
+    .scrap-collection,
+    .lightbox-kicker,
+    .lightbox-date {
+      font-family: "Courier New", monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .scrapbook-wall {
+      columns: 4 250px;
+      column-gap: 0;
+      line-height: 0;
+    }
+
+    .scrap-card {
+      display: inline-block;
+      width: 100%;
+      margin: 0;
+      break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .empty-card {
+      display: inline-block;
+      width: 100%;
+      margin: 0;
+      break-inside: avoid;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scrap-media {
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      line-height: 0;
+    }
+
+    .scrap-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+      transition: filter 0.28s ease;
+    }
+
+    .scrap-card:hover .scrap-media img {
+      filter: saturate(1.04) brightness(1.03);
+    }
+
+    .scrap-meta {
+      display: none;
+    }
+
+    .scrap-collection {
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    .scrap-title {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #fff0cb;
+    }
+
+    .scrap-note {
+      margin: 0;
+      color: #dbd3c6;
+      line-height: 1.72;
+      font-size: 13px;
+    }
+
+    .empty-card {
+      padding: 28px 24px;
+    }
+
+    .empty-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: #fff0cb;
+    }
+
+    .empty-card p {
+      margin: 0;
+      color: #dbd3c6;
+      line-height: 1.78;
+    }
+
+    .scrap-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 12000;
+      display: grid;
+      place-items: stretch;
+      padding: 0;
+      background:
+        radial-gradient(circle at center, rgba(214, 168, 79, 0.12), transparent 28%),
+        linear-gradient(180deg, rgba(2, 2, 3, 0.82), rgba(0, 0, 0, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .scrap-lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      padding: 28px 88px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      z-index: 5;
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255, 216, 107, 0.2);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.34);
+      color: var(--text);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: 0.24s ease;
+    }
+
+    .lightbox-close:hover {
+      transform: scale(1.05);
+      border-color: rgba(255, 216, 107, 0.4);
+      background: rgba(255, 216, 107, 0.12);
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      z-index: 5;
+      width: 58px;
+      height: 58px;
+      border: 1px solid rgba(255, 216, 107, 0.18);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.34);
+      color: #fff2d0;
+      font-size: 36px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transform: translateY(-50%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: 0.24s ease;
+    }
+
+    .lightbox-nav:hover:not(:disabled) {
+      transform: translateY(-50%) scale(1.04);
+      border-color: rgba(255, 216, 107, 0.34);
+      background: rgba(255, 216, 107, 0.12);
+    }
+
+    .lightbox-nav:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .lightbox-prev {
+      left: 22px;
+    }
+
+    .lightbox-next {
+      right: 22px;
+    }
+
+    .lightbox-count {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      z-index: 5;
+      transform: translateX(-50%);
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 216, 107, 0.14);
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      color: #f6eddd;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .lightbox-kicker {
+      display: none;
+    }
+
+    .lightbox-grid {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-items: center;
+      gap: 18px;
+    }
+
+    .lightbox-media {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .lightbox-media img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(94vw, 1680px);
+      max-height: calc(100vh - 182px);
+      object-fit: contain;
+      border-radius: 20px;
+      box-shadow:
+        0 28px 90px rgba(0, 0, 0, 0.44),
+        0 0 34px rgba(255, 255, 255, 0.04);
+    }
+
+    .lightbox-copy {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      justify-items: center;
+      width: min(860px, calc(100vw - 44px));
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 216, 107, 0.1);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.16));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+      line-height: 1;
+      text-transform: uppercase;
+      color: #fff2d0;
+    }
+
+    .lightbox-note {
+      margin: 0;
+      color: #e1dacd;
+      line-height: 1.66;
+      font-size: 14px;
+      max-width: 720px;
+    }
+
+    .lightbox-chip {
+      display: inline-flex;
+      width: fit-content;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 216, 107, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 216, 107, 0.08);
+      color: #f8efdc;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    body.scrapbook-page .corner-signature {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 2302;
+      width: clamp(118px, 11vw, 188px);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: auto;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: opacity 1.8s ease 0.45s, transform 1.8s ease 0.45s;
+    }
+
+    body.scrapbook-page .corner-signature img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    body.scrapbook-page .corner-signature-base {
+      filter:
+        grayscale(1)
+        invert(1)
+        brightness(1.08)
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.08));
+    }
+
+    body.scrapbook-page .corner-signature-pass {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      clip-path: inset(0 100% 0 0);
+      mix-blend-mode: screen;
+      filter:
+        grayscale(1)
+        invert(1)
+        brightness(1.38)
+        contrast(1.06)
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.22))
+        drop-shadow(0 0 28px rgba(255, 255, 255, 0.12));
+      transform: translateX(-1px) scale(1.01);
+      transform-origin: left center;
+    }
+
+    body.scrapbook-page.scrapbook-entered .corner-signature {
+      opacity: 0.54;
+      transform: translateY(0);
+      animation: cornerSignaturePulse 8.8s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes cornerSignaturePulse {
+      0%, 100% {
+        opacity: 0.22;
+      }
+
+      50% {
+        opacity: 0.72;
+      }
+    }
+
+    @keyframes cornerSignatureTone {
+      0%, 100% {
+        filter:
+          grayscale(1)
+          invert(0.12)
+          brightness(0.46)
+          contrast(1.04)
+          drop-shadow(0 0 8px rgba(255, 255, 255, 0));
+      }
+
+      50% {
+        filter:
+          grayscale(1)
+          invert(1)
+          brightness(1.12)
+          contrast(1.02)
+          drop-shadow(0 0 12px rgba(255, 255, 255, 0.12));
+      }
+    }
+
+    body.scrapbook-page.scrapbook-entered .corner-signature-base {
+      animation: cornerSignatureTone 8.8s ease-in-out 1.1s infinite;
+    }
+
+    @keyframes cornerSignatureWriteOn {
+      0%, 46% {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(-2px) scale(1.01);
+      }
+
+      49% {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+        transform: translateX(-2px) scale(1.01);
+      }
+
+      54% {
+        opacity: 0.84;
+        clip-path: inset(0 74% 0 0);
+        transform: translateX(-1px) scale(1.01);
+      }
+
+      61% {
+        opacity: 0.96;
+        clip-path: inset(0 34% 0 0);
+        transform: translateX(0) scale(1.005);
+      }
+
+      68% {
+        opacity: 0.9;
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0) scale(1);
+      }
+
+      73% {
+        opacity: 0;
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    body.scrapbook-page.scrapbook-entered .corner-signature-pass {
+      animation: cornerSignatureWriteOn 17.6s cubic-bezier(.2,.72,.18,1) 1.4s infinite;
+    }
+
+    body.scrapbook-page.is-transitioning-originals .corner-signature {
+      z-index: 12020;
+      opacity: 1;
+      transform: translate(calc(50vw - 50% - 20px), calc(38vh - 18px)) scale(4.2);
+      transition:
+        transform 0.82s cubic-bezier(.18,.8,.18,1),
+        opacity 0.72s ease,
+        filter 0.72s ease;
+      animation: none;
+    }
+
+    body.scrapbook-page.is-transitioning-originals .corner-signature-base,
+    body.scrapbook-page.is-transitioning-originals .corner-signature-pass {
+      animation: none !important;
+    }
+
+    body.scrapbook-page.is-transitioning-originals .corner-signature-base {
+      filter:
+        grayscale(1)
+        invert(1)
+        brightness(1.18)
+        contrast(1.02)
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.24))
+        drop-shadow(0 0 42px rgba(255, 255, 255, 0.12));
+    }
+
+    body.scrapbook-page.is-transitioning-originals .corner-signature-pass {
+      opacity: 0.92;
+      clip-path: inset(0 0 0 0);
+    }
+
+    body.scrapbook-page.is-transitioning-originals .page,
+    body.scrapbook-page.is-transitioning-originals .shop-utility,
+    body.scrapbook-page.is-transitioning-originals .siteflow-shell,
+    body.scrapbook-page.is-transitioning-originals .siteflow-chat,
+    body.scrapbook-page.is-transitioning-originals .siteflow-pager,
+    body.scrapbook-page.is-transitioning-originals .siteflow-fragment {
+      opacity: 0;
+      transform: translateY(8px) scale(0.988);
+      transition: opacity 0.42s ease, transform 0.58s ease;
+      pointer-events: none;
+    }
+
+    body.scrapbook-page .shop-utility {
+      position: fixed;
+      top: 10px;
+      right: 24px;
+      z-index: 2305;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid rgba(215, 171, 82, 0.16);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(18, 12, 7, 0.94), rgba(8, 6, 4, 0.82));
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.24),
+        inset 0 0 0 1px rgba(255, 245, 226, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    body.scrapbook-page .shop-utility-kicker {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(229, 211, 183, 0.62);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      padding-right: 2px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    body.scrapbook-page .shop-utility-kicker:hover {
+      color: #f6eddd;
+      transform: translateY(-1px);
+    }
+
+    body.scrapbook-page .shop-utility-link {
+      appearance: none;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: #cfbb98;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.01);
+      font-family: inherit;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    body.scrapbook-page .shop-utility-link:hover {
+      color: #fff2dc;
+      border-color: rgba(215, 171, 82, 0.28);
+      background: rgba(215, 171, 82, 0.11);
+      transform: translateY(-1px);
+    }
+
+    body.scrapbook-page .shop-utility-link.is-primary {
+      color: #f6eddd;
+      border-color: rgba(215, 171, 82, 0.18);
+      background: linear-gradient(180deg, rgba(214, 168, 79, 0.18), rgba(214, 168, 79, 0.08));
+    }
+
+    body.scrapbook-page .shop-cart-count {
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      margin-left: 6px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(215, 171, 82, 0.18);
+      color: #f6eddd;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+
+    body.scrapbook-page .shop-utility-link.is-bumped {
+      animation: utilityCartPulse 0.42s ease;
+    }
+
+    @keyframes utilityCartPulse {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      40% {
+        transform: translateY(-1px) scale(1.05);
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .scrapbook-cart-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 11000;
+      pointer-events: none;
+    }
+
+    .scrapbook-cart-shell.is-open {
+      pointer-events: auto;
+    }
+
+    .scrapbook-cart-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .scrapbook-cart-shell.is-open .scrapbook-cart-backdrop {
+      opacity: 1;
+    }
+
+    .scrapbook-cart-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100%;
+      padding: 22px 20px 30px;
+      background:
+        linear-gradient(180deg, rgba(10, 6, 4, 0.96), rgba(0, 0, 0, 0.98)),
+        rgba(0, 0, 0, 0.94);
+      border-left: 1px solid rgba(215, 171, 82, 0.14);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.42);
+      transform: translateX(100%);
+      opacity: 0;
+      overflow-y: auto;
+      transition: transform 0.45s cubic-bezier(.16,.9,.2,1), opacity 0.45s ease;
+    }
+
+    .scrapbook-cart-shell.is-open .scrapbook-cart-drawer {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .scrapbook-cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .scrapbook-cart-title {
+      margin: 8px 0 0;
+      color: #f6e8d0;
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .scrapbook-cart-close {
+      border: 1px solid rgba(215, 171, 82, 0.14);
+      background: rgba(255, 255, 255, 0.02);
+      color: #f6e8d0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .scrapbook-cart-close:hover {
+      transform: translateY(-1px);
+      border-color: rgba(215, 171, 82, 0.28);
+      background: rgba(215, 171, 82, 0.12);
+    }
+
+    .scrapbook-cart-items {
+      display: grid;
+      gap: 14px;
+    }
+
+    .scrapbook-cart-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid rgba(215, 171, 82, 0.12);
+    }
+
+    .scrapbook-cart-item-image {
+      display: grid;
+      place-items: center;
+      min-height: 110px;
+      background: radial-gradient(circle at center, rgba(215, 171, 82, 0.1), transparent 68%);
+    }
+
+    .scrapbook-cart-item-image img {
+      max-width: 100%;
+      max-height: 108px;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.4))
+        drop-shadow(0 0 14px rgba(215, 171, 82, 0.1));
+    }
+
+    .scrapbook-cart-item-name,
+    .scrapbook-cart-item-meta,
+    .scrapbook-cart-empty,
+    .scrapbook-cart-field label,
+    .scrapbook-cart-summary {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+    }
+
+    .scrapbook-cart-item-name {
+      color: #f6e8d0;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      line-height: 1.6;
+    }
+
+    .scrapbook-cart-item-meta {
+      margin-top: 6px;
+      color: rgba(215, 171, 82, 0.76);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      line-height: 1.9;
+    }
+
+    .scrapbook-cart-item-idea {
+      margin-top: 8px;
+      color: rgba(246, 230, 202, 0.76);
+      font-size: 0.76rem;
+      line-height: 1.65;
+      text-transform: none;
+      letter-spacing: 0.01em;
+    }
+
+    .scrapbook-cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scrapbook-cart-item-actions button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: rgba(246, 230, 202, 0.78);
+      font-family: "Courier New", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .scrapbook-cart-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(215, 171, 82, 0.12);
+    }
+
+    .scrapbook-cart-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .scrapbook-cart-field label {
+      color: rgba(215, 171, 82, 0.7);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+    }
+
+    .scrapbook-cart-field input,
+    .scrapbook-cart-field textarea {
+      width: 100%;
+      border: 1px solid rgba(215, 171, 82, 0.14);
+      background: rgba(10, 6, 4, 0.7);
+      color: #f6e8d0;
+      font-family: "Courier New", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 12px 12px;
+      resize: vertical;
+    }
+
+    .scrapbook-cart-summary {
+      margin-top: 10px;
+      color: rgba(246, 230, 202, 0.82);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      line-height: 1.8;
+    }
+
+    .scrapbook-cart-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .scrapbook-cart-action {
+      flex: 1 1 140px;
+      min-height: 42px;
+      border: 1px solid rgba(215, 171, 82, 0.16);
+      background: rgba(255, 255, 255, 0.02);
+      color: #f6e8d0;
+      font-family: "Courier New", monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .scrapbook-cart-action:hover {
+      transform: translateY(-1px);
+      border-color: rgba(215, 171, 82, 0.28);
+      background: rgba(215, 171, 82, 0.12);
+    }
+
+    .scrapbook-cart-action.is-primary {
+      background: linear-gradient(180deg, rgba(214, 168, 79, 0.18), rgba(214, 168, 79, 0.08));
+    }
+
+    .scrapbook-cart-empty {
+      color: rgba(246, 230, 202, 0.7);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      line-height: 1.9;
+      padding: 6px 0 4px;
+    }
+
+    @media (max-width: 980px) {
+      .lightbox-panel {
+        padding: 24px 68px 26px;
+      }
+
+      .lightbox-media img {
+        max-height: calc(100vh - 198px);
+      }
+
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 16px, 100%);
+        padding-top: 18px;
+      }
+
+      .empty-card,
+      .lightbox-panel {
+        border-radius: 22px;
+      }
+
+      .lightbox-panel {
+        padding: 18px 14px 22px;
+      }
+
+      .lightbox-close {
+        top: 14px;
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 22px;
+      }
+
+      .lightbox-nav {
+        width: 48px;
+        height: 48px;
+        font-size: 30px;
+      }
+
+      .lightbox-prev {
+        left: 10px;
+      }
+
+      .lightbox-next {
+        right: 10px;
+      }
+
+      .lightbox-count {
+        top: 16px;
+        padding: 8px 12px;
+        font-size: 10px;
+      }
+
+      .lightbox-media img {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 214px);
+        border-radius: 16px;
+      }
+
+      .lightbox-copy {
+        width: calc(100vw - 28px);
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .lightbox-note {
+        font-size: 13px;
+      }
+
+      body.scrapbook-page .corner-signature {
+        top: 14px;
+        left: 14px;
+        width: clamp(112px, 34vw, 148px);
+      }
+
+      body.scrapbook-page .shop-utility {
+        top: 8px;
+        right: 14px;
+        gap: 6px;
+        padding: 8px;
+      }
+
+      body.scrapbook-page .shop-utility-kicker {
+        display: none;
+      }
+
+      body.scrapbook-page .shop-utility-link {
+        padding: 8px 10px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+      }
+
+      .scrapbook-cart-drawer {
+        width: min(100vw, 100%);
+        padding: 18px 16px 24px;
+      }
+
+      .scrapbook-wall {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body class="scrapbook-page">
+  <button class="corner-signature" id="cornerSignatureLink" type="button" aria-label="Enter The Original Collection">
+    <img src="nate-savard-signature-corner.png" alt="Nate Savard signature" class="corner-signature-base" />
+    <img src="nate-savard-signature-write-on.png" alt="" class="corner-signature-pass" />
+  </button>
+  <div class="shop-utility" aria-label="Shop utility">
+    <a href="originals.html#designs" class="shop-utility-kicker">shop</a>
+    <button class="shop-utility-link is-primary" id="scrapbookCartToggle" type="button">cart <span class="shop-cart-count" id="scrapbookCartCount">0</span></button>
+    <a href="originals.html#builder" class="shop-utility-link">builder</a>
+    <a href="mailto:natesavard@outlook.com?subject=Jewelry%20Purchase%20Inquiry" class="shop-utility-link">contact</a>
+  </div>
+  <main class="page">
+    <section class="scrapbook-wall" id="scrapbookWall" aria-label="Scrapbook collage"></section>
+  </main>
+
+  <div class="scrapbook-cart-shell" id="scrapbookCartShell" aria-hidden="true">
+    <div class="scrapbook-cart-backdrop" id="scrapbookCartBackdrop"></div>
+    <aside class="scrapbook-cart-drawer" aria-label="Shopping cart">
+      <div class="scrapbook-cart-header">
+        <div>
+          <div class="lightbox-chip">scrapbook / cart</div>
+          <h2 class="scrapbook-cart-title">Collector Cart</h2>
+        </div>
+        <button class="scrapbook-cart-close" id="scrapbookCartClose" type="button" aria-label="Close cart">&times;</button>
+      </div>
+      <div class="scrapbook-cart-items" id="scrapbookCartItems">
+        <div class="scrapbook-cart-empty">Your cart is empty. add a piece from the collection.</div>
+      </div>
+      <div class="scrapbook-cart-form">
+        <div class="scrapbook-cart-field">
+          <label for="scrapbookCartName">name</label>
+          <input id="scrapbookCartName" type="text" autocomplete="name" />
+        </div>
+        <div class="scrapbook-cart-field">
+          <label for="scrapbookCartEmail">email</label>
+          <input id="scrapbookCartEmail" type="email" autocomplete="email" />
+        </div>
+        <div class="scrapbook-cart-field">
+          <label for="scrapbookCartLocation">shipping / location</label>
+          <input id="scrapbookCartLocation" type="text" autocomplete="address-level2" />
+        </div>
+        <div class="scrapbook-cart-field">
+          <label for="scrapbookCartNotes">collector notes</label>
+          <textarea id="scrapbookCartNotes" rows="4"></textarea>
+        </div>
+        <div class="scrapbook-cart-summary">Checkout opens an email to natesavard@outlook.com with your selected pieces, quantities, collector info, and the note that custom work begins with 20% down.</div>
+        <div class="scrapbook-cart-actions">
+          <button class="scrapbook-cart-action" id="scrapbookClearCartButton" type="button">clear cart</button>
+          <button class="scrapbook-cart-action is-primary" id="scrapbookCheckoutButton" type="button">checkout via email</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="scrap-lightbox" id="scrapLightbox" aria-hidden="true">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="scrapLightboxClose" type="button" aria-label="Close scrapbook image">×</button>
+      <button class="lightbox-nav lightbox-prev" id="scrapLightboxPrev" type="button" aria-label="Previous scrapbook image">&#8249;</button>
+      <button class="lightbox-nav lightbox-next" id="scrapLightboxNext" type="button" aria-label="Next scrapbook image">&#8250;</button>
+      <div class="lightbox-count" id="scrapLightboxCount">1 / 1</div>
+      <div class="lightbox-kicker">scrapbook / image view</div>
+      <div class="lightbox-grid">
+        <figure class="lightbox-media">
+          <img src="" alt="" id="scrapLightboxImage" />
+        </figure>
+        <div class="lightbox-copy">
+          <h2 class="lightbox-title" id="scrapLightboxTitle">Scrapbook Image</h2>
+          <div class="lightbox-chip" id="scrapLightboxCollection">Collection</div>
+          <p class="lightbox-note" id="scrapLightboxNote">Scrapbook note.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scrapbook-data.js"></script>
+  <script>
+    (() => {
+      const items = Array.isArray(window.NATE_SCRAPBOOK_ITEMS) ? window.NATE_SCRAPBOOK_ITEMS : [];
+      const wall = document.getElementById('scrapbookWall');
+      const lightbox = document.getElementById('scrapLightbox');
+      const lightboxClose = document.getElementById('scrapLightboxClose');
+      const lightboxImage = document.getElementById('scrapLightboxImage');
+      const lightboxTitle = document.getElementById('scrapLightboxTitle');
+      const lightboxCollection = document.getElementById('scrapLightboxCollection');
+      const lightboxNote = document.getElementById('scrapLightboxNote');
+      const lightboxPrev = document.getElementById('scrapLightboxPrev');
+      const lightboxNext = document.getElementById('scrapLightboxNext');
+      const lightboxCount = document.getElementById('scrapLightboxCount');
+      const cartShell = document.getElementById('scrapbookCartShell');
+      const cartBackdrop = document.getElementById('scrapbookCartBackdrop');
+      const cartToggle = document.getElementById('scrapbookCartToggle');
+      const cartClose = document.getElementById('scrapbookCartClose');
+      const cartCount = document.getElementById('scrapbookCartCount');
+      const cartItems = document.getElementById('scrapbookCartItems');
+      const cartName = document.getElementById('scrapbookCartName');
+      const cartEmail = document.getElementById('scrapbookCartEmail');
+      const cartLocation = document.getElementById('scrapbookCartLocation');
+      const cartNotes = document.getElementById('scrapbookCartNotes');
+      const clearCartButton = document.getElementById('scrapbookClearCartButton');
+      const checkoutButton = document.getElementById('scrapbookCheckoutButton');
+      const cornerSignatureLink = document.getElementById('cornerSignatureLink');
+      const cartStorageKey = 'originals-collector-cart';
+      const cartInfoKey = 'originals-collector-cart-info';
+      let currentLightboxIndex = -1;
+      let cart = [];
+      let bumpTimer = null;
+
+      if (!wall || !lightbox || !lightboxClose || !lightboxImage || !lightboxTitle || !lightboxCollection || !lightboxNote || !lightboxPrev || !lightboxNext || !lightboxCount) {
+        return;
+      }
+
+      lightboxClose.textContent = '×';
+
+      if (!cartShell || !cartBackdrop || !cartToggle || !cartClose || !cartCount || !cartItems || !cartName || !cartEmail || !cartLocation || !cartNotes || !clearCartButton || !checkoutButton) {
+        return;
+      }
+
+      lightboxClose.textContent = String.fromCharCode(215);
+      cartClose.textContent = String.fromCharCode(215);
+      cartToggle.setAttribute('aria-expanded', 'false');
+
+      function escapeHtml(value = '') {
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const scrapbookAssetVersion = '20260716a';
+
+      function resolveAssetPath(value = '') {
+        const raw = String(value || '').trim();
+        if (!raw) return '';
+        if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+
+        const normalizedPath = /^\/.*/.test(raw)
+          ? raw
+          : (window.location.protocol === 'file:' ? raw : `/${raw.replace(/^\.?\//, '')}`);
+
+        if (!scrapbookAssetVersion) return normalizedPath;
+        const hashIndex = normalizedPath.indexOf('#');
+        const basePath = hashIndex >= 0 ? normalizedPath.slice(0, hashIndex) : normalizedPath;
+        const hash = hashIndex >= 0 ? normalizedPath.slice(hashIndex) : '';
+        const separator = basePath.includes('?') ? '&' : '?';
+        return `${basePath}${separator}v=${scrapbookAssetVersion}${hash}`;
+      }
+
+      function slugify(value = '') {
+        return String(value)
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      function clampQuantity(value, max = 12) {
+        const amount = Number(value) || 1;
+        return Math.max(1, Math.min(max, amount));
+      }
+
+      function truncateText(value = '', max = 120) {
+        const normalized = String(value || '');
+        return normalized.length > max ? `${normalized.slice(0, max - 1)}...` : normalized;
+      }
+
+      function composeCartId(item) {
+        const idBase = item.idBase || slugify(item.name || 'original-collection-piece') || 'original-collection-piece';
+        const sizeKey = slugify(item.sizeValue || 'standard') || 'standard';
+        const stoneKey = slugify(item.stoneValue || 'custom-stone') || 'custom-stone';
+        const ideaKey = slugify((item.idea || '').slice(0, 48)) || 'no-idea';
+        return `${idBase}--${sizeKey}--${stoneKey}--${ideaKey}`;
+      }
+
+      function normalizeCartItem(item) {
+        if (!item || typeof item !== 'object') return null;
+
+        const legacyLabel = typeof item.optionLabel === 'string' ? item.optionLabel.toLowerCase() : '';
+        const legacyValue = typeof item.optionValue === 'string' ? item.optionValue : '';
+        const legacyIdea = !item.idea && legacyLabel && legacyValue && !legacyLabel.includes('size') && !legacyLabel.includes('stone')
+          ? `${item.optionLabel}: ${legacyValue}`
+          : '';
+
+        const normalized = {
+          idBase: item.idBase || slugify(item.name || 'original-collection-piece') || 'original-collection-piece',
+          name: item.name || 'Original Collection Piece',
+          description: item.description || '',
+          image: item.image || '',
+          alt: item.alt || item.name || 'Original Collection Piece',
+          price: item.price || 'private quote',
+          mailHref: item.mailHref || '',
+          sizeLabel: item.sizeLabel || (legacyLabel.includes('size') ? item.optionLabel || 'size' : 'piece scale'),
+          sizeValue: item.sizeValue || (legacyLabel.includes('size') ? legacyValue : 'standard'),
+          stoneValue: item.stoneValue || (legacyLabel.includes('stone') ? legacyValue : 'Custom / other stone'),
+          idea: typeof item.idea === 'string' && item.idea.trim() ? item.idea.trim() : legacyIdea,
+          quantity: clampQuantity(item.quantity || 1)
+        };
+
+        return {
+          ...normalized,
+          id: item.id || composeCartId(normalized)
+        };
+      }
+
+      function loadCart() {
+        try {
+          const stored = window.localStorage.getItem(cartStorageKey);
+          const parsed = stored ? JSON.parse(stored) : [];
+          cart = Array.isArray(parsed)
+            ? parsed.map(normalizeCartItem).filter(Boolean)
+            : [];
+        } catch (error) {
+          cart = [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          window.localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function loadCartInfo() {
+        try {
+          const stored = window.localStorage.getItem(cartInfoKey);
+          if (!stored) return;
+          const info = JSON.parse(stored);
+          cartName.value = info.name || '';
+          cartEmail.value = info.email || '';
+          cartLocation.value = info.location || '';
+          cartNotes.value = info.notes || '';
+        } catch (error) {
+          return;
+        }
+      }
+
+      function saveCartInfo() {
+        try {
+          window.localStorage.setItem(cartInfoKey, JSON.stringify({
+            name: cartName.value || '',
+            email: cartEmail.value || '',
+            location: cartLocation.value || '',
+            notes: cartNotes.value || ''
+          }));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function updateCartCount() {
+        const total = cart.reduce((sum, item) => sum + clampQuantity(item.quantity), 0);
+        cartCount.textContent = String(total);
+        cartToggle.setAttribute('aria-label', total ? `Open cart with ${total} selected pieces` : 'Open cart');
+      }
+
+      function syncCartUtility(bump = false) {
+        updateCartCount();
+        if (!bump) return;
+        cartToggle.classList.remove('is-bumped');
+        void cartToggle.offsetWidth;
+        cartToggle.classList.add('is-bumped');
+        if (bumpTimer) window.clearTimeout(bumpTimer);
+        bumpTimer = window.setTimeout(() => {
+          cartToggle.classList.remove('is-bumped');
+        }, 450);
+      }
+
+      function openCart() {
+        loadCart();
+        renderCart();
+        cartShell.classList.add('is-open');
+        cartShell.setAttribute('aria-hidden', 'false');
+        cartToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+        cartClose.focus();
+      }
+
+      function closeCart(preserveLock = false) {
+        cartShell.classList.remove('is-open');
+        cartShell.setAttribute('aria-hidden', 'true');
+        cartToggle.setAttribute('aria-expanded', 'false');
+        if (!preserveLock && !lightbox.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function renderEmptyState() {
+        wall.innerHTML = `
+          <article class="empty-card">
+            <h2>Ready For The First Drop</h2>
+            <p>Send an image and say “add it to the scrapbook.” After that, the wall keeps growing from the same system without needing a layout redo.</p>
+          </article>
+        `;
+      }
+
+      function renderWall() {
+        if (!items.length) {
+          renderEmptyState();
+          return;
+        }
+
+        wall.innerHTML = items.map((item, index) => `
+          <article class="scrap-card">
+            <button class="scrap-media" type="button" data-scrap-index="${index}" aria-label="Open ${escapeHtml(item.title || 'scrapbook image')}">
+              <img src="${escapeHtml(resolveAssetPath(item.src || ''))}" alt="${escapeHtml(item.alt || item.title || 'Scrapbook image')}" loading="lazy" />
+            </button>
+          </article>
+        `).join('');
+      }
+
+      function renderCart() {
+        if (!cart.length) {
+          cartItems.innerHTML = '<div class="scrapbook-cart-empty">Your cart is empty. add a piece from the collection.</div>';
+          syncCartUtility();
+          return;
+        }
+
+        cartItems.innerHTML = cart.map((item) => {
+          const ideaHtml = item.idea
+            ? `<div class="scrapbook-cart-item-idea">idea: ${escapeHtml(truncateText(item.idea, 110))}</div>`
+            : '';
+          const imageHtml = item.image
+            ? `<div class="scrapbook-cart-item-image"><img src="${escapeHtml(resolveAssetPath(item.image))}" alt="${escapeHtml(item.alt || item.name)}" /></div>`
+            : '<div class="scrapbook-cart-item-image"></div>';
+
+          return `
+            <div class="scrapbook-cart-item">
+              ${imageHtml}
+              <div>
+                <div class="scrapbook-cart-item-name">${escapeHtml(item.name)}</div>
+                <div class="scrapbook-cart-item-meta">${escapeHtml(item.sizeLabel)}: ${escapeHtml(item.sizeValue)}<br />stone: ${escapeHtml(item.stoneValue)} / qty ${escapeHtml(item.quantity)}<br />${escapeHtml(item.price)}</div>
+                ${ideaHtml}
+              </div>
+              <div class="scrapbook-cart-item-actions">
+                <button type="button" data-scrapbook-cart-action="decrease" data-scrapbook-cart-id="${escapeHtml(item.id)}">less</button>
+                <button type="button" data-scrapbook-cart-action="increase" data-scrapbook-cart-id="${escapeHtml(item.id)}">more</button>
+                <button type="button" data-scrapbook-cart-action="remove" data-scrapbook-cart-id="${escapeHtml(item.id)}">remove</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        syncCartUtility();
+      }
+
+      function updateCartItem(id, action) {
+        cart = cart.reduce((nextItems, item) => {
+          if (item.id !== id) {
+            nextItems.push(item);
+            return nextItems;
+          }
+
+          if (action === 'remove') {
+            return nextItems;
+          }
+
+          if (action === 'increase') {
+            item.quantity = clampQuantity(item.quantity + 1);
+          }
+
+          if (action === 'decrease') {
+            item.quantity -= 1;
+          }
+
+          if (item.quantity > 0) {
+            nextItems.push(item);
+          }
+
+          return nextItems;
+        }, []);
+
+        saveCart();
+        renderCart();
+      }
+
+      function buildCheckoutMailto() {
+        if (!cart.length) return '';
+
+        saveCartInfo();
+
+        const lines = [
+          'ORIGINAL COLLECTION ORDER REQUEST',
+          '',
+          `Name: ${cartName.value || ''}`,
+          `Email: ${cartEmail.value || ''}`,
+          `Shipping / Location: ${cartLocation.value || ''}`,
+          'Deposit: 20% down to begin custom work',
+          '',
+          'Items:'
+        ];
+
+        cart.forEach((item, index) => {
+          lines.push(`${index + 1}. ${item.name}`);
+          lines.push(`   ${item.sizeLabel}: ${item.sizeValue}`);
+          lines.push(`   Stone: ${item.stoneValue}`);
+          lines.push(`   Qty: ${item.quantity}`);
+          lines.push(`   Price: ${item.price}`);
+          lines.push(`   Idea: ${item.idea || ''}`);
+        });
+
+        lines.push('');
+        lines.push(`Notes: ${cartNotes.value || ''}`);
+
+        const subjectName = cartName.value || 'Collector';
+        return `mailto:natesavard@outlook.com?subject=${encodeURIComponent(`Original Collection Order Request - ${subjectName}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      function syncLightbox(index) {
+        const item = items[index];
+        if (!item) return;
+
+        currentLightboxIndex = index;
+        lightboxImage.src = resolveAssetPath(item.src || '');
+        lightboxImage.alt = item.alt || item.title || 'Scrapbook image';
+        lightboxTitle.textContent = item.title || 'Untitled Scrap';
+        lightboxCollection.textContent = item.collection || 'Scrapbook';
+        lightboxNote.textContent = item.note || 'Visual fragment added to the scrapbook wall.';
+        lightboxCount.textContent = `${index + 1} / ${items.length}`;
+        lightboxPrev.disabled = index <= 0;
+        lightboxNext.disabled = index >= items.length - 1;
+        lightboxPrev.hidden = items.length <= 1;
+        lightboxNext.hidden = items.length <= 1;
+      }
+
+      function openLightbox(index) {
+        const item = items[index];
+        if (!item) return;
+
+        syncLightbox(index);
+        lightbox.classList.add('is-open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (!cartShell.classList.contains('is-open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      function stepLightbox(direction) {
+        const nextIndex = currentLightboxIndex + direction;
+        if (nextIndex < 0 || nextIndex >= items.length) return;
+        syncLightbox(nextIndex);
+      }
+
+      wall.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-scrap-index]');
+        if (!trigger) return;
+        openLightbox(Number(trigger.getAttribute('data-scrap-index')));
+      });
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+      lightboxNext.addEventListener('click', () => stepLightbox(1));
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          if (lightbox.classList.contains('is-open')) {
+            closeLightbox();
+            return;
+          }
+
+          if (cartShell.classList.contains('is-open')) {
+            closeCart();
+          }
+        }
+
+        if (!lightbox.classList.contains('is-open')) return;
+
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          stepLightbox(-1);
+          return;
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          stepLightbox(1);
+        }
+      });
+
+      cartToggle.addEventListener('click', () => {
+        if (cartShell.classList.contains('is-open')) {
+          closeCart();
+          return;
+        }
+
+        openCart();
+      });
+
+      cartClose.addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+      cartItems.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-scrapbook-cart-action]');
+        if (!trigger) return;
+        updateCartItem(
+          trigger.getAttribute('data-scrapbook-cart-id') || '',
+          trigger.getAttribute('data-scrapbook-cart-action') || ''
+        );
+      });
+
+      [cartName, cartEmail, cartLocation, cartNotes].forEach((field) => {
+        field.addEventListener('input', saveCartInfo);
+      });
+
+      clearCartButton.addEventListener('click', () => {
+        cart = [];
+        saveCart();
+        renderCart();
+      });
+
+      checkoutButton.addEventListener('click', () => {
+        const href = buildCheckoutMailto();
+        if (!href) return;
+        window.location.href = href;
+      });
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === cartStorageKey) {
+          loadCart();
+          renderCart();
+          syncCartUtility(true);
+          return;
+        }
+
+        if (event.key === cartInfoKey) {
+          loadCartInfo();
+        }
+      });
+
+      function openOriginalsFromCornerSignature() {
+        if (document.body.classList.contains('is-transitioning-originals')) return;
+
+        try {
+          window.sessionStorage.setItem('nate-originals-entry-source', 'scrapbook-corner-signature');
+        } catch (error) {
+          // ignore storage failures and continue
+        }
+
+        document.body.classList.add('is-transitioning-originals');
+
+        window.setTimeout(() => {
+          window.location.href = 'originals.html';
+        }, 760);
+      }
+
+      if (cornerSignatureLink) {
+        cornerSignatureLink.addEventListener('click', openOriginalsFromCornerSignature);
+      }
+
+      renderWall();
+      loadCart();
+      loadCartInfo();
+      renderCart();
+      syncCartUtility();
+      window.requestAnimationFrame(() => {
+        document.body.classList.add('scrapbook-entered');
+      });
+    })();
+  </script>
+  <script src="site-flow.js"></script>
+</body>
+</html>

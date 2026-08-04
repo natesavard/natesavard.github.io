@@ -1,0 +1,4177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Envynomadix // Signature Collection</title>
+  <style>
+    :root {
+      --bg: #040201;
+      --bg-soft: rgba(10, 6, 4, 0.66);
+      --gold: #ddb06d;
+      --gold-soft: rgba(221, 176, 109, 0.72);
+      --ivory: #f6e6ca;
+      --line: rgba(221, 176, 109, 0.18);
+      --rail-shift: 0px;
+      --hero-lift: 0px;
+      --angel-descent: 0px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: #000;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: var(--ivory);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at center, rgba(221, 176, 109, 0.05), transparent 34%),
+        linear-gradient(180deg, rgba(6, 3, 2, 0.98), rgba(0, 0, 0, 1));
+    }
+
+    .experience {
+      position: relative;
+      min-height: 100vh;
+      isolation: isolate;
+      background: #000;
+    }
+
+    .bg,
+    .bg::before,
+    .bg::after,
+    .static,
+    .scanlines,
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .bg {
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.78)),
+        url("envynomadix-campaign-07-cutout.png") center center / cover no-repeat;
+      filter: blur(18px) saturate(0.86) contrast(1.15);
+      transform: scale(1.12);
+      opacity: 0.72;
+    }
+
+    .bg::before,
+    .bg::after {
+      content: "";
+      background: url("envynomadix-campaign-07-cutout.png") center center / cover no-repeat;
+      mix-blend-mode: screen;
+      opacity: 0.08;
+    }
+
+    .bg::before {
+      transform: translateX(-12px) scale(1.14);
+      filter: blur(16px);
+    }
+
+    .bg::after {
+      transform: translateX(12px) scale(1.14);
+      filter: blur(16px);
+    }
+
+    .static {
+      background-image:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px),
+        radial-gradient(circle at 76% 40%, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px),
+        radial-gradient(circle at 46% 76%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px);
+      background-size: 120px 120px, 160px 160px, 100px 100px;
+      mix-blend-mode: screen;
+      opacity: 0.1;
+      animation: noiseShift 0.24s steps(2) infinite;
+    }
+
+    .scanlines {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0) 0,
+          rgba(255, 255, 255, 0) 2px,
+          rgba(255, 240, 214, 0.05) 3px,
+          rgba(255, 255, 255, 0) 4px
+        );
+      mix-blend-mode: screen;
+      opacity: 0.18;
+    }
+
+    .vignette {
+      background: radial-gradient(circle at center, transparent 28%, rgba(0, 0, 0, 0.74) 100%);
+    }
+
+    .descending-angel {
+      position: fixed;
+      left: 50%;
+      top: 6vh;
+      z-index: 4;
+      width: min(80vw, 980px);
+      pointer-events: none;
+      opacity: 0.34;
+      transform: translate3d(-50%, var(--angel-descent), 0) scale(1.18) rotate(-7deg);
+      filter:
+        brightness(1.18)
+        contrast(1.06)
+        drop-shadow(0 34px 58px rgba(0, 0, 0, 0.38))
+        drop-shadow(0 0 72px rgba(221, 176, 109, 0.28));
+      mix-blend-mode: normal;
+      transition: opacity 0.35s ease;
+    }
+
+    .descending-angel img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .hero-spirit-board {
+      position: fixed;
+      left: 50%;
+      top: 11vh;
+      z-index: 6;
+      width: min(42vw, 620px);
+      pointer-events: none;
+      opacity: 0.62;
+      transform: translateX(-50%);
+      filter:
+        brightness(0.56)
+        contrast(0.96)
+        drop-shadow(0 24px 44px rgba(0, 0, 0, 0.56))
+        drop-shadow(0 0 28px rgba(221, 176, 109, 0.12));
+      animation:
+        spiritBoardFloat 8.5s ease-in-out infinite alternate,
+        spiritBoardFlicker 4.2s linear infinite;
+      mix-blend-mode: screen;
+    }
+
+    .hero-spirit-board img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+
+    .hero-pane,
+    .rail-pane {
+      position: fixed;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding-inline: clamp(18px, 3vw, 42px);
+    }
+
+    .utility-menu {
+      position: fixed;
+      top: 22px;
+      right: clamp(18px, 3vw, 42px);
+      z-index: 24;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: rgba(221, 176, 109, 0.78);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .utility-menu a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .utility-menu button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      transition: color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .utility-menu a:hover {
+      color: var(--ivory);
+    }
+
+    .utility-menu button:hover {
+      color: var(--ivory);
+    }
+
+    .hero-pane {
+      top: 0;
+      height: 52vh;
+      display: grid;
+      align-items: stretch;
+      border-bottom: 1px solid rgba(221, 176, 109, 0.14);
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.46)),
+        radial-gradient(circle at center, rgba(221, 176, 109, 0.05), transparent 46%);
+    }
+
+    .hero-brand-stack {
+      position: absolute;
+      left: 50%;
+      top: 7.5%;
+      z-index: 3;
+      display: grid;
+      justify-items: center;
+      gap: 0;
+      width: min(30vw, 330px);
+      min-width: 200px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      width: min(1380px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(320px, 0.9fr) minmax(300px, 1.1fr);
+      gap: clamp(18px, 4vw, 56px);
+      align-items: center;
+      min-height: 100%;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: auto 10% 8% 10%;
+      height: 46%;
+      background: radial-gradient(circle at center, rgba(221, 176, 109, 0.12), transparent 70%);
+      filter: blur(26px);
+      opacity: 0.88;
+    }
+
+    .hero-angel {
+      position: relative;
+      width: min(44vw, 560px);
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      transform: translateY(calc(12px + var(--hero-lift))) scale(1.03);
+      transform-origin: center bottom;
+      filter:
+        drop-shadow(0 24px 44px rgba(0, 0, 0, 0.38))
+        drop-shadow(0 0 34px rgba(221, 176, 109, 0.1));
+      animation: angelHover 8s ease-in-out infinite alternate, heroFlicker 4.8s linear infinite;
+    }
+
+    .hero-copy {
+      display: grid;
+      justify-items: start;
+      align-content: start;
+      gap: 8px;
+      padding: clamp(2px, 1vw, 10px) 0 0;
+      margin-top: 26px;
+      max-width: 420px;
+    }
+
+    .meta-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(221, 176, 109, 0.76);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .brand-mark {
+      width: min(28vw, 320px);
+      min-width: 180px;
+      height: auto;
+      display: block;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 227, 176, 0.2))
+        drop-shadow(0 0 18px rgba(221, 176, 109, 0.14));
+    }
+
+    .brand-ribbon {
+      position: relative;
+      width: min(38vw, 430px);
+      min-width: 260px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      margin-top: -4px;
+      color: rgba(245, 227, 197, 0.96);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(255, 233, 199, 0.16);
+    }
+
+    .hero-brand-stack .brand-mark {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .hero-brand-stack .brand-ribbon {
+      width: min(100%, 420px);
+      min-width: 0;
+      margin-top: -10px;
+    }
+
+    .hero-brand-stack .hero-title {
+      margin: 6px 0 0;
+      text-align: center;
+      line-height: 0.9;
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      letter-spacing: 0.3em;
+      text-shadow:
+        0 0 12px rgba(255, 233, 199, 0.12),
+        0 1px 0 rgba(0, 0, 0, 0.38);
+    }
+
+    .brand-ribbon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("ENVY RIBBON.png") center center / contain no-repeat;
+      opacity: 0.92;
+      filter:
+        drop-shadow(0 0 8px rgba(255, 235, 202, 0.08))
+        drop-shadow(0 0 22px rgba(221, 176, 109, 0.1));
+    }
+
+    .brand-ribbon span {
+      position: relative;
+      z-index: 1;
+      max-width: 78%;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .brand-ribbon span.is-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .hero-title {
+      margin: 6px 0 0;
+      font-family: "Courier New", monospace;
+      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #f4ddbc;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 390px;
+      color: rgba(246, 230, 202, 0.86);
+      font-family: "Courier New", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      line-height: 1.65;
+      text-transform: uppercase;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .hero-links a {
+      min-width: 148px;
+      padding: 10px 14px;
+      border: 1px solid rgba(221, 176, 109, 0.24);
+      color: var(--ivory);
+      text-decoration: none;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: "Courier New", monospace;
+      font-size: 0.68rem;
+      background: rgba(11, 7, 5, 0.42);
+      transition: transform 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .return-cross {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 8;
+      width: clamp(64px, 8vw, 96px);
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      opacity: 0.92;
+      filter:
+        drop-shadow(0 16px 28px rgba(0, 0, 0, 0.42))
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.1));
+    }
+
+    .return-cross img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: center;
+      transition: filter 0.35s ease, opacity 0.35s ease;
+      animation: crossSpinSlow 8.5s linear infinite;
+    }
+
+    .return-cross:hover img {
+      animation: crossSpinFast 1.8s linear infinite;
+      filter:
+        drop-shadow(0 18px 30px rgba(0, 0, 0, 0.46))
+        drop-shadow(0 0 24px rgba(255, 255, 255, 0.16));
+    }
+
+    .hero-links a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(242, 211, 158, 0.44);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+    }
+
+    .rail-pane {
+      bottom: 0;
+      height: 48vh;
+      display: grid;
+      align-items: stretch;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.6) 16%, rgba(0, 0, 0, 0.92)),
+        rgba(0, 0, 0, 0.26);
+      backdrop-filter: blur(14px);
+    }
+
+    .floating-garment {
+      position: fixed;
+      right: clamp(18px, 4vw, 58px);
+      bottom: calc(48vh - 64px);
+      z-index: 3;
+      width: min(18vw, 250px);
+      min-width: 140px;
+      pointer-events: auto;
+      cursor: pointer;
+      mix-blend-mode: screen;
+      opacity: 0.92;
+      filter:
+        drop-shadow(0 18px 36px rgba(0, 0, 0, 0.42))
+        drop-shadow(0 0 22px rgba(221, 176, 109, 0.12));
+      transform: translate3d(0, calc(var(--hero-lift) * 0.22), 0) rotate(4deg);
+      transition: transform 0.45s ease, filter 0.45s ease, opacity 0.45s ease;
+    }
+
+    .floating-garment img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      animation: garmentFloat 9s ease-in-out infinite alternate;
+    }
+
+
+    .floating-garment:hover {
+      transform: translate3d(0, calc(var(--hero-lift) * 0.22 - 6px), 0) rotate(2deg);
+      filter:
+        drop-shadow(0 24px 42px rgba(0, 0, 0, 0.46))
+        drop-shadow(0 0 30px rgba(221, 176, 109, 0.16));
+    }
+
+
+    .rail-shell {
+      position: relative;
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      overflow: hidden;
+      border-top: 1px solid rgba(221, 176, 109, 0.16);
+    }
+
+    .rail-head {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      color: rgba(221, 176, 109, 0.74);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .rail-head strong {
+      color: var(--ivory);
+      font-weight: 400;
+    }
+
+    .rail-window {
+      position: absolute;
+      inset: 0 0 104px;
+      padding-top: 54px;
+      overflow: hidden;
+    }
+
+    .rail-track {
+      display: flex;
+      align-items: stretch;
+      gap: 18px;
+      height: 100%;
+      width: max-content;
+      transform: translate3d(var(--rail-shift), 0, 0);
+      will-change: transform;
+    }
+
+    .panel {
+      position: relative;
+      width: min(38vw, 460px);
+      min-width: 300px;
+      height: 100%;
+      border: 0;
+      background:
+        linear-gradient(180deg, rgba(18, 11, 7, 0.7), rgba(4, 2, 1, 0.92));
+      overflow: visible;
+      box-shadow: none;
+    }
+
+    .panel.garment-panel {
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      transition: transform 0.45s ease, border-color 0.45s ease, filter 0.45s ease;
+    }
+
+    .panel.garment-panel:hover {
+      transform: translateY(-10px) scale(1.04);
+      filter: brightness(1.06);
+    }
+
+    .panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.76;
+      filter: saturate(0.84) contrast(1.06);
+    }
+
+    .panel.garment-panel img {
+      width: 92%;
+      height: 92%;
+      margin: 2% auto 0;
+      object-fit: contain;
+      opacity: 0.96;
+      filter:
+        drop-shadow(0 22px 38px rgba(0, 0, 0, 0.42))
+        drop-shadow(0 0 20px rgba(221, 176, 109, 0.08));
+      transition: transform 0.45s ease, filter 0.45s ease;
+      animation: garmentFloat 9s ease-in-out infinite alternate;
+    }
+
+    .panel.garment-panel:hover img {
+      transform: scale(1.08) translateY(-8px);
+      filter:
+        drop-shadow(0 26px 42px rgba(0, 0, 0, 0.46))
+        drop-shadow(0 0 26px rgba(221, 176, 109, 0.14));
+    }
+
+    .panel.garment-panel::after {
+      display: none;
+    }
+
+    .panel.garment-panel .panel-copy {
+      background: transparent;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 238, 206, 0.02), transparent 18%, rgba(0, 0, 0, 0.82) 100%);
+      pointer-events: none;
+    }
+
+    .panel-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      padding: 18px 18px 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .panel-kicker {
+      color: rgba(221, 176, 109, 0.78);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      color: var(--ivory);
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .panel-note {
+      color: rgba(246, 230, 202, 0.8);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.86rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .catalogue-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding-inline: 8px;
+    }
+
+    .catalogue-item {
+      position: relative;
+      width: min(11vw, 140px);
+      min-width: 96px;
+      height: 138px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ivory);
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .catalogue-item:hover {
+      transform: translateY(-4px) scale(1.04);
+      filter: brightness(1.06);
+    }
+
+    .catalogue-flip {
+      position: relative;
+      width: 100%;
+      height: 102px;
+    }
+
+    .catalogue-image {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      pointer-events: none;
+    }
+
+    .catalogue-image img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 14px 22px rgba(0, 0, 0, 0.34))
+        drop-shadow(0 0 12px rgba(221, 176, 109, 0.08));
+    }
+
+    .catalogue-image.alt {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .catalogue-item:hover .catalogue-image.primary {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .catalogue-item:hover .catalogue-image.alt {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .catalogue-label {
+      margin-top: 10px;
+      text-align: center;
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(246, 230, 202, 0.88);
+    }
+
+    .footer-banner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      min-height: 94px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+      padding: 16px 0 18px;
+      border-top: 1px solid rgba(221, 176, 109, 0.16);
+      background:
+        linear-gradient(180deg, rgba(8, 5, 3, 0.16), rgba(0, 0, 0, 0.72)),
+        rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(16px);
+    }
+
+    .footer-group {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .footer-kicker {
+      color: rgba(221, 176, 109, 0.72);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: rgba(246, 230, 202, 0.84);
+      text-decoration: none;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--ivory);
+    }
+
+    .shirt-viewer {
+      position: fixed;
+      inset: 0;
+      z-index: 14;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .shirt-viewer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .shirt-viewer-backdrop {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(221, 176, 109, 0.08), transparent 28%),
+        rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .shirt-viewer-frame {
+      position: relative;
+      z-index: 1;
+      width: min(88vw, 1040px);
+      max-height: min(88vh, 1100px);
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
+      gap: clamp(18px, 3vw, 34px);
+      align-items: center;
+      padding: 30px 30px 108px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 237, 205, 0.08), transparent 28%),
+        linear-gradient(180deg, rgba(10, 6, 4, 0.56), rgba(2, 1, 1, 0.2));
+      border: 1px solid rgba(221, 176, 109, 0.12);
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+
+    .shirt-viewer-visual {
+      position: relative;
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+    }
+
+    .viewer-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(221, 176, 109, 0.26);
+      background: rgba(8, 5, 3, 0.68);
+      color: rgba(246, 230, 202, 0.94);
+      font-family: "Courier New", monospace;
+      font-size: 1.2rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .viewer-nav:hover {
+      transform: translateY(-50%) scale(1.04);
+      border-color: rgba(242, 211, 158, 0.52);
+      background: rgba(18, 11, 8, 0.84);
+    }
+
+    .viewer-nav.prev {
+      left: 10px;
+    }
+
+    .viewer-nav.next {
+      right: 10px;
+    }
+
+    .shirt-viewer-visual::before {
+      content: "";
+      position: absolute;
+      inset: 16% 8% 10%;
+      background: radial-gradient(circle at center, rgba(221, 176, 109, 0.12), transparent 66%);
+      filter: blur(18px);
+    }
+
+    .shirt-viewer-frame img {
+      position: relative;
+      z-index: 1;
+      max-width: 100%;
+      max-height: calc(80vh - 180px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 28px 48px rgba(0, 0, 0, 0.44))
+        drop-shadow(0 0 24px rgba(221, 176, 109, 0.08));
+    }
+
+    .product-sheet {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      max-height: calc(88vh - 160px);
+      overflow-y: auto;
+      padding-right: 8px;
+    }
+
+    .product-sheet::-webkit-scrollbar,
+    .cart-drawer::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .product-sheet::-webkit-scrollbar-thumb,
+    .cart-drawer::-webkit-scrollbar-thumb {
+      background: rgba(221, 176, 109, 0.32);
+    }
+
+    .product-kicker {
+      color: rgba(221, 176, 109, 0.74);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .product-title {
+      margin: 0;
+      color: var(--ivory);
+      font-family: "Courier New", monospace;
+      font-size: clamp(1.24rem, 2.1vw, 1.8rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .product-price {
+      color: var(--gold);
+      font-family: "Courier New", monospace;
+      font-size: 0.92rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .product-description {
+      color: rgba(246, 230, 202, 0.84);
+      font-family: "Courier New", monospace;
+      font-size: 0.84rem;
+      line-height: 1.8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .product-group {
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-label {
+      color: rgba(221, 176, 109, 0.78);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .size-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .size-chip,
+    .qty-button,
+    .product-action,
+    .cart-action,
+    .cart-toggle {
+      border: 1px solid rgba(221, 176, 109, 0.18);
+      background: rgba(8, 5, 3, 0.54);
+      color: var(--ivory);
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      cursor: pointer;
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .size-chip {
+      min-width: 62px;
+      padding: 11px 12px;
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    .size-chip.is-active,
+    .size-chip:hover,
+    .qty-button:hover,
+    .product-action:hover,
+    .cart-action:hover,
+    .cart-toggle:hover {
+      border-color: rgba(242, 211, 158, 0.42);
+      background: rgba(22, 14, 9, 0.72);
+      transform: translateY(-1px);
+    }
+
+    .quantity-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-button {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+
+    .qty-value {
+      min-width: 28px;
+      text-align: center;
+      color: rgba(246, 230, 202, 0.92);
+      font-family: "Courier New", monospace;
+      font-size: 0.92rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .product-action,
+    .cart-action,
+    .cart-toggle {
+      padding: 14px 18px;
+      font-size: 0.76rem;
+    }
+
+    .product-action.is-primary,
+    .cart-action.is-primary,
+    .cart-toggle {
+      background: rgba(221, 176, 109, 0.12);
+    }
+
+    .product-note {
+      color: rgba(221, 176, 109, 0.68);
+      font-family: "Courier New", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .cart-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 22px;
+      height: 22px;
+      margin-left: 6px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(221, 176, 109, 0.18);
+      color: var(--ivory);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+    }
+
+    .cart-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 13;
+      pointer-events: none;
+    }
+
+    .cart-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100%;
+      padding: 22px 20px 30px;
+      background:
+        linear-gradient(180deg, rgba(10, 6, 4, 0.96), rgba(0, 0, 0, 0.98)),
+        rgba(0, 0, 0, 0.94);
+      border-left: 1px solid rgba(221, 176, 109, 0.14);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.42);
+      transform: translateX(100%);
+      opacity: 0;
+      overflow-y: auto;
+      pointer-events: auto;
+      transition: transform 0.45s cubic-bezier(.16,.9,.2,1), opacity 0.45s ease;
+    }
+
+    .cart-shell.is-open {
+      pointer-events: auto;
+    }
+
+    .cart-shell.is-open .cart-drawer {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .cart-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.48);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .cart-shell.is-open .cart-backdrop {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .cart-title {
+      margin: 0;
+      color: var(--ivory);
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .cart-close {
+      position: relative;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      width: min(18vw, 150px);
+      min-width: 104px;
+      height: 62px;
+      cursor: pointer;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .cart-close::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("ENVY RIBBON.png") center center / contain no-repeat;
+      opacity: 0.84;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 229, 189, 0.08))
+        drop-shadow(0 0 20px rgba(221, 176, 109, 0.12));
+    }
+
+    .cart-close img {
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      width: min(10vw, 92px);
+      min-width: 62px;
+      transform: translateX(-50%);
+      filter:
+        drop-shadow(0 0 8px rgba(255, 233, 199, 0.16))
+        drop-shadow(0 0 18px rgba(221, 176, 109, 0.14));
+    }
+
+    .cart-close:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .cart-items {
+      display: grid;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid rgba(221, 176, 109, 0.12);
+    }
+
+    .cart-item-preview {
+      display: contents;
+      cursor: pointer;
+    }
+
+    .cart-item-image {
+      display: grid;
+      place-items: center;
+      min-height: 110px;
+      background: radial-gradient(circle at center, rgba(221, 176, 109, 0.1), transparent 68%);
+    }
+
+    .cart-item-image img {
+      max-width: 100%;
+      max-height: 108px;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 18px 26px rgba(0, 0, 0, 0.4))
+        drop-shadow(0 0 14px rgba(221, 176, 109, 0.1));
+    }
+
+    .cart-item-name,
+    .cart-item-meta,
+    .cart-empty,
+    .cart-field label,
+    .cart-summary {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+    }
+
+    .cart-item-name {
+      color: var(--ivory);
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      line-height: 1.6;
+    }
+
+    .cart-item-meta {
+      margin-top: 6px;
+      color: rgba(221, 176, 109, 0.76);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      line-height: 1.9;
+    }
+
+    .cart-item-preview:hover .cart-item-name,
+    .cart-item-preview:hover .cart-item-meta {
+      color: var(--ivory);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .cart-item-actions button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: rgba(246, 230, 202, 0.78);
+      font-family: "Courier New", monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .cart-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(221, 176, 109, 0.12);
+    }
+
+    .cart-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .cart-field label {
+      color: rgba(221, 176, 109, 0.7);
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+    }
+
+    .cart-field input,
+    .cart-field textarea {
+      width: 100%;
+      border: 1px solid rgba(221, 176, 109, 0.14);
+      background: rgba(10, 6, 4, 0.7);
+      color: var(--ivory);
+      font-family: "Courier New", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 12px 12px;
+      resize: vertical;
+    }
+
+    .cart-summary {
+      margin-top: 10px;
+      color: rgba(246, 230, 202, 0.82);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      line-height: 1.8;
+    }
+
+    .cart-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .cart-empty {
+      color: rgba(246, 230, 202, 0.7);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      line-height: 1.9;
+      padding: 6px 0 4px;
+    }
+
+    .shirt-viewer-close {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: min(22vw, 180px);
+      min-width: 120px;
+      height: 72px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .shirt-viewer-close::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("ENVY RIBBON.png") center center / contain no-repeat;
+      opacity: 0.86;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 229, 189, 0.08))
+        drop-shadow(0 0 20px rgba(221, 176, 109, 0.12));
+    }
+
+    .shirt-viewer-close img {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: min(12vw, 108px);
+      min-width: 72px;
+      transform: translateX(-50%);
+      filter:
+        drop-shadow(0 0 8px rgba(255, 233, 199, 0.16))
+        drop-shadow(0 0 18px rgba(221, 176, 109, 0.14));
+    }
+
+    .shirt-viewer-close:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .scroll-space {
+      position: relative;
+      z-index: 1;
+      height: 420vh;
+    }
+
+    .scroll-space::before {
+      content: "";
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100vh;
+      pointer-events: none;
+    }
+
+    @keyframes noiseShift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(8px, -6px, 0); }
+    }
+
+    @keyframes angelHover {
+      from { transform: translateY(calc(12px + var(--hero-lift))) scale(1.03); }
+      to { transform: translateY(calc(0px + var(--hero-lift))) scale(1.06); }
+    }
+
+    @keyframes heroFlicker {
+      0%, 15%, 18%, 50%, 53%, 100% { opacity: 0.98; }
+      16%, 52% { opacity: 0.9; }
+      74% { opacity: 0.94; }
+    }
+
+    @keyframes garmentFloat {
+      from { transform: translateY(0) rotate(0deg) scale(1); }
+      to { transform: translateY(-14px) rotate(-2deg) scale(1.02); }
+    }
+
+    @keyframes crossSpinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes crossSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes spiritBoardFloat {
+      from {
+        transform: translateX(-50%) translateY(0px) scale(1);
+      }
+      to {
+        transform: translateX(-50%) translateY(18px) scale(1.018);
+      }
+    }
+
+    @keyframes spiritBoardFlicker {
+      0% { opacity: 0.62; }
+      8% { opacity: 0.56; }
+      14% { opacity: 0.64; }
+      31% { opacity: 0.58; }
+      49% { opacity: 0.66; }
+      63% { opacity: 0.54; }
+      78% { opacity: 0.61; }
+      100% { opacity: 0.6; }
+    }
+
+    @media (max-width: 980px) {
+      .hero-pane {
+        height: 50vh;
+      }
+
+      .rail-pane {
+        height: 50vh;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .hero-angel {
+        width: min(50vw, 420px);
+      }
+
+      .hero-brand-stack {
+        top: 8.5%;
+        width: min(32vw, 260px);
+      }
+
+      .hero-brand-stack .hero-title {
+        font-size: clamp(1.22rem, 2vw, 1.72rem);
+      }
+
+      .brand-mark {
+        width: min(34vw, 240px);
+      }
+
+      .brand-ribbon {
+        width: min(46vw, 340px);
+        min-width: 220px;
+      }
+
+      .panel {
+        width: min(52vw, 380px);
+      }
+
+      .floating-garment {
+        width: min(22vw, 210px);
+        bottom: calc(50vh - 48px);
+      }
+
+      .shirt-viewer-frame {
+        width: min(88vw, 720px);
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+      }
+
+      .return-cross {
+        right: 16px;
+        bottom: 16px;
+        width: 72px;
+      }
+
+      .catalogue-item {
+        width: min(15vw, 128px);
+        height: 122px;
+      }
+
+    }
+
+    @media (max-width: 720px) {
+      .hero-pane,
+      .rail-pane {
+        padding-inline: 12px;
+      }
+
+      .utility-menu {
+        top: 12px;
+        right: 12px;
+        gap: 10px;
+        font-size: 8px;
+        letter-spacing: 0.14em;
+      }
+
+      .hero-pane {
+        height: 48vh;
+      }
+
+      .rail-pane {
+        height: 52vh;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .hero-visual {
+        align-items: end;
+        min-height: 0;
+      }
+
+      .hero-brand-stack {
+        top: 6%;
+        width: min(52vw, 210px);
+      }
+
+      .hero-angel {
+        width: min(48vw, 220px);
+      }
+
+      .hero-copy {
+        justify-items: center;
+        text-align: center;
+        gap: 10px;
+        padding-top: 2px;
+        margin-top: 8px;
+      }
+
+      .meta-row {
+        display: none;
+      }
+
+      .brand-mark {
+        width: min(54vw, 210px);
+        min-width: 140px;
+      }
+
+      .brand-ribbon {
+        width: min(76vw, 320px);
+        min-width: 0;
+        height: 76px;
+        font-size: 9px;
+      }
+
+      .hero-title {
+        font-size: 0.92rem;
+        letter-spacing: 0.24em;
+      }
+
+      .hero-brand-stack .hero-title {
+        font-size: 1.02rem;
+        margin-top: 4px;
+      }
+
+      .hero-copy p {
+        max-width: 92%;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        line-height: 1.7;
+      }
+
+      .hero-links {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-links a {
+        min-width: 46%;
+        padding: 12px 14px;
+        font-size: 0.7rem;
+      }
+
+      .rail-head {
+        top: 14px;
+        font-size: 9px;
+        letter-spacing: 0.18em;
+      }
+
+      .panel {
+        width: 78vw;
+        min-width: 240px;
+      }
+
+      .catalogue-strip {
+        bottom: 18px;
+        gap: 8px;
+      }
+
+      .catalogue-item {
+        width: 84px;
+        min-width: 0;
+        height: 112px;
+      }
+
+      .catalogue-flip {
+        height: 80px;
+      }
+
+      .catalogue-label {
+        font-size: 8px;
+        letter-spacing: 0.1em;
+      }
+
+      .footer-banner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px 0 16px;
+      }
+
+      .footer-links {
+        gap: 10px;
+      }
+
+      .floating-garment {
+        right: 10px;
+        bottom: calc(52vh - 28px);
+        width: min(34vw, 170px);
+        min-width: 92px;
+        opacity: 0.82;
+      }
+
+      .shirt-viewer {
+        padding: 14px;
+      }
+
+      .shirt-viewer-frame {
+        width: min(94vw, 100%);
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 18px 18px 92px;
+      }
+
+      .shirt-viewer-close {
+        width: 132px;
+        min-width: 0;
+        height: 62px;
+      }
+
+      .shirt-viewer-close img {
+        width: 74px;
+        min-width: 0;
+      }
+
+      .shirt-viewer-visual {
+        min-height: 240px;
+      }
+
+      .product-sheet {
+        max-height: none;
+        overflow: visible;
+        padding-right: 0;
+      }
+
+    }
+    /* Restructured signature layout */
+    .hero-pane {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 100vh;
+      min-height: 100vh;
+      padding-top: 72px;
+    }
+
+    .hero-grid {
+      position: relative;
+      width: min(1440px, 100%);
+      height: 100%;
+      margin: 0 auto;
+      display: block;
+    }
+
+    #shirtViewerImage {
+      cursor: zoom-in;
+    }
+
+    .image-zoom {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .image-zoom.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .image-zoom-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      backdrop-filter: blur(16px);
+    }
+
+    .image-zoom img {
+      position: relative;
+      z-index: 1;
+      max-width: min(92vw, 1200px);
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 24px 42px rgba(0, 0, 0, 0.46))
+        drop-shadow(0 0 28px rgba(255, 236, 208, 0.12));
+      cursor: zoom-out;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      justify-content: flex-start;
+      align-items: end;
+      padding-left: clamp(12px, 2vw, 22px);
+      overflow: visible;
+    }
+
+    .hero-angel {
+      width: min(42vw, 620px);
+      max-width: 54%;
+      transform: translateY(26px) scale(1.02);
+    }
+
+    .hero-brand-stack {
+      top: clamp(68px, 10vh, 108px);
+      left: 65%;
+      width: min(34vw, 420px);
+      min-width: 240px;
+      gap: 0;
+      pointer-events: auto;
+      z-index: 5;
+      transform: translateX(-50%);
+    }
+
+    .hero-stack-copy {
+      width: min(100%, 430px);
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .hero-stack-meta {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(221, 176, 109, 0.76);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-stack-copy p {
+      margin: 0;
+      color: rgba(246, 230, 202, 0.86);
+      font-family: "Courier New", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      line-height: 1.72;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.42);
+    }
+
+    .brand-water-copy {
+      margin-top: -6px;
+      max-width: 520px;
+      text-align: center;
+      font-family: "Courier New", monospace;
+      font-size: 0.68rem;
+      line-height: 1.65;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(246, 230, 202, 0.72);
+    }
+
+    .hero-copy {
+      display: none !important;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .hero-links {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-links a {
+      min-width: 142px;
+      padding: 10px 14px;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+    }
+
+    .return-cross {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      top: auto;
+      width: clamp(64px, 8vw, 96px);
+      z-index: 24;
+    }
+
+    .page-content,
+    .lower-collection {
+      position: relative;
+      z-index: 3;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.78) 12%, rgba(0, 0, 0, 0.96));
+    }
+
+    .page-content {
+      margin-top: 100vh;
+      padding: 30px clamp(18px, 3vw, 42px) 56px;
+    }
+
+    .lower-collection {
+      z-index: 3;
+      margin-top: 0;
+      padding: 90px clamp(18px, 4vw, 58px);
+      background: linear-gradient(180deg, #050302, #000);
+      border-top: 1px solid rgba(221, 176, 109, 0.18);
+    }
+
+    .rail-pane {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      height: auto;
+      display: block;
+      padding-inline: 0;
+      margin: 0 0 28px;
+      background: none;
+      backdrop-filter: none;
+    }
+
+    .floating-garment,
+    .scroll-space {
+      display: none !important;
+    }
+
+    .floating-garment {
+      display: none !important;
+    }
+
+    .rail-shell {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      overflow: visible;
+      border-top: 1px solid rgba(221, 176, 109, 0.16);
+      padding-top: 20px;
+    }
+
+    .rail-head {
+      position: relative;
+      top: auto;
+      left: auto;
+      right: auto;
+      margin-bottom: 18px;
+      pointer-events: auto;
+    }
+
+    .rail-window {
+      position: relative;
+      inset: auto;
+      padding-top: 0;
+      padding-bottom: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      cursor: grab;
+    }
+
+    .rail-window::-webkit-scrollbar,
+    .catalogue-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rail-window.is-dragging {
+      cursor: grabbing;
+    }
+
+    .rail-track {
+      height: auto;
+      min-width: 100%;
+      transform: none !important;
+      will-change: auto;
+      padding-bottom: 6px;
+    }
+
+    .panel {
+      width: min(36vw, 440px);
+      min-width: 290px;
+      height: min(54vw, 520px);
+      border: 1px solid rgba(221, 176, 109, 0.12);
+    }
+
+    .catalogue-section,
+    .lane-section,
+    .footer-banner {
+      width: min(1480px, 100%);
+      margin-inline: auto;
+    }
+
+    .catalogue-section,
+    .lane-section {
+      border-top: 1px solid rgba(221, 176, 109, 0.16);
+      padding-top: 20px;
+      margin-bottom: 28px;
+    }
+
+    .catalogue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: rgba(221, 176, 109, 0.74);
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .catalogue-head strong {
+      color: var(--ivory);
+      font-weight: 400;
+    }
+
+    .catalogue-strip {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      z-index: auto;
+      justify-content: flex-start;
+      overflow-x: auto;
+      padding: 0 0 8px;
+      scrollbar-width: none;
+    }
+
+    .rail-pane .catalogue-strip {
+      display: none !important;
+    }
+
+    .rail-shell > .catalogue-strip,
+    .rail-shell > .footer-banner {
+      display: none;
+    }
+
+    .lower-section-title {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      color: var(--gold);
+      font-size: 0.78rem;
+      margin-bottom: 28px;
+    }
+
+    .section-break-brand {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      margin: 10px auto 34px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .section-break-brand span,
+    .section-break-brand strong {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+    }
+
+    .section-break-brand span {
+      color: rgba(221, 176, 109, 0.74);
+      font-size: 0.58rem;
+    }
+
+    .section-break-brand strong {
+      color: var(--ivory);
+      font-size: 0.92rem;
+      font-weight: 400;
+      text-shadow: 0 0 18px rgba(255, 230, 194, 0.08);
+    }
+
+    .product-scroll-row {
+      display: flex;
+      gap: 28px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 20px 0 38px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .product-scroll-row::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .product-scroll-row::-webkit-scrollbar-thumb {
+      background: rgba(221, 176, 109, 0.35);
+    }
+
+    .product-card {
+      flex: 0 0 min(280px, 72vw);
+      scroll-snap-align: start;
+      text-align: center;
+    }
+
+    .product-card[data-shirt-viewer] {
+      cursor: pointer;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5));
+    }
+
+    .product-card h3,
+    .product-card .catalogue-label,
+    .product-card .panel-title {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.78rem;
+      color: var(--ivory);
+    }
+
+    .signature-recent-stage {
+      display: grid;
+      gap: 18px;
+      margin-top: 10px;
+      padding: 24px 0 12px;
+    }
+
+    .signature-recent-stage .recent-head {
+      display: grid;
+      gap: 12px;
+    }
+
+    .signature-recent-stage .stage-kicker,
+    .signature-recent-stage .stage-title,
+    .signature-recent-stage .stage-text,
+    .signature-recent-stage .recent-card-title,
+    .signature-recent-stage .recent-card-meta,
+    .signature-recent-stage .recent-nav button {
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+    }
+
+    .signature-recent-stage .stage-kicker {
+      color: rgba(221, 176, 109, 0.72);
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+    }
+
+    .signature-recent-stage .recent-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .signature-recent-stage .stage-title {
+      margin: 0;
+      color: var(--ivory);
+      font-size: 0.92rem;
+      letter-spacing: 0.22em;
+      font-weight: 400;
+      text-shadow: 0 0 18px rgba(255, 230, 194, 0.08);
+    }
+
+    .signature-recent-stage .stage-text {
+      margin: 0;
+      color: rgba(236, 217, 186, 0.72);
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      line-height: 1.72;
+    }
+
+    .signature-recent-stage .recent-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .signature-recent-stage .recent-nav button {
+      border: 1px solid rgba(221, 176, 109, 0.22);
+      background: rgba(8, 5, 3, 0.46);
+      color: rgba(240, 221, 191, 0.94);
+      padding: 10px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, opacity 0.3s ease, background 0.3s ease;
+    }
+
+    .signature-recent-stage .recent-nav button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(242, 211, 158, 0.48);
+      background: rgba(14, 10, 7, 0.64);
+    }
+
+    .signature-recent-stage .recent-nav button:disabled {
+      opacity: 0.34;
+      cursor: default;
+    }
+
+    .signature-recent-stage .recent-empty {
+      margin: 0;
+      color: rgba(232, 216, 191, 0.62);
+      font-family: "Courier New", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .signature-recent-stage .recent-rail {
+      position: relative;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding: 4px 0 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(221, 176, 109, 0.35) rgba(0, 0, 0, 0.22);
+    }
+
+    .signature-recent-stage .recent-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      padding: 0 0 6px;
+    }
+
+    .signature-recent-stage .recent-card {
+      width: min(22vw, 220px);
+      min-width: 180px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      overflow: visible;
+      box-shadow: none;
+      transition: transform 0.42s ease, filter 0.42s ease;
+    }
+
+    .signature-recent-stage .recent-card:hover {
+      transform: translateY(-6px);
+      filter: brightness(1.04);
+    }
+
+    .signature-recent-stage .recent-card-media {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      padding: 10px 10px 8px;
+    }
+
+    .signature-recent-stage .recent-card-media img {
+      width: 100%;
+      max-width: 190px;
+      height: 190px;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 22px 36px rgba(0, 0, 0, 0.46))
+        drop-shadow(0 0 18px rgba(221, 176, 109, 0.08));
+      transition: transform 0.42s ease, filter 0.42s ease;
+    }
+
+    .signature-recent-stage .recent-card:hover .recent-card-media img {
+      transform: scale(1.05) translateY(-4px);
+      filter:
+        drop-shadow(0 26px 40px rgba(0, 0, 0, 0.48))
+        drop-shadow(0 0 22px rgba(221, 176, 109, 0.14));
+    }
+
+    .signature-recent-stage .recent-card-copy {
+      padding: 8px 6px 0;
+    }
+
+    .signature-recent-stage .recent-card-title {
+      margin: 0 0 6px;
+      color: var(--ivory);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+    }
+
+    .signature-recent-stage .recent-card-meta {
+      margin: 0;
+      color: rgba(221, 176, 109, 0.82);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      line-height: 1.68;
+    }
+
+    .catalogue-item {
+      flex: 0 0 auto;
+      width: min(12vw, 148px);
+    }
+
+    .footer-banner {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      z-index: auto;
+      min-height: 0;
+      margin-top: 10px;
+      border: 1px solid rgba(221, 176, 109, 0.12);
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(8, 5, 3, 0.18), rgba(0, 0, 0, 0.72)),
+        rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(16px);
+    }
+
+    @media (max-width: 980px) {
+      .hero-brand-stack {
+        left: 66%;
+        width: min(42vw, 340px);
+        min-width: 220px;
+      }
+
+      .hero-angel {
+        width: min(52vw, 440px);
+        max-width: 60%;
+      }
+
+      .page-content {
+        padding-top: 24px;
+      }
+
+      .catalogue-item {
+        width: min(18vw, 136px);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero-pane {
+        padding-top: 58px;
+      }
+
+      .hero-visual {
+        justify-content: center;
+        align-items: end;
+        padding-left: 0;
+      }
+
+      .hero-angel {
+        width: min(58vw, 260px);
+        max-width: 68%;
+        transform: translateY(18px) scale(1);
+      }
+
+      .descending-angel {
+        width: min(92vw, 460px);
+        top: 14vh;
+        opacity: 0.28;
+      }
+
+      .hero-spirit-board {
+        width: min(86vw, 360px);
+        top: 10vh;
+      }
+
+      .hero-brand-stack {
+        left: 50%;
+        top: 70px;
+        width: min(74vw, 290px);
+        min-width: 0;
+      }
+
+      .hero-stack-copy {
+        gap: 10px;
+      }
+
+      .hero-stack-meta {
+        justify-content: center;
+        gap: 12px;
+        font-size: 8px;
+      }
+
+      .hero-stack-copy p {
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+      }
+
+      .hero-links {
+        width: 100%;
+      }
+
+      .hero-links a {
+        min-width: 0;
+        width: calc(50% - 6px);
+      }
+
+      .return-cross {
+        width: 64px;
+        right: 14px;
+        bottom: 16px;
+        top: auto;
+      }
+
+
+      .page-content {
+        padding: 22px 12px 42px;
+      }
+
+      .rail-head,
+      .catalogue-head {
+        font-size: 9px;
+        letter-spacing: 0.18em;
+      }
+
+      .panel {
+        width: 78vw;
+        min-width: 240px;
+        height: 114vw;
+        max-height: 460px;
+      }
+
+      .catalogue-item {
+        width: 98px;
+        height: 118px;
+      }
+
+      .catalogue-flip {
+        height: 82px;
+      }
+
+      .footer-banner {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+
+      .section-break-brand {
+        margin-bottom: 26px;
+      }
+    }
+
+
+    /* ===== FINAL LAYERING + BRAND BANNER UPDATE =====
+       Angel sits BEHIND the clothes. Product rails and clothes sit above it.
+       Top-left mini logo gives the page a real fashion-site header feel.
+       Bottom brand banner uses existing ENVY assets, no extra image required.
+    */
+    .descending-angel {
+      z-index: 1 !important;
+      opacity: 0.20 !important;
+      width: min(96vw, 1280px) !important;
+      top: 12vh !important;
+      transform: translate3d(-50%, var(--angel-descent), 0) scale(1.08) rotate(-7deg) !important;
+      mix-blend-mode: screen !important;
+      filter:
+        brightness(1.1)
+        contrast(1.04)
+        drop-shadow(0 34px 58px rgba(0, 0, 0, 0.44))
+        drop-shadow(0 0 76px rgba(221, 176, 109, 0.24)) !important;
+    }
+
+    .hero-spirit-board {
+      z-index: 2 !important;
+      opacity: 0.36 !important;
+    }
+
+    .hero-pane,
+    .page-content,
+    .lower-collection,
+    .rail-pane,
+    .rail-shell,
+    .rail-window,
+    .rail-track,
+    .panel,
+    .catalogue-section,
+    .lane-section,
+    .footer-banner {
+      position: relative;
+      z-index: 5;
+    }
+
+    .panel.garment-panel img,
+    .product-card img,
+    .catalogue-image img {
+      position: relative;
+      z-index: 7;
+    }
+
+    .site-mini-logo {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: rgba(246, 230, 202, 0.88);
+      font-family: "Courier New", monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 18px rgba(221, 176, 109, 0.1));
+    }
+
+    .site-mini-logo img {
+      width: clamp(92px, 9vw, 142px);
+      height: auto;
+      display: block;
+    }
+
+    .site-mini-logo span {
+      display: none;
+      white-space: nowrap;
+      color: rgba(221, 176, 109, 0.72);
+    }
+
+    .site-mini-logo:hover {
+      opacity: 1;
+      filter:
+        drop-shadow(0 0 16px rgba(255, 232, 200, 0.12))
+        drop-shadow(0 0 28px rgba(221, 176, 109, 0.14));
+    }
+
+    .signature-bottom-banner {
+      position: relative;
+      z-index: 8;
+      width: min(1120px, 94vw);
+      margin: 86px auto 52px;
+      padding: clamp(28px, 4vw, 54px) clamp(18px, 4vw, 54px);
+      border-top: 1px solid rgba(221, 176, 109, 0.18);
+      border-bottom: 1px solid rgba(221, 176, 109, 0.18);
+      background:
+        radial-gradient(circle at 50% 38%, rgba(221, 176, 109, 0.1), transparent 42%),
+        linear-gradient(90deg, rgba(0,0,0,0), rgba(12, 8, 5, 0.72) 18%, rgba(12, 8, 5, 0.72) 82%, rgba(0,0,0,0));
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .signature-bottom-banner::before,
+    .signature-bottom-banner::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: min(28vw, 280px);
+      height: min(28vw, 280px);
+      background: url("envy-cross.png") center / contain no-repeat;
+      opacity: 0.12;
+      filter: brightness(1.2) drop-shadow(0 0 26px rgba(221, 176, 109, 0.18));
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .signature-bottom-banner::before {
+      left: -58px;
+      transform: translateY(-50%) rotate(-18deg);
+    }
+
+    .signature-bottom-banner::after {
+      right: -58px;
+      transform: translateY(-50%) rotate(18deg);
+    }
+
+    .bottom-banner-logo {
+      width: min(420px, 72vw);
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+      filter:
+        drop-shadow(0 0 10px rgba(255, 233, 199, 0.12))
+        drop-shadow(0 0 24px rgba(221, 176, 109, 0.14));
+    }
+
+    .bottom-banner-ribbon {
+      position: relative;
+      width: min(540px, 84vw);
+      height: 98px;
+      margin: -14px auto 0;
+      display: grid;
+      place-items: center;
+      color: rgba(246, 230, 202, 0.96);
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(255, 233, 199, 0.16);
+    }
+
+    .bottom-banner-ribbon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("ENVY RIBBON.png") center / contain no-repeat;
+      opacity: 0.82;
+      filter:
+        drop-shadow(0 0 8px rgba(255, 235, 202, 0.08))
+        drop-shadow(0 0 22px rgba(221, 176, 109, 0.12));
+    }
+
+    .bottom-banner-ribbon span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bottom-banner-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+      margin: 8px auto 0;
+      color: rgba(246, 230, 202, 0.76);
+      font-family: "Courier New", monospace;
+      font-size: clamp(0.68rem, 1vw, 0.82rem);
+      letter-spacing: 0.12em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .bottom-banner-crosses {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 22px;
+      opacity: 0.78;
+    }
+
+    .bottom-banner-crosses img {
+      width: 42px;
+      height: auto;
+      filter: drop-shadow(0 0 14px rgba(255, 236, 208, 0.14));
+    }
+
+    @media (min-width: 980px) {
+      .site-mini-logo span {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .site-mini-logo {
+        top: 12px;
+        left: 12px;
+      }
+
+      .site-mini-logo img {
+        width: 92px;
+      }
+
+      .descending-angel {
+        opacity: 0.16 !important;
+        width: min(120vw, 620px) !important;
+        top: 18vh !important;
+      }
+
+      .signature-bottom-banner {
+        margin-top: 54px;
+        padding: 30px 14px;
+      }
+
+      .bottom-banner-ribbon {
+        height: 78px;
+        font-size: 8px;
+        letter-spacing: 0.18em;
+      }
+    }
+
+
+    /* ===== V4 TOP FIX + MID SCENE BREAK ===== */
+    .hero-pane {
+      height: 170px !important;
+      min-height: 170px !important;
+      padding-top: 0 !important;
+      overflow: visible !important;
+      border-bottom: 1px solid rgba(221, 176, 109, 0.2) !important;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.82) 72%, rgba(0, 0, 0, 0.54)),
+        radial-gradient(circle at 32% 0%, rgba(221, 176, 109, 0.12), transparent 32%) !important;
+    }
+
+    .hero-brand-stack,
+    .hero-copy,
+    .hero-spirit-board {
+      display: none !important;
+    }
+
+    .hero-grid {
+      height: 170px !important;
+      min-height: 170px !important;
+      width: 100% !important;
+      max-width: none !important;
+      overflow: visible !important;
+    }
+
+    .hero-visual {
+      position: absolute !important;
+      left: clamp(180px, 20vw, 360px) !important;
+      top: -66px !important;
+      width: min(42vw, 560px) !important;
+      height: 330px !important;
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      overflow: visible !important;
+      pointer-events: none !important;
+    }
+
+    .hero-visual::before {
+      inset: 18% 5% auto 5% !important;
+      height: 64% !important;
+      background: radial-gradient(circle at center, rgba(221, 176, 109, 0.18), transparent 68%) !important;
+    }
+
+    .hero-angel {
+      width: min(36vw, 520px) !important;
+      max-width: none !important;
+      opacity: 0.78 !important;
+      transform: translateY(-8px) scale(1.08) !important;
+      mix-blend-mode: screen !important;
+      filter:
+        brightness(1.1)
+        contrast(1.08)
+        drop-shadow(0 34px 58px rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 62px rgba(221, 176, 109, 0.24)) !important;
+    }
+
+    .page-content {
+      margin-top: 170px !important;
+      padding-top: 72px !important;
+    }
+
+    .site-mini-logo {
+      top: 22px !important;
+      left: 22px !important;
+    }
+
+    .site-mini-logo img {
+      width: clamp(104px, 9.6vw, 152px) !important;
+    }
+
+    .utility-menu {
+      top: 34px !important;
+      right: clamp(18px, 3vw, 42px) !important;
+    }
+
+    .signature-mid-scene {
+      position: relative;
+      z-index: 7;
+      width: min(1260px, 96vw);
+      min-height: 430px;
+      margin: 76px auto 86px !important;
+      padding: clamp(54px, 6vw, 88px) clamp(18px, 4vw, 54px) !important;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      border-top: 1px solid rgba(221, 176, 109, 0.18);
+      border-bottom: 1px solid rgba(221, 176, 109, 0.18);
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.36) 46%, rgba(0,0,0,0.84)),
+        radial-gradient(circle at 50% 34%, rgba(221, 176, 109, 0.13), transparent 42%) !important;
+    }
+
+    .signature-mid-scene .mid-scene-angel {
+      position: absolute;
+      left: 11%;
+      top: -15%;
+      width: min(44vw, 520px);
+      opacity: 0.42;
+      z-index: -1;
+      transform: rotate(-7deg);
+      mix-blend-mode: screen;
+      filter:
+        brightness(1.16)
+        contrast(1.08)
+        drop-shadow(0 36px 64px rgba(0, 0, 0, 0.5))
+        drop-shadow(0 0 72px rgba(221, 176, 109, 0.22));
+    }
+
+    .signature-mid-scene .mid-scene-board {
+      position: absolute;
+      right: 5%;
+      top: 13%;
+      width: min(48vw, 620px);
+      opacity: 0.22;
+      z-index: -1;
+      mix-blend-mode: screen;
+      filter: brightness(0.8) contrast(1.1) drop-shadow(0 0 44px rgba(221,176,109,0.12));
+    }
+
+    .signature-mid-scene .bottom-banner-logo {
+      width: min(360px, 66vw) !important;
+      margin-bottom: -6px !important;
+      opacity: 0.9;
+    }
+
+    .signature-mid-scene .bottom-banner-ribbon {
+      height: 86px !important;
+      margin-top: -18px !important;
+    }
+
+    .signature-mid-scene .bottom-banner-copy {
+      max-width: 790px;
+      font-size: clamp(0.62rem, 0.9vw, 0.78rem) !important;
+      color: rgba(246, 230, 202, 0.72) !important;
+    }
+
+    .signature-mid-scene .bottom-banner-crosses {
+      margin-top: 18px !important;
+    }
+
+    @media (max-width: 720px) {
+      .hero-pane,
+      .hero-grid {
+        height: 132px !important;
+        min-height: 132px !important;
+      }
+
+      .hero-visual {
+        left: 26% !important;
+        top: -34px !important;
+        width: 52vw !important;
+        height: 230px !important;
+      }
+
+      .hero-angel {
+        width: min(54vw, 260px) !important;
+        opacity: 0.58 !important;
+      }
+
+      .page-content {
+        margin-top: 132px !important;
+        padding-top: 38px !important;
+      }
+
+      .utility-menu {
+        top: 18px !important;
+      }
+
+      .site-mini-logo img {
+        width: 92px !important;
+      }
+
+      .signature-mid-scene {
+        min-height: 360px;
+        margin: 48px auto 60px !important;
+      }
+
+      .signature-mid-scene .mid-scene-angel {
+        width: 72vw;
+        left: -8%;
+        top: -4%;
+        opacity: 0.28;
+      }
+
+      .signature-mid-scene .mid-scene-board {
+        width: 84vw;
+        right: -24%;
+        top: 18%;
+        opacity: 0.16;
+      }
+    }
+
+    /* Floating garment cleanup */
+    .rail-shell,
+    .panel,
+    .panel.garment-panel,
+    .catalogue-item,
+    .product-card,
+    .catalogue-flip,
+    .catalogue-image,
+    .catalogue-section,
+    .lane-section {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+      isolation: isolate;
+    }
+
+    .rail-shell,
+    .catalogue-section,
+    .lane-section {
+      padding-top: 0 !important;
+    }
+
+    .panel::after {
+      display: none !important;
+    }
+
+    .panel .panel-copy {
+      background: transparent !important;
+      backdrop-filter: none !important;
+    }
+
+    .catalogue-image img,
+    .panel.garment-panel img,
+    .product-card img {
+      transition: transform 0.45s ease, filter 0.45s ease;
+    }
+
+    .shirt-viewer-frame {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+
+    .shirt-viewer-visual {
+      overflow: hidden;
+    }
+
+    .floating-garment img[src$="envy-cross-tee-board.png"],
+    .cart-item-image img[src$="envy-cross-tee-board.png"],
+    .catalogue-image img[src$="envy-cross-tee-board.png"],
+    .cart-item-image img[src$="envy-cross-hood-board.png"],
+    .catalogue-image img[src$="envy-cross-hood-board.png"],
+    .cart-item-image img[src$="envy-cross-tee-lookbook.png"],
+    .catalogue-image img[src$="envy-cross-tee-lookbook.png"],
+    .cart-item-image img[src$="envy-cross-hood-lookbook.png"],
+    .catalogue-image img[src$="envy-cross-hood-lookbook.png"],
+    .cart-item-image img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .catalogue-image img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-board.png"],
+    .panel.garment-panel img[src$="envy-cross-hood-board.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-lookbook.png"],
+    .panel.garment-panel img[src$="envy-cross-hood-lookbook.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    #shirtViewerImage[src$="envy-cross-tee-board.png"],
+    #shirtViewerImage[src$="envy-cross-hood-board.png"],
+    #shirtViewerImage[src$="envy-cross-tee-lookbook.png"],
+    #shirtViewerImage[src$="envy-cross-hood-lookbook.png"],
+    #shirtViewerImage[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-board.png"],
+    #signatureImageZoomImg[src$="envy-cross-hood-board.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-cross-hood-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-fuck-up-lookbook.png"] {
+      object-fit: contain;
+      object-position: center center;
+    }
+
+    .floating-garment,
+    .panel.garment-panel[data-shirt-viewer="envy-shirt-legacy-tee.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-cross-tee-board.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-cross-hood-board.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-cross-tee-lookbook.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-cross-hood-lookbook.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-cross-tee-fuck-up-lookbook.png"],
+    .panel.garment-panel[data-shirt-viewer="envy-signature-tee-board.png"],
+    .product-card[data-shirt-viewer="envy-shirt-legacy-tee.png"],
+    .product-card[data-shirt-viewer="envy-cross-tee-board.png"],
+    .product-card[data-shirt-viewer="envy-cross-hood-board.png"],
+    .product-card[data-shirt-viewer="envy-cross-tee-lookbook.png"],
+    .product-card[data-shirt-viewer="envy-cross-hood-lookbook.png"],
+    .product-card[data-shirt-viewer="envy-cross-tee-fuck-up-lookbook.png"],
+    .product-card[data-shirt-viewer="envy-signature-tee-board.png"] {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    .floating-garment img,
+    .panel.garment-panel img[src$="envy-shirt-legacy-tee.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-board.png"],
+    .panel.garment-panel img[src$="envy-cross-hood-board.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-lookbook.png"],
+    .panel.garment-panel img[src$="envy-cross-hood-lookbook.png"],
+    .panel.garment-panel img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .panel.garment-panel img[src$="envy-signature-tee-board.png"],
+    .product-card img[src$="envy-shirt-legacy-tee.png"],
+    .product-card img[src$="envy-cross-tee-board.png"],
+    .product-card img[src$="envy-cross-hood-board.png"],
+    .product-card img[src$="envy-cross-tee-lookbook.png"],
+    .product-card img[src$="envy-cross-hood-lookbook.png"],
+    .product-card img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .product-card img[src$="envy-signature-tee-board.png"],
+    .catalogue-image img[src$="envy-shirt-legacy-tee.png"],
+    .catalogue-image img[src$="envy-cross-tee-board.png"],
+    .catalogue-image img[src$="envy-cross-hood-board.png"],
+    .catalogue-image img[src$="envy-cross-tee-lookbook.png"],
+    .catalogue-image img[src$="envy-cross-hood-lookbook.png"],
+    .catalogue-image img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .catalogue-image img[src$="envy-signature-tee-board.png"],
+    .cart-item-image img[src$="envy-shirt-legacy-tee.png"],
+    .cart-item-image img[src$="envy-cross-tee-board.png"],
+    .cart-item-image img[src$="envy-cross-hood-board.png"],
+    .cart-item-image img[src$="envy-cross-tee-lookbook.png"],
+    .cart-item-image img[src$="envy-cross-hood-lookbook.png"],
+    .cart-item-image img[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    .cart-item-image img[src$="envy-signature-tee-board.png"],
+    #shirtViewerImage[src$="envy-shirt-legacy-tee.png"],
+    #shirtViewerImage[src$="envy-cross-tee-board.png"],
+    #shirtViewerImage[src$="envy-cross-hood-board.png"],
+    #shirtViewerImage[src$="envy-cross-tee-lookbook.png"],
+    #shirtViewerImage[src$="envy-cross-hood-lookbook.png"],
+    #shirtViewerImage[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    #shirtViewerImage[src$="envy-signature-tee-board.png"],
+    #signatureImageZoomImg[src$="envy-shirt-legacy-tee.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-board.png"],
+    #signatureImageZoomImg[src$="envy-cross-hood-board.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-cross-hood-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-cross-tee-fuck-up-lookbook.png"],
+    #signatureImageZoomImg[src$="envy-signature-tee-board.png"] {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+      filter: none !important;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="experience" id="signatureTop">
+    <a class="site-mini-logo" href="#signatureTop" aria-label="Return to top of Signature Collection">
+      <img src="envynomadix-logo-cutout.png" alt="ENVY" />
+      <span>signature</span>
+    </a>
+    <div class="bg" aria-hidden="true"></div>
+    <div class="static" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="hero-spirit-board" aria-hidden="true">
+      <img src="Ancient symbols in neon glow.png" alt="" />
+    </div>
+    <div class="descending-angel" aria-hidden="true">
+      <img src="ANGELL ENTER.png" alt="" />
+    </div>
+    <nav class="utility-menu" aria-label="Signature utilities">
+      <a href="#railStart">catalogue</a>
+      <a href="#footerBanner">company</a>
+      <a href="https://instagram.com/envynomadixofficial" target="_blank" rel="noreferrer">social</a>
+      <button type="button" id="cartToggle">cart <span class="cart-pill" id="cartCount">0</span></button>
+    </nav>
+
+    <section class="hero-pane">
+      <div class="hero-brand-stack">
+        <img class="brand-mark" src="envynomadix-logo-cutout.png" alt="Envynomadix" />
+        <div class="brand-ribbon"><span id="signatureRibbonLine">never replicated</span></div>
+        <div class="hero-stack-copy">
+          <div class="hero-stack-meta">
+            <span>envynomadix</span>
+            <span>signature collection</span>
+          </div>
+          <p class="brand-water-copy">
+            the composition of waters, movement, growth, embodying and disembodying.
+          </p>
+          <div class="hero-links">
+            <a href="envynomadix.html">return to enter</a>
+            <a href="#railStart">drop into rail</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-visual">
+          <img class="hero-angel" src="ANGELL ENTER.png" alt="Envynomadix angel artwork" />
+        </div>
+
+        <div class="hero-copy">
+          <div class="meta-row">
+            <span>envynomadix</span>
+            <span>signature collection</span>
+          </div>
+          <p>
+            ✠ N̷. the composition of waters, movement, growth, embodying and disembodying, drawing the spirits from bodies and bonding the spirits within bodies
+          </p>
+          <div class="hero-links">
+            <a href="envynomadix.html">return to enter</a>
+            <a href="#railStart">drop into rail</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="return-cross" href="envynomadixrebirth.html#cataloguePhase" aria-label="Return to Envynomadix rebirth signature collection">
+      <img src="envy-cross.png" alt="Envy cross return to enter" />
+    </a>
+
+    <div class="page-content lower-collection">
+    <section class="rail-pane" id="railStart">
+      <div class="floating-garment" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back." aria-label="Open Envy Shirt Legacy Tee">
+        <img src="envy-shirt-legacy-tee.png" alt="" />
+      </div>
+      <div class="rail-shell">
+        <div class="rail-head">
+          <span>scroll to move</span>
+          <strong>Signature Collection</strong>
+        </div>
+        <div class="catalogue-strip" aria-label="Catalogue">
+          <article class="catalogue-item" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">
+            <div class="catalogue-flip">
+              <div class="catalogue-image primary"><img src="envy-shirt-legacy-tee.png" alt="Envy Shirt Legacy Tee catalogue view" /></div>
+              <div class="catalogue-image alt"><img src="envy-cross.png" alt="Envy cross alternate view" /></div>
+            </div>
+            <div class="catalogue-label">legacy deep v</div>
+          </article>
+
+          <article class="catalogue-item" data-shirt-viewer="envy-cross-hood-board.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">
+            <div class="catalogue-flip">
+              <div class="catalogue-image primary"><img src="envy-cross-hood-board.png" alt="Distressed vicuna hood catalogue view" /></div>
+              <div class="catalogue-image alt"><img src="envy-cross-hood-lookbook.png" alt="Distressed vicuna hood alternate view" /></div>
+            </div>
+            <div class="catalogue-label">vicuna hood</div>
+          </article>
+
+          <article class="catalogue-item" data-shirt-viewer="envy-cross-tee-board.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">
+            <div class="catalogue-flip">
+              <div class="catalogue-image primary"><img src="envy-cross-tee-board.png" alt="Fuck up tee catalogue view" /></div>
+              <div class="catalogue-image alt"><img src="envy-cross-tee-fuck-up-lookbook.png" alt="Fuck up tee alternate view" /></div>
+            </div>
+            <div class="catalogue-label">fuck up tee</div>
+          </article>
+
+          <article class="catalogue-item" data-shirt-viewer="envy-cross-tee-lookbook.png" data-product="Crossback Deep V Tee" data-price="$160.00" data-description="Relaxed deep v tee with a stripped front and the envy cross blown large across the back.">
+            <div class="catalogue-flip">
+              <div class="catalogue-image primary"><img src="envy-cross-tee-lookbook.png" alt="Crossback deep v tee catalogue view" /></div>
+              <div class="catalogue-image alt"><img src="envy-cross.png" alt="Envy cross alternate view" /></div>
+            </div>
+            <div class="catalogue-label">crossback</div>
+          </article>
+        </div>
+        <div class="rail-window" data-rail-window>
+          <div class="rail-track" id="railTrack">
+            <article class="panel garment-panel" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">
+              <img src="envy-shirt-legacy-tee.png" alt="Envy Shirt Legacy Tee cutout" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 01</div>
+                <div class="panel-title">Envy Shirt Legacy Tee</div>
+                <div class="panel-note">Lead garment / legacy deep v / house shirt</div>
+              </div>
+            </article>
+
+            <article class="panel garment-panel" data-shirt-viewer="envy-cross-hood-lookbook.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">
+              <img src="envy-cross-hood-lookbook.png" alt="Distressed vicuna hood lookbook" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 02</div>
+                <div class="panel-title">Distressed Vicuna Hood</div>
+                <div class="panel-note">Second in line / washed body / hooded crossback</div>
+              </div>
+            </article>
+
+            <article class="panel garment-panel" data-shirt-viewer="envy-cross.png" data-product="Envy Cross" data-price="$0.00" data-description="Primary house symbol threaded through the signature line.">
+              <img src="envy-cross.png" alt="Envy cross emblem" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 03</div>
+                <div class="panel-title">Envy Cross</div>
+                <div class="panel-note">Main symbol carried through the house</div>
+              </div>
+            </article>
+
+            <article class="panel garment-panel" data-shirt-viewer="envy-cross-tee-board.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">
+              <img src="envy-cross-tee-board.png" alt="Fuck up tee board" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 04</div>
+                <div class="panel-title">Fuck Up Tee</div>
+                <div class="panel-note">Scarred front / chrome crossback</div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <img src="envy-shirt-legacy-tee.png" alt="Envy Shirt Legacy Tee cutout" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 05</div>
+                <div class="panel-title">Legacy Form</div>
+                <div class="panel-note">Main house shirt replacing the old 3d render</div>
+              </div>
+            </article>
+
+            <article class="panel garment-panel" data-shirt-viewer="envy-cross-tee-fuck-up-lookbook.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">
+              <img src="envy-cross-tee-fuck-up-lookbook.png" alt="Fuck up tee lookbook" />
+              <div class="panel-copy">
+                <div class="panel-kicker">signature / 06</div>
+                <div class="panel-title">Fuck Up Tee</div>
+                <div class="panel-note">lookbook view / scarred front / chrome crossback</div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <footer class="footer-banner" id="footerBannerHidden">
+          <div class="footer-group">
+            <div class="footer-kicker">company</div>
+            <div class="footer-links">
+              <a href="envynomadix.html">enter page</a>
+              <a href="#railStart">signature collection</a>
+              <button type="button" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">featured shirt</button>
+            </div>
+          </div>
+          <div class="footer-group">
+            <div class="footer-kicker">social</div>
+            <div class="footer-links">
+              <a href="https://instagram.com/envynomadixofficial" target="_blank" rel="noreferrer">instagram</a>
+              <a href="https://nates-world.neocities.org/envynomadix" target="_blank" rel="noreferrer">live page</a>
+              <a href="#railStart">archive</a>
+            </div>
+          </div>
+          <div class="footer-group">
+            <div class="footer-kicker">catalogue</div>
+            <div class="footer-links">
+              <button type="button" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">legacy deep v</button>
+              <button type="button" data-shirt-viewer="envy-cross-hood-board.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">hood</button>
+              <button type="button" data-shirt-viewer="envy-cross-tee-board.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">fuck up tee</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+      </section>
+
+      <div class="section-break-brand" aria-hidden="true">
+        <span>envynomadix</span>
+        <strong>signature collection</strong>
+      </div>
+
+  
+    <section class="signature-bottom-banner signature-mid-scene" aria-label="Envynomadix signature banner">
+      <img class="mid-scene-angel" src="ANGELL ENTER.png" alt="" aria-hidden="true" />
+      <img class="mid-scene-board" src="Ancient symbols in neon glow.png" alt="" aria-hidden="true" />
+      <img class="bottom-banner-logo" src="envynomadix-logo-cutout.png" alt="Envynomadix" />
+      <div class="bottom-banner-ribbon"><span>signature collection</span></div>
+      <p class="bottom-banner-copy">
+        ✠ N̷. the composition of waters, movement, growth, embodying and disembodying, drawing the spirits from bodies and bonding the spirits within bodies
+      </p>
+      <div class="bottom-banner-crosses" aria-hidden="true">
+        <img src="envy-cross.png" alt="" />
+        <img src="envy-cross.png" alt="" />
+        <img src="envy-cross.png" alt="" />
+      </div>
+    </section>
+
+      <div class="section-break-brand" aria-hidden="true">
+        <span>envynomadix</span>
+        <strong>signature collection</strong>
+      </div>
+
+      <section class="rail-pane lane-section" id="productLines">
+        <div class="rail-shell">
+          <div class="rail-head">
+            <span>scroll to move</span>
+            <strong class="lower-section-title">More Product Lines</strong>
+          </div>
+          <div class="rail-window" data-rail-window>
+            <div class="rail-track product-scroll-row" id="secondaryRailTrack">
+              <article class="panel garment-panel product-card" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">
+                <img src="envy-shirt-legacy-tee.png" alt="Envy Shirt Legacy Tee" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 01</div>
+                  <div class="panel-title">Legacy Deep V</div>
+                  <div class="panel-note">Main shirt / crystal script / polished black field</div>
+                </div>
+              </article>
+
+              <article class="panel garment-panel product-card" data-shirt-viewer="envy-cross-hood-board.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">
+                <img src="envy-cross-hood-board.png" alt="Distressed vicuna hood board" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 02</div>
+                  <div class="panel-title">Distressed Vicuna Hood</div>
+                  <div class="panel-note">Board view / washed body / hooded archive line</div>
+                </div>
+              </article>
+
+              <article class="panel garment-panel product-card" data-shirt-viewer="envy-cross.png" data-product="Envy Cross" data-price="$0.00" data-description="Primary house symbol threaded through the signature line.">
+                <img src="envy-cross.png" alt="Envy cross emblem" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 03</div>
+                  <div class="panel-title">House Cross</div>
+                  <div class="panel-note">Chrome insignia / anchor symbol / recurring brand mark</div>
+                </div>
+              </article>
+
+              <article class="panel garment-panel product-card" data-shirt-viewer="envy-cross-tee-lookbook.png" data-product="Crossback Deep V Tee" data-price="$160.00" data-description="Relaxed deep v tee with a stripped front and the envy cross blown large across the back.">
+                <img src="envy-cross-tee-lookbook.png" alt="Crossback deep v tee" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 04</div>
+                  <div class="panel-title">Crossback Deep V Tee</div>
+                  <div class="panel-note">Relaxed line / stripped body / oversized back mark</div>
+                </div>
+              </article>
+
+              <article class="panel garment-panel product-card" data-shirt-viewer="envy-cross-tee-fuck-up-lookbook.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">
+                <img src="envy-cross-tee-fuck-up-lookbook.png" alt="Fuck up tee lookbook" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 05</div>
+                  <div class="panel-title">Fuck Up Tee</div>
+                  <div class="panel-note">Model pass / scarred front / house crossback</div>
+                </div>
+              </article>
+
+              <article class="panel garment-panel product-card" data-shirt-viewer="ns-gold-black-onyx-heirloom.png" data-product="Black Onyx Heirloom Ring" data-price="private quote" data-description="Heirloom-scale gold ring with black onyx side panels, carved shoulders, and a crown-set center stone built for private-collection weight." data-option-label="Select ring size" data-options="7,8,9,10,11">
+                <img src="ns-gold-black-onyx-heirloom.png" alt="Black Onyx Heirloom Ring" />
+                <div class="panel-copy">
+                  <div class="panel-kicker">line / 06</div>
+                  <div class="panel-title">Black Onyx Heirloom Ring</div>
+                  <div class="panel-note">collector jewel / black onyx / heirloom build</div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-banner" id="footerBanner">
+        <div class="footer-group">
+          <div class="footer-kicker">company</div>
+          <div class="footer-links">
+            <a href="envynomadix.html">enter page</a>
+            <a href="#railStart">signature collection</a>
+            <button type="button" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">featured shirt</button>
+          </div>
+        </div>
+        <div class="footer-group">
+          <div class="footer-kicker">social</div>
+          <div class="footer-links">
+            <a href="https://instagram.com/envynomadixofficial" target="_blank" rel="noreferrer">instagram</a>
+            <a href="https://nates-world.neocities.org/envynomadix" target="_blank" rel="noreferrer">live page</a>
+            <a href="#railStart">archive</a>
+          </div>
+        </div>
+        <div class="footer-group">
+          <div class="footer-kicker">catalogue</div>
+          <div class="footer-links">
+            <button type="button" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">legacy deep v</button>
+            <button type="button" data-shirt-viewer="envy-cross-hood-board.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">hood</button>
+            <button type="button" data-shirt-viewer="envy-cross-tee-board.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">fuck up tee</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <section class="lower-collection">
+      <div class="lower-section-title">signature pieces</div>
+
+      <div class="product-scroll-row">
+        <div class="product-card" data-shirt-viewer="envy-shirt-legacy-tee.png" data-product="Envy Shirt Legacy Tee" data-price="$145.00" data-description="Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.">
+          <img src="envy-shirt-legacy-tee.png" alt="Envy Shirt Legacy Tee">
+          <h3>Envy Shirt Legacy Tee</h3>
+        </div>
+
+        <div class="product-card" data-shirt-viewer="envy-signature-tee-board.png" data-product="Signature Tee" data-price="$165.00" data-description="Signature tee board study. dark collector treatment built into the main house line.">
+          <img src="envy-signature-tee-board.png" alt="Signature Tee">
+          <h3>Signature Tee</h3>
+        </div>
+
+        <div class="product-card" data-shirt-viewer="envy-cross-tee-board.png" data-product="Fuck Up Tee" data-price="$190.00" data-description="Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.">
+          <img src="envy-cross-tee-board.png" alt="Fuck Up Tee">
+          <h3>Fuck Up Tee</h3>
+        </div>
+
+        <div class="product-card" data-shirt-viewer="envy-cross-hood-board.png" data-product="Distressed Vicuna Hood" data-price="$175.00" data-description="Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.">
+          <img src="envy-cross-hood-board.png" alt="Distressed Vicuna Hood">
+          <h3>Distressed Vicuna Hood</h3>
+        </div>
+
+        <div class="product-card" data-shirt-viewer="ns-gold-black-onyx-heirloom.png" data-product="Black Onyx Heirloom Ring" data-price="private quote" data-description="Heirloom-scale gold ring with black onyx side panels, carved shoulders, and a crown-set center stone built for private-collection weight." data-option-label="Select ring size" data-options="7,8,9,10,11">
+          <img src="ns-gold-black-onyx-heirloom.png" alt="Black Onyx Heirloom Ring">
+          <h3>Black Onyx Heirloom Ring</h3>
+        </div>
+
+        <div class="product-card" data-shirt-viewer="N Cross SL Chain 18''.png" data-product="N Cross SL Chain 18&quot;" data-price="private quote" data-description="18-inch yellow gold signature link chain built from repeated N cross monograms for a cleaner full-neck collector statement." data-option-label="Select chain length" data-options="18&quot;,20&quot;,22&quot;,24&quot;,26&quot;,28&quot;">
+          <img src="N Cross SL Chain 18''.png" alt="N Cross SL Chain 18-inch by Nate Savard">
+          <h3>N Cross SL Chain 18"</h3>
+        </div>
+      </div>
+
+      <section class="signature-recent-stage" id="signatureRecentPhase">
+        <div class="recent-head">
+          <div class="stage-kicker">collector memory / signature trail</div>
+          <div class="recent-toolbar">
+            <h2 class="stage-title">Recently Viewed Items</h2>
+            <div class="recent-nav" aria-label="Recently viewed controls">
+              <button id="signatureRecentPrev" type="button">Previous</button>
+              <button id="signatureRecentNext" type="button">Next</button>
+            </div>
+          </div>
+          <p class="stage-text">Pieces you open inside the signature viewer collect here so you can move back through them fast.</p>
+        </div>
+        <div class="recent-empty" id="signatureRecentEmpty">Open a piece and it will appear here.</div>
+        <div class="recent-rail" id="signatureRecentRail" aria-label="Recently viewed items">
+          <div class="recent-track" id="signatureRecentTrack"></div>
+        </div>
+      </section>
+    </section>
+
+
+    <div class="shirt-viewer" id="shirtViewer" aria-hidden="true">
+      <div class="shirt-viewer-backdrop" id="shirtViewerBackdrop"></div>
+      <div class="shirt-viewer-frame">
+        <div class="shirt-viewer-visual">
+          <button class="viewer-nav prev" id="shirtViewerPrev" type="button" aria-label="Previous product">&lt;</button>
+          <img id="shirtViewerImage" src="" alt="Signature product enlarged view" />
+          <button class="viewer-nav next" id="shirtViewerNext" type="button" aria-label="Next product">&gt;</button>
+        </div>
+        <div class="product-sheet">
+          <div class="product-kicker">envynomadix / product sheet</div>
+          <h2 class="product-title" id="productTitle">Signature Piece</h2>
+          <div class="product-price" id="productPrice">$145.00</div>
+          <div class="product-description" id="productDescription">Collector black jersey. oversized body. halo pressure. built for the chosen few.</div>
+          <div class="product-group">
+            <div class="product-label" id="productOptionLabel">Select size</div>
+            <div class="size-grid" id="sizeGrid">
+              <button class="size-chip" type="button" data-size="xs">XS</button>
+              <button class="size-chip" type="button" data-size="s">S</button>
+              <button class="size-chip is-active" type="button" data-size="m">M</button>
+              <button class="size-chip" type="button" data-size="l">L</button>
+              <button class="size-chip" type="button" data-size="xl">XL</button>
+            </div>
+          </div>
+          <div class="product-group">
+            <div class="product-label">Quantity</div>
+            <div class="quantity-row">
+              <button class="qty-button" id="qtyMinus" type="button" aria-label="Decrease quantity">-</button>
+              <div class="qty-value" id="qtyValue">1</div>
+              <button class="qty-button" id="qtyPlus" type="button" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="product-actions">
+            <button class="product-action is-primary" id="addToCartButton" type="button">add to cart</button>
+            <button class="product-action" id="openCartFromProduct" type="button">open cart</button>
+          </div>
+          <div class="product-note">Each order request is routed privately through the house. checkout opens an email draft with your selected sizes, quantities, and contact details.</div>
+        </div>
+        <button class="shirt-viewer-close" id="shirtViewerClose" type="button" aria-label="Close shirt view">
+          <img src="envynomadix-logo-cutout.png" alt="Close with Envy" />
+        </button>
+      </div>
+    </div>
+
+    <div class="image-zoom" id="signatureImageZoom" aria-hidden="true">
+      <div class="image-zoom-backdrop" id="signatureImageZoomBackdrop"></div>
+      <img id="signatureImageZoomImg" src="" alt="Expanded signature product view" />
+    </div>
+
+    <div class="cart-shell" id="cartShell" aria-hidden="true">
+      <div class="cart-backdrop" id="cartBackdrop"></div>
+      <aside class="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-header">
+          <div>
+            <div class="product-kicker">envynomadix / cart</div>
+            <h2 class="cart-title">Collector Cart</h2>
+          </div>
+          <button class="cart-close" id="cartClose" type="button" aria-label="Close cart with Envy">
+            <img src="envynomadix-logo-cutout.png" alt="Close cart with Envy" />
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <div class="cart-empty">Your cart is empty. add a piece from the signature rail.</div>
+        </div>
+        <div class="cart-form">
+          <div class="cart-field">
+            <label for="cartName">Name</label>
+            <input id="cartName" type="text" placeholder="Collector name" />
+          </div>
+          <div class="cart-field">
+            <label for="cartEmail">Email</label>
+            <input id="cartEmail" type="email" placeholder="collector@email.com" />
+          </div>
+          <div class="cart-field">
+            <label for="cartLocation">Shipping / location</label>
+            <textarea id="cartLocation" rows="3" placeholder="City, country, delivery notes"></textarea>
+          </div>
+          <div class="cart-field">
+            <label for="cartNotes">Order notes</label>
+            <textarea id="cartNotes" rows="4" placeholder="Any custom request, fabric note, or timing"></textarea>
+          </div>
+          <div class="cart-summary">Checkout opens an email to natesavard@outlook.com with your selected pieces, sizes, quantities, and collector info.</div>
+          <div class="cart-actions">
+            <button class="cart-action" id="clearCartButton" type="button">clear cart</button>
+            <button class="cart-action is-primary" id="checkoutButton" type="button">checkout via email</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="scroll-space" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      var railWindows = Array.prototype.slice.call(document.querySelectorAll("[data-rail-window]"));
+      var ribbonLine = document.getElementById("signatureRibbonLine");
+      var shirtViewer = document.getElementById("shirtViewer");
+      var shirtViewerImage = document.getElementById("shirtViewerImage");
+      var signatureImageZoom = document.getElementById("signatureImageZoom");
+      var signatureImageZoomImg = document.getElementById("signatureImageZoomImg");
+      var signatureImageZoomBackdrop = document.getElementById("signatureImageZoomBackdrop");
+      var shirtViewerClose = document.getElementById("shirtViewerClose");
+      var shirtViewerBackdrop = document.getElementById("shirtViewerBackdrop");
+      var shirtViewerPrev = document.getElementById("shirtViewerPrev");
+      var shirtViewerNext = document.getElementById("shirtViewerNext");
+      var productTitle = document.getElementById("productTitle");
+      var productPrice = document.getElementById("productPrice");
+      var productDescription = document.getElementById("productDescription");
+      var productOptionLabel = document.getElementById("productOptionLabel");
+      var qtyMinus = document.getElementById("qtyMinus");
+      var qtyPlus = document.getElementById("qtyPlus");
+      var qtyValue = document.getElementById("qtyValue");
+      var addToCartButton = document.getElementById("addToCartButton");
+      var openCartFromProduct = document.getElementById("openCartFromProduct");
+      var cartShell = document.getElementById("cartShell");
+      var cartBackdrop = document.getElementById("cartBackdrop");
+      var cartToggle = document.getElementById("cartToggle");
+      var cartClose = document.getElementById("cartClose");
+      var cartCount = document.getElementById("cartCount");
+      var cartItems = document.getElementById("cartItems");
+      var clearCartButton = document.getElementById("clearCartButton");
+      var checkoutButton = document.getElementById("checkoutButton");
+      var cartName = document.getElementById("cartName");
+      var cartEmail = document.getElementById("cartEmail");
+      var cartLocation = document.getElementById("cartLocation");
+      var cartNotes = document.getElementById("cartNotes");
+      var signatureRecentRail = document.getElementById("signatureRecentRail");
+      var signatureRecentTrack = document.getElementById("signatureRecentTrack");
+      var signatureRecentEmpty = document.getElementById("signatureRecentEmpty");
+      var signatureRecentPrev = document.getElementById("signatureRecentPrev");
+      var signatureRecentNext = document.getElementById("signatureRecentNext");
+      var shirtTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-shirt-viewer]"));
+      var sizeChips = Array.prototype.slice.call(document.querySelectorAll(".size-chip"));
+      var root = document.documentElement;
+      var ribbonIndex = 0;
+      var storageKey = "envy-house-cart";
+      var cartInfoKey = "envy-house-cart-info";
+      var signatureRecentKey = "envy-signature-recently-viewed";
+      var defaultProductOptions = ["xs", "s", "m", "l", "xl"];
+      var selectedSize = "m";
+      var selectedQuantity = 1;
+      var activeProduct = null;
+      var activeProductIndex = -1;
+      var cart = [];
+      var signatureRecentItems = [];
+      var ribbonLines = [
+        "never replicated",
+        "for the chosen few",
+        "earned in silence"
+      ];
+
+      function loadCart() {
+        try {
+          var stored = window.localStorage.getItem(storageKey);
+          cart = stored ? JSON.parse(stored) : [];
+        } catch (error) {
+          cart = [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(cart));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function loadSignatureRecent() {
+        try {
+          var stored = window.localStorage.getItem(signatureRecentKey);
+          var parsed = stored ? JSON.parse(stored) : [];
+          signatureRecentItems = Array.isArray(parsed) ? parsed : [];
+        } catch (error) {
+          signatureRecentItems = [];
+        }
+      }
+
+      function saveSignatureRecent() {
+        try {
+          window.localStorage.setItem(signatureRecentKey, JSON.stringify(signatureRecentItems));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function getSignatureRecentId(product) {
+        return String(product && (product.name || product.image || "signature-item"))
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-");
+      }
+
+      function updateSignatureRecentControls() {
+        if (!signatureRecentRail) return;
+
+        var maxScroll = Math.max(0, signatureRecentRail.scrollWidth - signatureRecentRail.clientWidth);
+        var canScroll = maxScroll > 8;
+
+        if (signatureRecentPrev) {
+          signatureRecentPrev.disabled = !canScroll || signatureRecentRail.scrollLeft <= 8;
+        }
+
+        if (signatureRecentNext) {
+          signatureRecentNext.disabled = !canScroll || signatureRecentRail.scrollLeft >= maxScroll - 8;
+        }
+      }
+
+      function renderSignatureRecent() {
+        if (!signatureRecentTrack) return;
+
+        if (!signatureRecentItems.length) {
+          signatureRecentTrack.innerHTML = "";
+          if (signatureRecentEmpty) {
+            signatureRecentEmpty.hidden = false;
+          }
+          if (signatureRecentPrev) signatureRecentPrev.disabled = true;
+          if (signatureRecentNext) signatureRecentNext.disabled = true;
+          return;
+        }
+
+        if (signatureRecentEmpty) {
+          signatureRecentEmpty.hidden = true;
+        }
+
+        signatureRecentTrack.innerHTML = signatureRecentItems.map(function (item, index) {
+          return '' +
+            '<button class="recent-card" type="button" data-signature-recent-index="' + index + '">' +
+              '<div class="recent-card-media"><img src="' + item.image + '" alt="' + item.name + '" /></div>' +
+              '<div class="recent-card-copy">' +
+                '<h3 class="recent-card-title">' + item.name + '</h3>' +
+                '<p class="recent-card-meta">' + item.price + '<br />tap to reopen</p>' +
+              '</div>' +
+            '</button>';
+        }).join("");
+
+        window.requestAnimationFrame(updateSignatureRecentControls);
+      }
+
+      function rememberSignatureProduct(product) {
+        if (!product || !product.name || !product.image) return;
+
+        var id = getSignatureRecentId(product);
+        var normalized = {
+          id: id,
+          name: product.name,
+          price: product.price,
+          description: product.description,
+          image: product.image,
+          optionLabel: product.optionLabel || "Select size",
+          options: product.options && product.options.length ? product.options : defaultProductOptions
+        };
+
+        signatureRecentItems = signatureRecentItems.filter(function (item) {
+          return item.id !== id;
+        });
+
+        signatureRecentItems.unshift(normalized);
+        signatureRecentItems = signatureRecentItems.slice(0, 12);
+        saveSignatureRecent();
+        renderSignatureRecent();
+      }
+
+      function openSignatureRecentItem(index) {
+        var item = signatureRecentItems[index];
+        if (!item) return;
+        openShirtViewer(item);
+      }
+
+      function scrollSignatureRecent(direction) {
+        if (!signatureRecentRail) return;
+
+        var distance = Math.max(signatureRecentRail.clientWidth * 0.82, 240);
+        signatureRecentRail.scrollBy({
+          left: distance * direction,
+          behavior: "smooth"
+        });
+      }
+
+      function loadCartInfo() {
+        try {
+          var stored = window.localStorage.getItem(cartInfoKey);
+          if (!stored) return;
+          var info = JSON.parse(stored);
+          if (cartName) cartName.value = info.name || "";
+          if (cartEmail) cartEmail.value = info.email || "";
+          if (cartLocation) cartLocation.value = info.location || "";
+          if (cartNotes) cartNotes.value = info.notes || "";
+        } catch (error) {
+          return;
+        }
+      }
+
+      function saveCartInfo() {
+        try {
+          window.localStorage.setItem(cartInfoKey, JSON.stringify({
+            name: cartName ? cartName.value : "",
+            email: cartEmail ? cartEmail.value : "",
+            location: cartLocation ? cartLocation.value : "",
+            notes: cartNotes ? cartNotes.value : ""
+          }));
+        } catch (error) {
+          return;
+        }
+      }
+
+      function bindRailWindow(windowEl) {
+        if (!windowEl) return;
+
+        var activePointerId = null;
+        var startX = 0;
+        var startScrollLeft = 0;
+        var dragging = false;
+
+        function stopDragging() {
+          dragging = false;
+          activePointerId = null;
+          windowEl.classList.remove("is-dragging");
+        }
+
+        windowEl.addEventListener("pointerdown", function (event) {
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          if (event.target && event.target.closest && event.target.closest("[data-shirt-viewer]")) return;
+
+          dragging = true;
+          activePointerId = event.pointerId;
+          startX = event.clientX;
+          startScrollLeft = windowEl.scrollLeft;
+          windowEl.classList.add("is-dragging");
+
+          if (windowEl.setPointerCapture) {
+            windowEl.setPointerCapture(event.pointerId);
+          }
+        });
+
+        windowEl.addEventListener("pointermove", function (event) {
+          if (!dragging || activePointerId !== event.pointerId) return;
+          windowEl.scrollLeft = startScrollLeft - (event.clientX - startX);
+        });
+
+        windowEl.addEventListener("pointerup", stopDragging);
+        windowEl.addEventListener("pointercancel", stopDragging);
+        windowEl.addEventListener("pointerleave", function () {
+          if (!dragging) return;
+          stopDragging();
+        });
+
+        windowEl.addEventListener("wheel", function (event) {
+          if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+          event.preventDefault();
+          windowEl.scrollLeft += event.deltaY;
+        }, { passive: false });
+      }
+
+      function rotateRibbon() {
+        if (!ribbonLine) return;
+        ribbonLine.classList.add("is-fading");
+        window.setTimeout(function () {
+          ribbonIndex = (ribbonIndex + 1) % ribbonLines.length;
+          ribbonLine.textContent = ribbonLines[ribbonIndex];
+          ribbonLine.classList.remove("is-fading");
+        }, 260);
+      }
+
+      function updateDescendingAngel() {
+        if (!root) return;
+        var scrollTop = Math.max(window.scrollY || 0, 0);
+        var descent = Math.min(scrollTop * 0.22, 320);
+        root.style.setProperty("--angel-descent", descent.toFixed(2) + "px");
+      }
+
+      function setActiveSize(size) {
+        selectedSize = size;
+        sizeChips.forEach(function (chip) {
+          chip.classList.toggle("is-active", chip.getAttribute("data-size") === size);
+        });
+      }
+
+      function setProductOptions(label, options, preferred) {
+        var nextOptions = options && options.length ? options : defaultProductOptions;
+        if (productOptionLabel) {
+          productOptionLabel.textContent = label || "Select size";
+        }
+
+        sizeChips.forEach(function (chip, index) {
+          var optionValue = nextOptions[index];
+          if (!optionValue) {
+            chip.hidden = true;
+            chip.disabled = true;
+            chip.classList.remove("is-active");
+            chip.textContent = "";
+            chip.removeAttribute("data-size");
+            return;
+          }
+
+          chip.hidden = false;
+          chip.disabled = false;
+          chip.textContent = String(optionValue).toUpperCase();
+          chip.setAttribute("data-size", String(optionValue).toLowerCase());
+        });
+
+        setActiveSize(String(preferred || nextOptions[0] || "m").toLowerCase());
+      }
+
+      function setQuantity(value) {
+        selectedQuantity = Math.max(1, Math.min(12, value));
+        if (qtyValue) {
+          qtyValue.textContent = String(selectedQuantity);
+        }
+      }
+
+      function updateCartCount() {
+        if (!cartCount) return;
+        var total = cart.reduce(function (sum, item) {
+          return sum + item.quantity;
+        }, 0);
+        cartCount.textContent = String(total);
+      }
+
+      function renderCart() {
+        if (!cartItems) return;
+
+        if (!cart.length) {
+          cartItems.innerHTML = '<div class="cart-empty">Your cart is empty. add a piece from the signature rail.</div>';
+          updateCartCount();
+          return;
+        }
+
+        cartItems.innerHTML = cart.map(function (item) {
+          return '' +
+            '<div class="cart-item">' +
+              '<button type="button" class="cart-item-preview" data-cart-preview="' + item.id + '">' +
+                '<div class="cart-item-image"><img src="' + item.image + '" alt="' + item.name + '" /></div>' +
+                '<div>' +
+                  '<div class="cart-item-name">' + item.name + '</div>' +
+                  '<div class="cart-item-meta">size ' + item.size.toUpperCase() + ' / qty ' + item.quantity + '<br />' + item.price + '</div>' +
+                '</div>' +
+              '</button>' +
+              '<div class="cart-item-actions">' +
+                '<button type="button" data-cart-action="decrease" data-cart-id="' + item.id + '">less</button>' +
+                '<button type="button" data-cart-action="increase" data-cart-id="' + item.id + '">more</button>' +
+                '<button type="button" data-cart-action="remove" data-cart-id="' + item.id + '">remove</button>' +
+              '</div>' +
+            '</div>';
+        }).join("");
+
+        updateCartCount();
+      }
+
+      function openCart() {
+        if (!cartShell) return;
+        cartShell.classList.add("is-open");
+        cartShell.setAttribute("aria-hidden", "false");
+      }
+
+      function closeCart() {
+        if (!cartShell) return;
+        cartShell.classList.remove("is-open");
+        cartShell.setAttribute("aria-hidden", "true");
+      }
+
+      function getProductFromTrigger(trigger) {
+        var optionList = (trigger.getAttribute("data-options") || "")
+          .split(",")
+          .map(function (value) { return value.trim().toLowerCase(); })
+          .filter(Boolean);
+
+        return {
+          name: trigger.getAttribute("data-product") || "Signature Piece",
+          price: trigger.getAttribute("data-price") || "$145.00",
+          description: trigger.getAttribute("data-description") || "Collector black jersey. oversized body. halo pressure. built for the chosen few.",
+          image: trigger.getAttribute("data-shirt-viewer") || "envy-shirt-legacy-tee.png",
+          optionLabel: trigger.getAttribute("data-option-label") || "Select size",
+          options: optionList.length ? optionList : defaultProductOptions
+        };
+      }
+
+      function getViewerProducts() {
+        var seen = {};
+        return shirtTriggers.reduce(function (items, trigger) {
+          var product = getProductFromTrigger(trigger);
+          if (seen[product.name]) return items;
+          seen[product.name] = true;
+          items.push(product);
+          return items;
+        }, []);
+      }
+
+      function syncActiveProductIndex(product) {
+        var products = getViewerProducts();
+        activeProductIndex = products.findIndex(function (entry) {
+          return entry.name === product.name;
+        });
+      }
+
+      function cycleViewerProduct(step) {
+        var products = getViewerProducts();
+        if (!products.length) return;
+        if (activeProductIndex < 0) {
+          activeProductIndex = 0;
+        } else {
+          activeProductIndex = (activeProductIndex + step + products.length) % products.length;
+        }
+        openShirtViewer(products[activeProductIndex]);
+      }
+
+      function openShirtViewer(product) {
+        if (!shirtViewer || !shirtViewerImage || !product || !product.image) return;
+        activeProduct = product;
+        syncActiveProductIndex(product);
+        rememberSignatureProduct(product);
+        shirtViewerImage.src = product.image;
+        if (productTitle) productTitle.textContent = product.name;
+        if (productPrice) productPrice.textContent = product.price;
+        if (productDescription) productDescription.textContent = product.description;
+        setProductOptions(product.optionLabel, product.options, product.options && product.options[0] ? product.options[0] : "m");
+        setQuantity(1);
+        shirtViewer.classList.add("is-open");
+        shirtViewer.setAttribute("aria-hidden", "false");
+      }
+
+      function openSignatureImageZoom() {
+        if (!signatureImageZoom || !signatureImageZoomImg || !shirtViewerImage || !shirtViewerImage.src) return;
+        signatureImageZoomImg.src = shirtViewerImage.src;
+        signatureImageZoom.classList.add("is-open");
+        signatureImageZoom.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSignatureImageZoom() {
+        if (!signatureImageZoom || !signatureImageZoomImg) return;
+        signatureImageZoom.classList.remove("is-open");
+        signatureImageZoom.setAttribute("aria-hidden", "true");
+        window.setTimeout(function () {
+          if (!signatureImageZoom.classList.contains("is-open")) {
+            signatureImageZoomImg.src = "";
+          }
+        }, 180);
+      }
+
+      function closeShirtViewer() {
+        if (!shirtViewer || !shirtViewerImage) return;
+        closeSignatureImageZoom();
+        shirtViewer.classList.remove("is-open");
+        shirtViewer.setAttribute("aria-hidden", "true");
+        window.setTimeout(function () {
+          if (!shirtViewer.classList.contains("is-open")) {
+            shirtViewerImage.src = "";
+          }
+        }, 240);
+      }
+
+      function addActiveProductToCart() {
+        if (!activeProduct) return;
+
+        var existing = cart.find(function (item) {
+          return item.name === activeProduct.name && item.size === selectedSize;
+        });
+
+        if (existing) {
+          existing.quantity += selectedQuantity;
+        } else {
+          cart.push({
+            id: activeProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + selectedSize,
+            name: activeProduct.name,
+            price: activeProduct.price,
+            description: activeProduct.description,
+            image: activeProduct.image,
+            optionLabel: activeProduct.optionLabel || "Select size",
+            options: activeProduct.options && activeProduct.options.length ? activeProduct.options : defaultProductOptions,
+            size: selectedSize,
+            quantity: selectedQuantity
+          });
+        }
+
+        saveCart();
+        renderCart();
+        closeShirtViewer();
+        openCart();
+      }
+
+      function updateCartItem(id, action) {
+        cart = cart.reduce(function (items, item) {
+          if (item.id !== id) {
+            items.push(item);
+            return items;
+          }
+
+          if (action === "remove") {
+            return items;
+          }
+
+          if (action === "increase") {
+            item.quantity += 1;
+          }
+
+          if (action === "decrease") {
+            item.quantity -= 1;
+          }
+
+          if (item.quantity > 0) {
+            items.push(item);
+          }
+
+          return items;
+        }, []);
+
+        saveCart();
+        renderCart();
+      }
+
+      function previewCartItem(id) {
+        var item = cart.find(function (entry) {
+          return entry.id === id;
+        });
+
+        if (!item) return;
+
+        closeCart();
+        openShirtViewer({
+          name: item.name,
+          price: item.price,
+          description: item.description,
+          image: item.image,
+          optionLabel: item.optionLabel || "Select size",
+          options: item.options && item.options.length ? item.options : defaultProductOptions
+        });
+        setActiveSize(item.size);
+        setQuantity(item.quantity);
+      }
+
+      function buildCheckoutMailto() {
+        if (!cart.length) return null;
+
+        saveCartInfo();
+
+        var lines = [
+          "ENVYNOMADIX ORDER REQUEST",
+          "",
+          "Name: " + (cartName && cartName.value ? cartName.value : ""),
+          "Email: " + (cartEmail && cartEmail.value ? cartEmail.value : ""),
+          "Shipping / Location: " + (cartLocation && cartLocation.value ? cartLocation.value : ""),
+          "",
+          "Items:"
+        ];
+
+        cart.forEach(function (item, index) {
+          lines.push(
+            (index + 1) + ". " + item.name +
+            " | Size: " + item.size.toUpperCase() +
+            " | Qty: " + item.quantity +
+            " | Price: " + item.price
+          );
+        });
+
+        lines.push("");
+        lines.push("Notes: " + (cartNotes && cartNotes.value ? cartNotes.value : ""));
+
+        var subjectName = cartName && cartName.value ? cartName.value : "Collector";
+        return "mailto:natesavard@outlook.com?subject=" +
+          encodeURIComponent("ENVY Order Request - " + subjectName) +
+          "&body=" +
+          encodeURIComponent(lines.join("\n"));
+      }
+
+      railWindows.forEach(bindRailWindow);
+      window.addEventListener("scroll", updateDescendingAngel, { passive: true });
+      window.addEventListener("resize", updateDescendingAngel);
+      updateDescendingAngel();
+      window.setInterval(rotateRibbon, 2400);
+      loadCart();
+      loadCartInfo();
+      loadSignatureRecent();
+      renderCart();
+      renderSignatureRecent();
+
+      shirtTriggers.forEach(function (trigger) {
+        trigger.addEventListener("click", function () {
+          openShirtViewer(getProductFromTrigger(trigger));
+        });
+      });
+
+      document.addEventListener("click", function (event) {
+        var trigger = event.target && event.target.closest ? event.target.closest("[data-shirt-viewer]") : null;
+        if (!trigger) return;
+        if (shirtViewer && shirtViewer.contains(trigger)) return;
+        if (cartShell && cartShell.contains(trigger)) return;
+        openShirtViewer(getProductFromTrigger(trigger));
+      });
+
+      sizeChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          setActiveSize(chip.getAttribute("data-size"));
+        });
+      });
+
+      if (qtyMinus) {
+        qtyMinus.addEventListener("click", function () {
+          setQuantity(selectedQuantity - 1);
+        });
+      }
+
+      if (qtyPlus) {
+        qtyPlus.addEventListener("click", function () {
+          setQuantity(selectedQuantity + 1);
+        });
+      }
+
+      if (addToCartButton) {
+        addToCartButton.addEventListener("click", addActiveProductToCart);
+      }
+
+      if (openCartFromProduct) {
+        openCartFromProduct.addEventListener("click", function () {
+          closeShirtViewer();
+          openCart();
+        });
+      }
+
+      if (shirtViewerClose) {
+        shirtViewerClose.addEventListener("click", closeShirtViewer);
+      }
+
+      if (shirtViewerBackdrop) {
+        shirtViewerBackdrop.addEventListener("click", closeShirtViewer);
+      }
+
+      if (shirtViewerImage) {
+        shirtViewerImage.addEventListener("click", openSignatureImageZoom);
+      }
+
+      if (signatureImageZoomImg) {
+        signatureImageZoomImg.addEventListener("click", closeSignatureImageZoom);
+      }
+
+      if (signatureImageZoomBackdrop) {
+        signatureImageZoomBackdrop.addEventListener("click", closeSignatureImageZoom);
+      }
+
+      if (shirtViewerPrev) {
+        shirtViewerPrev.addEventListener("click", function () {
+          cycleViewerProduct(-1);
+        });
+      }
+
+      if (shirtViewerNext) {
+        shirtViewerNext.addEventListener("click", function () {
+          cycleViewerProduct(1);
+        });
+      }
+
+      if (cartToggle) {
+        cartToggle.addEventListener("click", openCart);
+      }
+
+      if (cartClose) {
+        cartClose.addEventListener("click", closeCart);
+      }
+
+      if (cartBackdrop) {
+        cartBackdrop.addEventListener("click", closeCart);
+      }
+
+      if (cartItems) {
+        cartItems.addEventListener("click", function (event) {
+          var target = event.target;
+          if (!(target instanceof HTMLElement)) return;
+          var previewTarget = target.closest("[data-cart-preview]");
+          if (previewTarget) {
+            previewCartItem(previewTarget.getAttribute("data-cart-preview"));
+            return;
+          }
+          var action = target.getAttribute("data-cart-action");
+          var id = target.getAttribute("data-cart-id");
+          if (!action || !id) return;
+          updateCartItem(id, action);
+        });
+      }
+
+      [cartName, cartEmail, cartLocation, cartNotes].forEach(function (field) {
+        if (!field) return;
+        field.addEventListener("input", saveCartInfo);
+      });
+
+      if (clearCartButton) {
+        clearCartButton.addEventListener("click", function () {
+          cart = [];
+          saveCart();
+          renderCart();
+        });
+      }
+
+      if (checkoutButton) {
+        checkoutButton.addEventListener("click", function () {
+          var mailto = buildCheckoutMailto();
+          if (!mailto) return;
+          window.location.href = mailto;
+        });
+      }
+
+      if (signatureRecentTrack) {
+        signatureRecentTrack.addEventListener("click", function (event) {
+          var target = event.target && event.target.closest ? event.target.closest("[data-signature-recent-index]") : null;
+          if (!target) return;
+          openSignatureRecentItem(Number(target.getAttribute("data-signature-recent-index")));
+        });
+      }
+
+      if (signatureRecentPrev) {
+        signatureRecentPrev.addEventListener("click", function () {
+          scrollSignatureRecent(-1);
+        });
+      }
+
+      if (signatureRecentNext) {
+        signatureRecentNext.addEventListener("click", function () {
+          scrollSignatureRecent(1);
+        });
+      }
+
+      if (signatureRecentRail) {
+        signatureRecentRail.addEventListener("scroll", updateSignatureRecentControls, { passive: true });
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (!event || !event.key) return;
+
+        if (event.key === storageKey) {
+          loadCart();
+          renderCart();
+        }
+
+        if (event.key === cartInfoKey) {
+          loadCartInfo();
+        }
+
+        if (event.key === signatureRecentKey) {
+          loadSignatureRecent();
+          renderSignatureRecent();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (shirtViewer && shirtViewer.classList.contains("is-open")) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            cycleViewerProduct(-1);
+            return;
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            cycleViewerProduct(1);
+            return;
+          }
+        }
+        if (event.key === "Escape") {
+          closeSignatureImageZoom();
+          closeShirtViewer();
+          closeCart();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
