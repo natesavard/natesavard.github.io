@@ -54,7 +54,8 @@
   }
 
   function writingContent(container, raw) {
-    const blocks = String(raw || '').replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/).filter(Boolean).slice(0, 150);
+    // Do not truncate a transmission: a journal post must render in full.
+    const blocks = String(raw || '').replace(/\r\n?/g, '\n').trim().split(/\n\s*\n/).filter(Boolean);
     blocks.forEach(block => {
       const p = document.createElement('p');
       inlineText(p, block.replace(/^#{1,6}\s+/, '').replace(/^[-*]\s+/gm, '• '));
