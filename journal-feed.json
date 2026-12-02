@@ -50,11 +50,17 @@
   {
     "id": "061c6f41-cf51-41d8-a1c8-e9cb4d239d08",
     "date": "2026-11-24",
-    "title": "TEST",
-    "body": "TEST 12 test 12 mic check checka",
+    "title": "Follow the rabbits",
+    "body": "TEST 12 test 12 mic check checka\n\nJungle House commence",
     "image": "/journal-media/images/1795549123167-Screenshot-2026-02-28-060903.png",
-    "video": "",
+    "video": "/journal-media/videos/1796244861950-IMG_4311.mov",
     "youtube": "",
-    "published": true
+    "published": true,
+    "overlay": {
+      "type": "monogram",
+      "position": "bottom-right",
+      "size": "medium",
+      "opacity": 1
+    }
   }
 ]
