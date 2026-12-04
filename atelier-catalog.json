@@ -21,5 +21,28 @@
       "signature": true,
       "vault": true
     }
+  },
+  {
+    "id": "2fc4fc24-3383-4090-a23a-44b56304c2b2",
+    "name": "ARCHIVE 04",
+    "collection": "Envy Nomadix",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-image-1796415738928.png",
+    "alt": "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-alt-1796415747878.png",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": true,
+      "vault": true
+    }
   }
 ]
