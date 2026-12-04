@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "0108f94d-324d-412b-b276-2acb0d48f86e",
+    "name": "Nate Savard - love freak",
+    "collection": "Signature Collection",
+    "price": 145,
+    "description": "Love freak",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-image-1796415638752.png",
+    "alt": "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-alt-1796415652710.jpeg",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": true,
+      "vault": true
+    }
+  }
+]
