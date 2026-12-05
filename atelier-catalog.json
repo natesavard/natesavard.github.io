@@ -44,5 +44,965 @@
       "signature": true,
       "vault": true
     }
+  },
+  {
+    "id": "f13c0a9a-cab1-4272-8801-bf523e112944",
+    "name": "Envy Shirt Legacy Tee",
+    "collection": "Signature Collection",
+    "price": 145,
+    "description": "Main house shirt. deep v legacy tee with crystal script in front and the envy cross carried across the back.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-shirt-legacy-tee.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "f750eebf-5586-4b42-abfa-38bb2ad4b902",
+    "name": "Distressed Vicuna Hood",
+    "collection": "Signature Collection",
+    "price": 175,
+    "description": "Heavy washed hood with the envy cross dropped oversized across the back and a scarred front statement.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-cross-hood-board.png",
+    "alt": "/envy-cross-hood-lookbook.png",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "f3b5fc38-cdba-474f-95c5-305c4bbd9523",
+    "name": "Fuck Up Tee",
+    "collection": "Signature Collection",
+    "price": 190,
+    "description": "Luxury deep v tee carrying the envy cross on back with a scarred front statement and stripped-down finish.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-cross-tee-board.png",
+    "alt": "/envy-cross-tee-fuck-up-lookbook.png",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "743e99e2-94b2-4200-a3d0-82304a38e7d3",
+    "name": "Crossback Deep V Tee",
+    "collection": "Signature Collection",
+    "price": 160,
+    "description": "Relaxed deep v tee with a stripped front and the envy cross blown large across the back.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-cross-tee-lookbook.png",
+    "alt": "/envy-cross.png",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "f66a53a1-d7a8-4ebe-9a0f-2cd4a5f3587e",
+    "name": "Envy Cross",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "Primary house symbol threaded through the signature line.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-cross.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "3c032f3a-d4cd-4526-9566-396b2434be5c",
+    "name": "Black Onyx Heirloom Ring",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "Heirloom-scale gold ring with black onyx side panels, carved shoulders, and a crown-set center stone built for private-collection weight.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-gold-black-onyx-heirloom.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "847f1cb7-360b-42e5-9758-4660a980b831",
+    "name": "Nate Savard SZ 66 — Custom Skate Low",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "Custom distressed black skate low with NS monogram hardware, multicolour stones, checkerboard details and branded laces.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-sz66-top.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "b54ffbcd-f78e-4ecf-a635-4a4e117f7d74",
+    "name": "NS SZ 66 — Detailed View",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "An alternate overhead view of the SZ 66 skate low, showcasing embroidered details, crest and custom stones.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-sz66-detail.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "86e0ec3c-4ac2-4abd-9aee-2ccb3d8957eb",
+    "name": "Nate Savard Speedway 85 — Chrome Ashtray",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "Speedway 85 collectible ashtray concept: polished chrome detailing, crossed racing flags and Nate Savard signature at the bowl floor.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-speedway-ashtray.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "c263ed54-0bb2-4fad-ba03-57a224094928",
+    "name": "Signature Tee",
+    "collection": "Signature Collection",
+    "price": 165,
+    "description": "Signature tee board study. dark collector treatment built into the main house line.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-signature-tee-board.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "0c82af44-e5fc-427e-86a3-a8fd6ebd070c",
+    "name": "N Cross SL Chain 18\"",
+    "collection": "Signature Collection",
+    "price": 0,
+    "description": "18-inch yellow gold signature link chain built from repeated N cross monograms for a cleaner full-neck collector statement.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/N%20Cross%20SL%20Chain%2018''.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": true,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "28c9e0ba-9b13-4f1e-a3b4-ca9e9848791c",
+    "name": "NLS Star ’85 F/S",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Nate Savard shop release. Select your size, then continue to secure checkout.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nls-star-85-fs.avif",
+    "alt": "/nls-star-85-fs-hover.avif",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "24c5b6e3-b80a-4186-b16d-5a3f64bbfc33",
+    "name": "N Cross Chain",
+    "collection": "Envynomadix",
+    "price": 245,
+    "description": "N cross chain study. silver monogram repeat with a sharper cathedral edge.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/n%20cross%20chain.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "81748b7f-ca36-4a07-b077-f79a24a00e32",
+    "name": "Chrome Envy",
+    "collection": "Envynomadix",
+    "price": 230,
+    "description": "Chrome envy sculptural script piece with a brighter mirrored finish and floating 3d energy.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/chrome%20envy.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "3d1736bd-b3a6-4a70-9a0d-a106242f6593",
+    "name": "Envy Script Chain",
+    "collection": "Envynomadix",
+    "price": 260,
+    "description": "Dark silver script chain treatment with a heavier floating 3d attitude.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-script-chain-dark.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "1b06ca89-2253-4722-80a1-65c90a7c7d16",
+    "name": "Envy Monogram Bracelet",
+    "collection": "Envynomadix",
+    "price": 210,
+    "description": "Monogram bracelet built from linked envy marks and a floating silver finish.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-monogram-bracelet.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "8e34746e-ce34-4848-81a3-8924157cb613",
+    "name": "Royal Sapphire Signet",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Custom Nate Savard signet with carved gold texture, side sapphires, and a dominant blue center stone built with old-world weight.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20-%20nls%202.jpg",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "7c4edfc5-ca68-46e5-be1c-572b33710b89",
+    "name": "Imperial Blue Sapphire Ring",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Clean heavy-gold ring built around a rich royal sapphire, drawn for direct power, restraint, and permanent luxury.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20-%20nls%203.jpg",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "830e2fbc-50f6-47b6-876b-a5c070e10b8f",
+    "name": "White Fire Scroll Ring",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Diamond-forward scrollwork ring with cathedral lift and luminous center stone energy built for heirloom-level presence.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20-%20nls%204.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "5eb07927-71bf-40bc-be1b-af21bcd71c48",
+    "name": "Royal Marquise Sapphire Ring",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Multi-angle ring study with blue marquise sapphire, ornate galleries, and diamond rails drawn as a full custom signet.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20ring%201.2.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "fac009f9-eca4-4dbf-a0c9-115a9ad6b2ba",
+    "name": "Opal Sage Spinner",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Double-sided talisman concept with jelly opal center, diamond field, and rich gold architecture.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20opal%20sage%20front.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "338d31e9-c6d2-43ce-ae7e-d5b0ede9625d",
+    "name": "Sapphire Spinner Reverse",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Millionaire-status spinner pendant concept with blue sapphire center, crushed diamonds, and bold presence.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20saphire%20back.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "98a486ca-5e8a-4b67-bd73-07a1d92157ab",
+    "name": "Sapphire Halo Pendant",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Rotating pendant architecture with sapphire top link, diamond halo field, and ceremonial medallion proportions.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20-%20nls%205.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "72329101-5cf8-44f4-9404-5accc1faa559",
+    "name": "Sapphire Monolith Pendant",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Long sapphire pendant in black and gold with diamond border and a hard, elegant silhouette built for refined authority.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20-%20nls%2011.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "97a1deaa-d60f-4811-85b9-14db8713d7cb",
+    "name": "Twin Stone Spinner Pendant",
+    "collection": "Envynomadix",
+    "price": 0,
+    "description": "Dual-version spinner pendant showing sapphire and opal directions inside the same diamond-heavy medallion system.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/2stone.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": true,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "2dad80a9-7ec1-47b0-91ad-c316da13ba9a",
+    "name": "NS SZ 66 — Custom Skate Low",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Distressed black custom skate low with Nate Savard signature laces, gem accents, checkerboard details and NS hardware.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-sz66-top.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "1eb0e63e-8bf3-4af4-8e69-62d1d175c0c0",
+    "name": "NS SZ 66 — Side Profile",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Black skate low with jewel detailing, custom NS hardware and signature sole.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-sz66-detail.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "1d88d0e7-a551-4108-85eb-bfd1b86642e2",
+    "name": "Speedway 85 — Chrome Ashtray",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Nate Savard Speedway collectible ashtray concept with metallic trim, racing flags and engraved signature.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/ns-speedway-ashtray.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "ccc09e19-53fc-43cc-8abf-a8c848030817",
+    "name": "Envy Cross House Symbol",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Main house symbol rendered in chrome signal form for collector styling, placement studies, and private commission reference.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envy-cross.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "bbf4d88c-2070-40f1-a498-d116e7b8a096",
+    "name": "Forever Signal Portrait",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Opening-state portrait from the rebirth world used for house direction, campaign pressure, and collector styling reference.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate-savard-forever.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "07c2f481-e5b3-4229-b74b-d1c5ea3dd90a",
+    "name": "Speedway Signal Lookbook",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Resort-black speedway lookbook image carrying the rebirth house tone into motorsport and summer travel territory.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nate%20savard%20speedway%20(1).png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "6c302b63-0f76-4db8-8e1d-7cf7bb4eb69a",
+    "name": "Private Motorsport House Lookbook",
+    "collection": "Envynomadix / Rebirth",
+    "price": 0,
+    "description": "Mediterranean dusk lookbook frame built around stitched house language, yacht club pressure, and collector travel styling.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/turkey-nate-savard-1.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    },
+    "legacy": true
+  },
+  {
+    "id": "918ac564-8201-43d4-ad5f-164261a5db54",
+    "name": "Envy Chrome Cross V-Neck",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/envvy%20electro%20magnetic%20anti%20gravity%20tee%20power.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "2b95c4da-c5e2-42b0-b3b8-8a3a067cc31d",
+    "name": "Envy Black Metal Insignia",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/Dripping%20Black%20Metal%20Logo.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "678b9213-cba1-4e01-b732-945d1a04f897",
+    "name": "NLS Star 85 F/S",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/nls-star-85-fs.avif",
+    "alt": "/nls-star-85-fs-hover.avif",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "c0e77c2b-fa9e-476b-911c-79110750ea6a",
+    "name": "Lost Dimensions: Insomnia 2026",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/assets/lost-dimensions-insomnia-2026-tee.png",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "48dabf1c-0abd-4b40-a777-f1afd05f0a89",
+    "name": "Envy Crystal V-Neck",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/assets/envy-crystal-v-neck-tee.webp",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "dca9ad1c-21fb-4f9c-99d1-bc9beac6e68b",
+    "name": "Chrome Star Distressed Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/assets/chrome-star-distressed-tee.webp",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "e3d1af19-ebca-4b18-bc4c-edd441cfb173",
+    "name": "Envy Legacy Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/assets/envy-legacy-tee.webp",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
+  },
+  {
+    "id": "008d63b3-9ffc-4770-8f86-671b021a3751",
+    "name": "NS Chrome Monogram",
+    "collection": "Vault",
+    "price": 0,
+    "description": "",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/assets/ns-chrome-monogram.webp",
+    "alt": "/",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": true
+    },
+    "legacy": true
   }
 ]
