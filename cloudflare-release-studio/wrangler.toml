@@ -1,0 +1,13 @@
+name = "nate-release-studio-router"
+main = "src/worker.js"
+compatibility_date = "2026-12-05"
+triggers = { crons = ["0 * * * *"] }
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nate-release-studio"
+database_id = "dd1819d1-3bdc-44bf-8c0d-28066b35be7d"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "nate-release-media"

@@ -1,0 +1,66 @@
+name: Release Studio renderer
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nate-release-studio-renderer
+  cancel-in-progress: false
+
+jobs:
+  render-next-release:
+    # The workflow is intentionally inert until these two repository secrets are set.
+    # They are never written to the repository or exposed to browser code.
+    if: ${{ secrets.RELEASE_STUDIO_URL != '' && secrets.RELEASE_STUDIO_RUNNER_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Get the next queued release
+        id: job
+        env:
+          STUDIO_URL: ${{ secrets.RELEASE_STUDIO_URL }}
+          RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $RUNNER_TOKEN" \
+            "$STUDIO_URL/upload/api/runner/jobs/next" > job.json
+          test "$(jq -r '.job // empty' job.json)" = "true" || exit 0
+          jq -e '.id and .audio_chunks and .visual_chunks and .upload_url and .status_url' job.json > /dev/null
+          echo "claimed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Render looping landscape and portrait videos
+        if: steps.job.outputs.claimed == 'true'
+        run: |
+          set -euo pipefail
+          jq -r '.audio_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error "$url"; done > master.audio
+          jq -r '.visual_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error "$url"; done > visual.mp4
+          seconds="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 master.audio)"
+          ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart landscape.mp4
+          ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart portrait.mp4
+
+      - name: Return rendered files and status
+        if: steps.job.outputs.claimed == 'true'
+        env:
+          RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
+        run: |
+          set -euo pipefail
+          upload="$(jq -r .upload_url job.json)"
+          for asset in landscape portrait; do
+            split -b 19000000 -d -a 6 "$asset.mp4" "$asset.chunk."
+            n=0; for chunk in "$asset".chunk.*; do curl --fail-with-body --silent --show-error -X PUT -H "Authorization: Bearer $RUNNER_TOKEN" -H "X-Release-Asset: $asset" -H "X-Release-Chunk: $n" --data-binary @"$chunk" "$upload"; n=$((n+1)); done
+            rm -f "$asset".chunk.*
+          done
+          curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"rendered"}' "$(jq -r .status_url job.json)"
+
+      - name: Mark a failed render
+        if: failure() && steps.job.outputs.claimed == 'true'
+        env:
+          RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
+        run: |
+          curl --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"failed","message":"GitHub Actions rendering failed. Open the run log for details, then retry."}' "$(jq -r .status_url job.json)" || true
