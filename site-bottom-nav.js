@@ -112,7 +112,7 @@ button.floating-top-cross:hover {
 (()=>{
   if(document.querySelector('script[data-ns-primary-loader]') || document.querySelector('script[src*="ns-primary-navigation.js"]')) return;
   const tag=document.createElement('script');
-  tag.src='/ns-primary-navigation.js?v=28';
+  tag.src='/ns-primary-navigation.js?v=29';
   tag.defer=true;
   tag.dataset.nsPrimaryLoader='1';
   document.head.appendChild(tag);

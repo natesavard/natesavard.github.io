@@ -6,7 +6,7 @@ Idempotent. HTML files are read fresh at execution time on GitHub.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = '<script src="/ns-primary-navigation.js?v=1" defer></script>'
+SCRIPT = '<script src="/ns-primary-navigation.js?v=29" defer></script>'
 
 # Only pages belonging to the Nate Savard site; no Hippie Whip or storefront subfolders.
 PAGES = [

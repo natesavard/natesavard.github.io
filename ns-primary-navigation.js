@@ -408,7 +408,7 @@ stylesheet.textContent=`
  html body button#ns-house-cart-corner {
    display:none!important; visibility:hidden!important; pointer-events:none!important;
  }
- /* The shared Cart is always the only visible top-right trigger. */
+ /* The shared Cart is always the only visible desktop trigger. */
  html body button#ns-site-cart-top {display:block!important;visibility:visible!important;pointer-events:auto!important;}
  /* The old side cart is still in the DOM for legacy code, but never covers the NS-logo tab. */
  body #ns-vault-cart-open{display:none!important}
@@ -417,8 +417,10 @@ stylesheet.textContent=`
  body.originals-page #originalsCartToggle{display:none!important}
  body.ns-unified-house-active #heroCartButton,body.ns-unified-house-active #houseCartToggle{display:none!important}
  body.ns-unified-house-active #houseCartShell{visibility:hidden!important;pointer-events:none!important}
- #ns-site-cart-top{position:fixed!important;top:13px!important;right:24px!important;bottom:auto!important;left:auto!important;z-index:18000!important;display:block!important;writing-mode:horizontal-tb!important;width:auto!important;height:auto!important;min-width:0!important;margin:0!important;padding:8px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:rgba(246,226,190,.96)!important;font:11px/1.2 Arial,sans-serif!important;letter-spacing:.12em!important;cursor:pointer!important;backdrop-filter:none!important;text-transform:uppercase!important}
+ #ns-site-cart-top{position:fixed!important;top:13px!important;right:24px!important;bottom:auto!important;left:auto!important;z-index:18000!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;writing-mode:horizontal-tb!important;width:auto!important;height:auto!important;min-width:0!important;margin:0!important;padding:8px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:rgba(246,226,190,.96)!important;font:11px/1.2 Arial,sans-serif!important;letter-spacing:.12em!important;cursor:pointer!important;backdrop-filter:none!important;text-transform:uppercase!important}
  #ns-site-cart-top:hover{color:#fff4df!important;background:transparent!important}
+ #ns-site-cart-top .ns-cart-bag{display:none}
+ #ns-site-cart-top .ns-cart-count{display:none}
  #ns-site-commerce-mask{position:fixed;inset:0;z-index:19000;background:rgba(0,0,0,.73);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;color:#ece9e1;font-family:Arial,sans-serif}
  #ns-site-commerce-mask.open{display:flex}
  #ns-site-commerce-mask *{box-sizing:border-box}
@@ -461,13 +463,27 @@ stylesheet.textContent=`
  #ns-site-cart-mask input,#ns-site-cart-mask textarea{width:100%;border:1px solid #5e5347;background:#080808;padding:12px;color:#fff;font:13px Arial,sans-serif}
  #ns-site-cart-mask .nsc-submit{background:#dfcdb2;color:#18130b;border-color:#dfcdb2;padding:13px}
  #ns-site-cart-mask .nsc-empty{font-size:13px;color:#c4b9a9;margin:36px 0}
- @media(max-width:720px){#ns-site-cart-top{right:12px!important;top:10px!important}#ns-site-commerce-mask .nsc-sheet{grid-template-columns:1fr;max-height:94dvh}#ns-site-commerce-mask .nsc-photo{min-height:250px;padding:15px}#ns-site-commerce-mask .nsc-photo img{max-height:37vh}#ns-site-commerce-mask .nsc-detail{padding:30px 22px}#ns-site-commerce-mask .nsc-arrows{position:static;display:flex;padding:0 18px 16px}}
+ @media(max-width:720px){
+   /* The collapsed floating navigation sits on the right at mid-screen.
+      Keep the cart directly opposite it, inside iPhone safe areas. */
+   #ns-site-cart-top{top:50%!important;right:auto!important;left:max(12px,env(safe-area-inset-left))!important;transform:translateY(-50%)!important;width:48px!important;height:76px!important;padding:0!important;color:rgba(246,226,190,.98)!important}
+   #ns-site-cart-top .ns-cart-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+   #ns-site-cart-top .ns-cart-bag{display:block!important;width:25px!important;height:29px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.5!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+   #ns-site-cart-top .ns-cart-count{position:absolute!important;top:18px!important;right:4px!important;display:block!important;min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:currentColor!important;font:9px/1 Arial,sans-serif!important;letter-spacing:0!important;text-align:center!important}
+   #ns-site-cart-mask .nsc-drawer{right:auto!important;left:0!important;width:min(455px,calc(100vw - max(8px,env(safe-area-inset-right))))!important;border-right:1px solid rgba(221,176,109,.14)!important;border-left:0!important;box-shadow:20px 0 50px rgba(0,0,0,.42)!important;padding-left:max(20px,env(safe-area-inset-left))!important}
+   #ns-site-commerce-mask .nsc-sheet{grid-template-columns:1fr;max-height:94dvh}#ns-site-commerce-mask .nsc-photo{min-height:250px;padding:15px}#ns-site-commerce-mask .nsc-photo img{max-height:37vh}#ns-site-commerce-mask .nsc-detail{padding:30px 22px}#ns-site-commerce-mask .nsc-arrows{position:static;display:flex;padding:0 18px 16px}
+ }
 `;
 document.head.append(stylesheet);
 const el=(name,cls)=>{const n=document.createElement(name);if(cls)n.className=cls;return n};
 const cartButton=el('button');cartButton.id='ns-site-cart-top';cartButton.type='button';cartButton.setAttribute('aria-label','Open your shopping cart');document.body.append(cartButton);
 let current=null,chosen='m',qty=1,products=[],viewer=null,cartModal=null,imgs=new Map(),names=new Map(),metadataLoaded=false;
-function badge(){cart=getCart();cartButton.textContent='cart ('+cart.reduce((t,x)=>t+(Number(x.quantity)||0),0)+')'}
+function badge(){
+ cart=getCart();
+ const total=cart.reduce((t,x)=>t+(Number(x.quantity)||0),0);
+ cartButton.setAttribute('aria-label','Open your shopping cart, '+total+' item'+(total===1?'':'s'));
+ cartButton.innerHTML='<svg class="ns-cart-bag" viewBox="0 0 24 28" aria-hidden="true"><path d="M4.5 9.5h15l-1 15H5.5l-1-15Z"></path><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"></path></svg><span class="ns-cart-count" aria-hidden="true">'+total+'</span><span class="ns-cart-label">Cart ('+total+')</span>';
+}
 function writeImage(s){try{return new URL(s,location.href).href}catch{return s}}
 function createViewer(){
  viewer=el('div');viewer.id='ns-site-commerce-mask';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','Product details');
