@@ -4,12 +4,12 @@
     "date": "2026-12-05",
     "title": "world domination",
     "body": "touring now",
-    "image": "/journal-media/images/1796521136499-Monochrome-Futuristic-Nate-Savard-Poster.png",
+    "image": "/journal-media/images/1796521282038-Monochrome-Futuristic-Nate-Savard-Poster.png",
     "video": "/journal-media/videos/1796521152859-nate-original-cross.mp4",
     "youtube": "",
     "overlay": {
-      "type": "none",
-      "position": "top-left",
+      "type": "monogram",
+      "position": "bottom-right",
       "size": "medium",
       "opacity": 1
     },
