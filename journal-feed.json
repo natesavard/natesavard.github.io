@@ -2,15 +2,15 @@
   {
     "id": "a1f6b0d1-aeec-43ea-aeff-bf0e8a1209f9",
     "date": "2026-12-05",
-    "title": "big things popping - about to make some big moves. loves for all. love love love.",
-    "body": "",
+    "title": "big things popping -",
+    "body": "about to make some big moves. loves for all. love love love.\nlove sony love love love all",
     "image": "/journal-media/images/1796519622891-Gritty-Red-Cyberpunk-Portrait-Montage-1-.gif",
     "video": "",
     "youtube": "",
     "overlay": {
-      "type": "none",
-      "position": "top-left",
-      "size": "medium",
+      "type": "monogram",
+      "position": "bottom-right",
+      "size": "small",
       "opacity": 1
     },
     "published": true
