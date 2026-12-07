@@ -54,6 +54,21 @@ jobs:
           done
           curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"rendered"}' "$(jq -r .status_url job.json)"
 
+      - name: Publish landscape video to YouTube
+        if: steps.job.outputs.claimed == 'true'
+        run: |
+          set -euo pipefail
+          token="$(curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$STUDIO_URL/upload/api/runner/youtube-token" | jq -r .access_token)"
+          test -n "$token" && test "$token" != "null"
+          release_id="$(jq -r .id job.json)"
+          curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$STUDIO_URL/upload/api/runner/releases/$release_id/youtube-metadata" > youtube.json
+          curl --fail-with-body --silent --show-error -D youtube.headers -o /dev/null -X POST \
+            -H "Authorization: Bearer $token" -H 'Content-Type: application/json; charset=UTF-8' \
+            --data-binary @youtube.json 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status'
+          upload_url="$(awk 'BEGIN{IGNORECASE=1}/^location:/{sub(/\r$/, "", $2); print $2}' youtube.headers)"
+          test -n "$upload_url"
+          curl --fail-with-body --silent --show-error -X PUT -H "Authorization: Bearer $token" -H 'Content-Type: video/mp4' --data-binary @landscape.mp4 "$upload_url" > youtube-result.json
+
       - name: Mark a failed render
         if: failure() && steps.job.outputs.claimed == 'true'
         env:

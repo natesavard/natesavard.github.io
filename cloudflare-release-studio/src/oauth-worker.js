@@ -33,16 +33,40 @@ function denied() {
 }
 
 function base64(bytes) { return btoa(String.fromCharCode(...new Uint8Array(bytes))); }
+function unbase64(value) { return Uint8Array.from(atob(value), char => char.charCodeAt(0)); }
 
 async function cryptoKey(env) {
   const material = await crypto.subtle.digest('SHA-256', encoder.encode(env.OAUTH_ENCRYPTION_KEY));
-  return crypto.subtle.importKey('raw', material, { name: 'AES-GCM' }, false, ['encrypt']);
+  return crypto.subtle.importKey('raw', material, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
 }
 
 async function encrypt(value, env) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cryptoKey(env), encoder.encode(value));
   return `${base64(iv)}.${base64(ciphertext)}`;
+}
+
+async function decrypt(value, env) {
+  const [iv, ciphertext] = value.split('.');
+  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unbase64(iv) }, await cryptoKey(env), unbase64(ciphertext));
+  return new TextDecoder().decode(plaintext);
+}
+
+function renderer(request, env) { return request.headers.get('authorization') === `Bearer ${env.RELEASE_STUDIO_RUNNER_TOKEN}`; }
+
+async function youtubeAccessToken(env) {
+  const connection = await env.DB.prepare("SELECT encrypted_refresh_token FROM studio_connections WHERE provider='youtube'").first();
+  if (!connection) return json({ error: 'YouTube has not been connected in Release Studio.' }, 409);
+  const form = new URLSearchParams({ client_id: env.YOUTUBE_CLIENT_ID, client_secret: env.YOUTUBE_CLIENT_SECRET, refresh_token: await decrypt(connection.encrypted_refresh_token, env), grant_type: 'refresh_token' });
+  const response = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
+  const payload = await response.json();
+  return response.ok ? json({ access_token: payload.access_token }) : json({ error: 'Google token refresh failed.' }, 502);
+}
+
+async function youtubeMetadata(id, env) {
+  const release = await env.DB.prepare('SELECT title,description,visibility FROM studio_releases WHERE id=?').bind(id).first();
+  if (!release) return json({ error: 'Release not found.' }, 404);
+  return json({ snippet: { title: release.title, description: release.description, categoryId: '10' }, status: { privacyStatus: release.visibility } });
 }
 
 async function connect(request, env) {
@@ -78,6 +102,9 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === '/upload/connect/youtube') return signedIn(request, env) ? connect(request, env) : denied();
     if (path === '/upload/oauth/youtube/callback') return callback(request, env);
+    if (path === '/upload/api/runner/youtube-token') return renderer(request, env) ? youtubeAccessToken(env) : new Response('Unauthorized', { status: 401 });
+    const metadata = path.match(/^\/upload\/api\/runner\/releases\/([a-f0-9]{32})\/youtube-metadata$/);
+    if (metadata) return renderer(request, env) ? youtubeMetadata(metadata[1], env) : new Response('Unauthorized', { status: 401 });
     const response = await studio.fetch(request, env, context);
     if (path !== '/upload' && path !== '/upload/') return response;
     const html = await response.text();
