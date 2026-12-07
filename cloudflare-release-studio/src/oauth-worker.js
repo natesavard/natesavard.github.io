@@ -113,6 +113,8 @@ export default {
     if (path !== '/upload' && path !== '/upload/') return response;
     const html = await response.text();
     const initial = html.replace('placeholder="Description / release notes"></textarea>', `placeholder="Description / release notes">${defaultDescription}</textarea>`);
-    return new Response(initial, { status: response.status, headers: response.headers });
+    const headers = new Headers(response.headers);
+    headers.delete('content-length');
+    return new Response(initial, { status: response.status, headers });
   }
 };
