@@ -2,6 +2,26 @@ import studio from './worker.js';
 
 const encoder = new TextEncoder();
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+const defaultDescription = `NATE SAVARD ✠
+
+A journey through the underground. Otherworldly soundscapes, transformation, altered states, and the spaces between worlds.
+
+Dark. Hypnotic. Psychedelic. Futuristic.
+
+Electronic music • Sonic exploration • Psychedelic frequencies • Underground sound
+
+✠ Explore the sound: https://natesavard.com
+
+---
+
+✠ N̷.
+
+the composition of waters, movement, growth, embodying and disembodying, drawing the spirits from bodies and bonding the spirits within bodies — blue sapphire dragons grand pro tour time traveller powerful mystic.
+
+NATE SAVARD
+natesavard.com
+
+#NateSavard #ElectronicMusic #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic`;
 
 function signedIn(request, env) {
   const header = request.headers.get('authorization') || '';
@@ -58,6 +78,10 @@ export default {
     const path = new URL(request.url).pathname;
     if (path === '/upload/connect/youtube') return signedIn(request, env) ? connect(request, env) : denied();
     if (path === '/upload/oauth/youtube/callback') return callback(request, env);
-    return studio.fetch(request, env, context);
+    const response = await studio.fetch(request, env, context);
+    if (path !== '/upload' && path !== '/upload/') return response;
+    const html = await response.text();
+    const initial = html.replace('placeholder="Description / release notes"></textarea>', `placeholder="Description / release notes">${defaultDescription}</textarea>`);
+    return new Response(initial, { status: response.status, headers: response.headers });
   }
 };
