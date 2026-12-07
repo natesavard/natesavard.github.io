@@ -1,5 +1,53 @@
 [
   {
+    "id": "7971d6bd-1710-4b95-abac-1ae49154a1f6",
+    "date": "2026-12-05",
+    "title": "world domination",
+    "body": "touring now",
+    "image": "/journal-media/images/1796521282038-Monochrome-Futuristic-Nate-Savard-Poster.png",
+    "video": "/journal-media/videos/1796521152859-nate-original-cross.mp4",
+    "youtube": "",
+    "overlay": {
+      "type": "monogram",
+      "position": "bottom-right",
+      "size": "medium",
+      "opacity": 1
+    },
+    "published": true
+  },
+  {
+    "id": "5eaacd71-0d68-4249-8d35-746dc94ab9b1",
+    "date": "2026-12-05",
+    "title": "Cambodia Vietnam Thailand or back 2 Nica ?",
+    "body": "what would you do? i want to goto cambodia... mad wants 2 goto nica.. god dangit",
+    "image": "/journal-media/images/1796519978521-Nate-Savard_-Gritty-Red-Noir-Collage-1-.png",
+    "video": "",
+    "youtube": "",
+    "overlay": {
+      "type": "none",
+      "position": "top-left",
+      "size": "medium",
+      "opacity": 1
+    },
+    "published": true
+  },
+  {
+    "id": "a1f6b0d1-aeec-43ea-aeff-bf0e8a1209f9",
+    "date": "2026-12-05",
+    "title": "big things popping -",
+    "body": "about to make some big moves. loves for all. love love love.\nlove sony love love love all",
+    "image": "/journal-media/images/1796519622891-Gritty-Red-Cyberpunk-Portrait-Montage-1-.gif",
+    "video": "",
+    "youtube": "",
+    "overlay": {
+      "type": "monogram",
+      "position": "bottom-right",
+      "size": "small",
+      "opacity": 1
+    },
+    "published": true
+  },
+  {
     "id": "5b787882-eac9-497e-b06b-393bd509102a",
     "date": "2026-12-02",
     "title": "4 becoming 3",
