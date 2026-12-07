@@ -82,6 +82,7 @@ async function connect(request, env) {
 }
 
 async function callback(request, env) {
+  try {
   const url = new URL(request.url), state = url.searchParams.get('state'), code = url.searchParams.get('code');
   if (!state || !code) return new Response('YouTube authorization was cancelled.', { status: 400 });
   const record = await env.DB.prepare("SELECT verifier FROM studio_oauth_states WHERE state=? AND expires_at>datetime('now')").bind(state).first();
@@ -95,6 +96,9 @@ async function callback(request, env) {
   await env.DB.prepare('DELETE FROM studio_oauth_states WHERE state=?').bind(state).run();
   await env.DB.prepare("INSERT INTO studio_connections(provider,encrypted_refresh_token,updated_at) VALUES('youtube',?,?) ON CONFLICT(provider) DO UPDATE SET encrypted_refresh_token=excluded.encrypted_refresh_token,updated_at=excluded.updated_at").bind(encryptedRefreshToken, timestamp).run();
   return Response.redirect('/upload?youtube=connected', 302);
+  } catch (error) {
+    return new Response(`YouTube connection could not be saved: ${error instanceof Error ? error.message : 'unknown error'}`, { status: 502, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  }
 }
 
 export default {
