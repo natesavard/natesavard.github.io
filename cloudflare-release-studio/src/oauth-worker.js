@@ -1,0 +1,64 @@
+import studio from './worker.js';
+
+const encoder = new TextEncoder();
+const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+function signedIn(request, env) {
+  const header = request.headers.get('authorization') || '';
+  try { return header.startsWith('Basic ') && atob(header.slice(6)) === `${env.STUDIO_USER}:${env.STUDIO_PASSWORD}`; } catch { return false; }
+}
+
+function denied() {
+  return new Response('Studio sign-in required.', { status: 401, headers: { 'www-authenticate': 'Basic realm="Release Studio"' } });
+}
+
+function base64(bytes) { return btoa(String.fromCharCode(...new Uint8Array(bytes))); }
+
+async function cryptoKey(env) {
+  const material = await crypto.subtle.digest('SHA-256', encoder.encode(env.OAUTH_ENCRYPTION_KEY));
+  return crypto.subtle.importKey('raw', material, { name: 'AES-GCM' }, false, ['encrypt']);
+}
+
+async function encrypt(value, env) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await cryptoKey(env), encoder.encode(value));
+  return `${base64(iv)}.${base64(ciphertext)}`;
+}
+
+async function connect(request, env) {
+  if (!env.YOUTUBE_CLIENT_ID || !env.YOUTUBE_CLIENT_SECRET || !env.OAUTH_ENCRYPTION_KEY) return json({ error: 'YouTube is not configured.' }, 503);
+  const origin = new URL(request.url).origin;
+  const state = crypto.randomUUID().replaceAll('-', '');
+  const verifier = crypto.randomUUID().replaceAll('-', '') + crypto.randomUUID().replaceAll('-', '');
+  const digest = await crypto.subtle.digest('SHA-256', encoder.encode(verifier));
+  const challenge = base64(digest).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  await env.DB.prepare("INSERT INTO studio_oauth_states(state,verifier,expires_at,created_at) VALUES(?,?,datetime('now','+10 minutes'),?)").bind(state, verifier, new Date().toISOString()).run();
+  const query = new URLSearchParams({ client_id: env.YOUTUBE_CLIENT_ID, redirect_uri: `${origin}/upload/oauth/youtube/callback`, response_type: 'code', scope: 'https://www.googleapis.com/auth/youtube.upload', access_type: 'offline', prompt: 'consent', state, code_challenge: challenge, code_challenge_method: 'S256' });
+  return Response.redirect(`https://accounts.google.com/o/oauth2/v2/auth?${query}`, 302);
+}
+
+async function callback(request, env) {
+  const url = new URL(request.url), state = url.searchParams.get('state'), code = url.searchParams.get('code');
+  if (!state || !code) return new Response('YouTube authorization was cancelled.', { status: 400 });
+  const record = await env.DB.prepare("SELECT verifier FROM studio_oauth_states WHERE state=? AND expires_at>datetime('now')").bind(state).first();
+  if (!record) return new Response('YouTube authorization expired. Return to Release Studio and try again.', { status: 400 });
+  const form = new URLSearchParams({ code, client_id: env.YOUTUBE_CLIENT_ID, client_secret: env.YOUTUBE_CLIENT_SECRET, redirect_uri: `${url.origin}/upload/oauth/youtube/callback`, grant_type: 'authorization_code', code_verifier: record.verifier });
+  const response = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
+  const token = await response.json();
+  if (!response.ok || !token.refresh_token) return new Response('Google did not return a refresh token. Remove the app from Google Account permissions and retry.', { status: 502 });
+  const timestamp = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM studio_oauth_states WHERE state=?').bind(state),
+    env.DB.prepare("INSERT INTO studio_connections(provider,encrypted_refresh_token,updated_at) VALUES('youtube',?,?) ON CONFLICT(provider) DO UPDATE SET encrypted_refresh_token=excluded.encrypted_refresh_token,updated_at=excluded.updated_at").bind(await encrypt(token.refresh_token, env), timestamp)
+  ]);
+  return Response.redirect('/upload?youtube=connected', 302);
+}
+
+export default {
+  async fetch(request, env, context) {
+    const path = new URL(request.url).pathname;
+    if (path === '/upload/connect/youtube') return signedIn(request, env) ? connect(request, env) : denied();
+    if (path === '/upload/oauth/youtube/callback') return callback(request, env);
+    return studio.fetch(request, env, context);
+  }
+};
