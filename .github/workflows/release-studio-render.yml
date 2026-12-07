@@ -14,19 +14,17 @@ concurrency:
 
 jobs:
   render-next-release:
-    # The workflow is intentionally inert until these two repository secrets are set.
-    # They are never written to the repository or exposed to browser code.
-    if: ${{ secrets.RELEASE_STUDIO_URL != '' && secrets.RELEASE_STUDIO_RUNNER_TOKEN != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 55
+    env:
+      STUDIO_URL: ${{ secrets.RELEASE_STUDIO_URL }}
+      RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
     steps:
       - name: Get the next queued release
         id: job
-        env:
-          STUDIO_URL: ${{ secrets.RELEASE_STUDIO_URL }}
-          RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
         run: |
           set -euo pipefail
+          test -n "$STUDIO_URL" && test -n "$RUNNER_TOKEN" || { echo 'Renderer secrets are not configured.'; exit 1; }
           curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer $RUNNER_TOKEN" \
             "$STUDIO_URL/upload/api/runner/jobs/next" > job.json
@@ -46,8 +44,6 @@ jobs:
 
       - name: Return rendered files and status
         if: steps.job.outputs.claimed == 'true'
-        env:
-          RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
         run: |
           set -euo pipefail
           upload="$(jq -r .upload_url job.json)"
