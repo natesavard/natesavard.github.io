@@ -47,10 +47,9 @@ async function callback(request, env) {
   const token = await response.json();
   if (!response.ok || !token.refresh_token) return new Response('Google did not return a refresh token. Remove the app from Google Account permissions and retry.', { status: 502 });
   const timestamp = new Date().toISOString();
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM studio_oauth_states WHERE state=?').bind(state),
-    env.DB.prepare("INSERT INTO studio_connections(provider,encrypted_refresh_token,updated_at) VALUES('youtube',?,?) ON CONFLICT(provider) DO UPDATE SET encrypted_refresh_token=excluded.encrypted_refresh_token,updated_at=excluded.updated_at").bind(await encrypt(token.refresh_token, env), timestamp)
-  ]);
+  const encryptedRefreshToken = await encrypt(token.refresh_token, env);
+  await env.DB.prepare('DELETE FROM studio_oauth_states WHERE state=?').bind(state).run();
+  await env.DB.prepare("INSERT INTO studio_connections(provider,encrypted_refresh_token,updated_at) VALUES('youtube',?,?) ON CONFLICT(provider) DO UPDATE SET encrypted_refresh_token=excluded.encrypted_refresh_token,updated_at=excluded.updated_at").bind(encryptedRefreshToken, timestamp).run();
   return Response.redirect('/upload?youtube=connected', 302);
 }
 
