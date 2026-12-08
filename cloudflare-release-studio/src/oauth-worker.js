@@ -25,6 +25,13 @@ https://natesavard.com
 
 #NateSavard #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic #MelodicTechno #Dubstep #Downtempo #BassMusic #DJSet #RaveCulture #EDM2026 #NewMusic2026`;
 
+// Presentation only: injected into the Studio document server-side. The uploader
+// markup, scripts, endpoints, authentication, and storage behavior stay intact.
+const studioAtmosphere = `<style id="ns-studio-atmosphere">
+:root{--ns-ink:#eef2ff;--ns-muted:#acb7d5;--ns-line:rgba(152,177,255,.28)}
+html,body{min-height:100%;background:#04030b}body{isolation:isolate;color:var(--ns-ink);font-family:Arial,Helvetica,sans-serif;background:#05030c}body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2}body:before{inset:-5%;background:linear-gradient(90deg,#03020aa8 8%,#05030b88 42%,#08030c30),linear-gradient(0deg,#03020bcc,transparent 45%,#03020b99),url('/rebirth-hero-02-purple.webp') center/cover no-repeat;filter:saturate(1.12) contrast(1.04);animation:ns-ken-burns 34s ease-in-out infinite alternate}body:after{z-index:-1;opacity:.82;background:radial-gradient(ellipse at 18% 14%,#356dff7d,transparent 39%),radial-gradient(ellipse at 80% 25%,#ad48ff61,transparent 40%),radial-gradient(ellipse at 46% 88%,#5936ff56,transparent 46%),radial-gradient(ellipse at 90% 70%,#1056dd45,transparent 39%);mix-blend-mode:screen;filter:blur(20px);animation:ns-light-drift 22s ease-in-out infinite alternate}.top{position:relative;border-color:var(--ns-line);padding-left:74px}.top:before{content:"";position:absolute;left:0;top:0;width:53px;height:53px;background:url('/nate-savard-ns-monogram.png') center/contain no-repeat;filter:drop-shadow(0 0 7px #56a4ff) drop-shadow(0 0 20px #713eff);animation:ns-symbol-pulse 11s ease-in-out infinite alternate}.top b{font-family:Arial,Helvetica,sans-serif;letter-spacing:-.04em;text-shadow:0 0 30px #758dff77}.top .muted{letter-spacing:.14em;text-transform:uppercase}.grid{gap:15px}section{border-color:var(--ns-line);background:linear-gradient(125deg,rgba(7,10,28,.84),rgba(9,5,23,.68));box-shadow:0 15px 52px #01010c80,inset 0 1px 0 #e6edff12;backdrop-filter:blur(15px)}section h3{letter-spacing:.15em;text-transform:uppercase}.drop{border-color:#a5bbff9c;background:linear-gradient(120deg,#3357b834,#2d165969)}input,textarea,select,button{background:#040716d4;color:var(--ns-ink);border-color:#9eaff34d}input::placeholder,textarea::placeholder{color:#a7b1cd}button{background:linear-gradient(105deg,#97b5ff,#aa9cff 57%,#d18dff);color:#070a1d;border-color:#b7c9ff88;letter-spacing:.045em}button:hover{filter:brightness(1.14)}.job{background:#050818b8;border-color:var(--ns-line)}.bar{background:#1a2345}.bar i{background:linear-gradient(90deg,#4282ff,#a67cff,#d09bff)}a{color:#c8d8ff}@keyframes ns-ken-burns{0%{transform:scale(1.02) translate3d(-.7%,-.4%,0)}100%{transform:scale(1.12) translate3d(1.2%,.8%,0)}}@keyframes ns-light-drift{0%{transform:scale(1.02) translate3d(-4%,-2%,0);filter:blur(20px) hue-rotate(0deg)}100%{transform:scale(1.18) translate3d(4%,3%,0);filter:blur(32px) hue-rotate(24deg)}}@keyframes ns-symbol-pulse{0%{opacity:.78;filter:drop-shadow(0 0 6px #56a4ff) drop-shadow(0 0 16px #713eff)}100%{opacity:1;filter:drop-shadow(0 0 13px #73d0ff) drop-shadow(0 0 32px #a34fff)}}@media(max-width:700px){body:before{background-position:63% center;opacity:.76}.top{padding-left:62px}.top:before{width:44px;height:44px}section{backdrop-filter:blur(11px)}}@media(prefers-reduced-motion:reduce){body:before,body:after,.top:before{animation:none}}
+</style>`;
+
 function signedIn(request, env) {
   const header = request.headers.get('authorization') || '';
   try { return header.startsWith('Basic ') && atob(header.slice(6)) === `${env.STUDIO_USER}:${env.STUDIO_PASSWORD}`; } catch { return false; }
@@ -114,7 +121,7 @@ export default {
     const response = await studio.fetch(request, env, context);
     if (path !== '/upload' && path !== '/upload/') return response;
     const html = await response.text();
-    const initial = html.replace('placeholder="Description / release notes"></textarea>', `placeholder="Description / release notes">${defaultDescription}</textarea>`);
+    const initial = html.replace('placeholder="Description / release notes"></textarea>', `placeholder="Description / release notes">${defaultDescription}</textarea>`).replace('</style>', `</style>${studioAtmosphere}`);
     const headers = new Headers(response.headers);
     headers.delete('content-length');
     return new Response(initial, { status: response.status, headers });
