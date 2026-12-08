@@ -2,26 +2,28 @@ import studio from './worker.js';
 
 const encoder = new TextEncoder();
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const defaultDescription = `NATE SAVARD ✠
+const defaultDescription = `#Techno #HouseMusic #ElectronicMusic
 
-A journey through the underground. Otherworldly soundscapes, transformation, altered states, and the spaces between worlds.
+NATE SAVARD ✠ A journey through the underground — dark, hypnotic techno, house music, dubstep, and downtempo soundscapes built for altered states and late-night sonic exploration.
 
-Dark. Hypnotic. Psychedelic. Futuristic.
+Otherworldly soundscapes, transformation, altered states, and the spaces between worlds.
+Dark • Hypnotic • Psychedelic • Futuristic Electronic Music
+Sonic exploration | Psychedelic frequencies | Underground sound
 
-Electronic music • Sonic exploration • Psychedelic frequencies • Underground sound
+Fusing Melodic Techno, Hard Techno, Tech House, Afro House, Bass Music, and Downtempo into a continuous underground experience.
 
 ✠ Explore the sound: https://natesavard.com
 
 ---
 
-✠ N̷.
-
-the composition of waters, movement, growth, embodying and disembodying, drawing the spirits from bodies and bonding the spirits within bodies — blue sapphire dragons grand pro tour time traveller powerful mystic.
+N̷
+The composition of waters — movement, growth, embodying and disembodying, drawing the spirits from bodies and bonding the spirits within bodies.
+Blue sapphire dragons • Grand pro tour • Time traveller • Powerful mystic
 
 NATE SAVARD
-natesavard.com
+https://natesavard.com
 
-#NateSavard #ElectronicMusic #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic`;
+#NateSavard #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic #MelodicTechno #Dubstep #Downtempo #BassMusic #DJSet #RaveCulture #EDM2026 #NewMusic2026`;
 
 function signedIn(request, env) {
   const header = request.headers.get('authorization') || '';
