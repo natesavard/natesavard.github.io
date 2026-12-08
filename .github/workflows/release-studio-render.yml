@@ -36,8 +36,10 @@ jobs:
         if: steps.job.outputs.claimed == 'true'
         run: |
           set -euo pipefail
-          jq -r '.audio_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error "$url"; done > master.audio
-          jq -r '.visual_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error "$url"; done > visual.mp4
+          # Media objects are deliberately private: the renderer must authenticate for
+          # every chunk it retrieves from the Worker.
+          jq -r '.audio_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$url"; done > master.audio
+          jq -r '.visual_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$url"; done > visual.mp4
           seconds="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 master.audio)"
           ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart landscape.mp4
           ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart portrait.mp4
