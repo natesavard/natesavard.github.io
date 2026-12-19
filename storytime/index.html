@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170d2d">
+  <meta name="description" content="Wiggle Woms — magical storytime adventures from Nate Savard.">
+  <title>Wiggle Woms · Storytime</title>
+  <link rel="stylesheet" href="storytime.css">
+</head>
+<body>
+  <main>
+    <header class="site-header">
+      <a class="home-link" href="/" aria-label="Back to NateSavard.com">NATE SAVARD</a>
+      <p class="library-label">Storytime Library</p>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A little library of big, bright adventures</p>
+        <h1 id="page-title">Wiggle<br><em>Woms</em></h1>
+        <p class="intro">Four tiny travelers, a lucky little cat, and a world where every star knows the way home.</p>
+        <button class="watch-primary" type="button" data-play="tokyo-safari-hd">Watch the newest story <span aria-hidden="true">✦</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="art-window"><img src="assets/wiggle-woms-tokyo-safari-artwork.png" alt=""></div>
+        <span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">✦</span>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">The library</h2></div><p class="count" id="storyCount"></p></div>
+      <div class="story-grid" id="storyGrid"></div>
+      <aside class="future-note"><span aria-hidden="true">✦</span><div><strong>More tales are on their way.</strong><br>Come back soon for another Wiggle Woms adventure.</div></aside>
+    </section>
+  </main>
+
+  <dialog class="player-dialog" id="playerDialog" aria-labelledby="playerTitle">
+    <div class="player-shell">
+      <div class="player-topbar"><div><p class="now-playing">Now playing</p><h2 id="playerTitle"></h2></div><button class="close-player" type="button" aria-label="Close video player">×</button></div>
+      <div class="video-wrap"><video id="storyVideo" controls playsinline preload="metadata"></video></div>
+      <div class="player-footer"><p id="playerDescription"></p><button class="fullscreen-button" type="button" id="fullscreenButton">Fullscreen</button></div>
+    </div>
+  </dialog>
+
+  <footer><span>WIGGLE WOMS</span><span>© NATE SAVARD</span><a href="/">natesavard.com</a></footer>
+  <script src="storytime.js"></script>
+</body>
+</html>
