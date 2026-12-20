@@ -1,92 +1,215 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0d0b0e">
-  <meta name="description" content="Wiggle Woms — magical storytime adventures from Nate Savard.">
-  <title>Wiggle Woms · Storytime</title>
-  <link rel="stylesheet" href="storytime.css">
-<style>
-body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
-.mast{position:absolute;z-index:2;inset:0 5vw auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px}
-.mast img{width:clamp(76px,9vw,136px);display:block}
-.mast nav{display:flex;gap:clamp(10px,2vw,34px)}
-.mast a,.tag,.crew small{color:inherit;text-transform:uppercase;text-decoration:none;font:bold clamp(9px,.83vw,13px) Arial;letter-spacing:.14em}
-.mast a:hover{color:#ff87ab}
-.banner{position:relative;isolation:isolate;overflow:hidden;min-height:96svh;display:flex;align-items:flex-end;padding:12vw 6vw 7vh;background:radial-gradient(ellipse at 80% 40%,#502037,transparent 64%)}
-.bigmark{position:absolute;z-index:-1;width:min(56vw,86svh);right:1%;top:52%;transform:translateY(-50%) rotate(9deg)}
-.lead{width:45%;text-shadow:0 3px 15px #0009}
-.tag{border-top:1px solid #fff8;padding-top:16px;color:#ff9db9;display:block}
-.lead h1,.section-heading h2,.crew h2{font:1000 clamp(48px,7.6vw,148px)/.88 Arial;letter-spacing:-.075em;text-transform:uppercase;margin:24px 0}
-.lead h1{font-size:min(7.65vw,13svh)}
-.lead button{border:none;cursor:pointer;background:#ffa5c3;color:#180e16;border-radius:50px;padding:17px 26px;font:bold 15px Arial}
-.library{max-width:1600px;padding:6vw}
-.story-card{color:#221329}.count,.library .eyebrow{color:#ffb2c8}
-.crew{background:white;color:#140e16;padding:6vw 5vw;text-align:center}
-.crew h2{font-size:clamp(38px,7vw,125px)}
-.crew img{display:block;width:100%}
-.shelf{display:grid;grid-template-columns:repeat(5,1fr);font:bold clamp(11px,2.4vw,38px) Arial;letter-spacing:-.04em}
-.shelf span{padding:12px 0;border-radius:60px;background:#ffb5ce}
-.shelf span:nth-child(2){background:#ffbc76}.shelf span:nth-child(3){background:#aaebc4}.shelf span:nth-child(4){background:#dcbdff}
-#about-the-author{margin-top:7vw!important;font-family:Arial,sans-serif}
-.player-dialog{color:#21132f}
-@media(max-width:760px){.banner{padding: max(95vw,350px) 6vw 42px;min-height:0}.bigmark{width:83vw;right:8%;top:67px;transform:rotate(7deg)}.lead{width:100%}.lead h1{font-size:12vw;margin:18px 0}.lead h1 br{display:none}.mast nav{gap:12px}.mast a{letter-spacing:.06em}.crew{padding:50px 2vw}.library{padding:60px 5vw}.section-heading h2{font-size:10vw}}
-.five{display:flex;align-items:center}.five>div{background:white}.shelf span{font-size:clamp(9px,2.6vw,34px)}.shelf span:last-child{color:#951138}</style></head>
-<body>
-  <main>
-    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a></nav></header>
-<section class="banner" id="top"><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
-<section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><div class="five"><img style="width:80%" src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div style="width:20%;overflow:hidden"><img style="width:100%;max-width:none" src="love-star.png" alt="Love with fluffy round ears, freckles and a gold star charm on her yellow bag"></div></div><div class="shelf"><span>Sony</span><span>MoMo</span><span>Cherry-Bella</span><span>Boo</span><span>Love</span></div></section>
-<section class="library" id="stories" aria-labelledby="library-title">
-      <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">Storytime</h2></div><p class="count" id="storyCount"></p></div>
-      <div class="story-grid" id="storyGrid"></div>
-      
-    </section>
-  <section id="about-the-author" style="max-width:740px;margin:0 auto 5rem;padding:clamp(22px,5vw,56px);background:#ffe9ee;color:#29183e;border-radius:30px;font-size:1.13rem;line-height:1.7">
-<p class="eyebrow">About the author · Nate Savard</p>
-<h2 style="font:600 clamp(2rem,5vw,3rem)/1.15 Fraunces,Georgia,serif">For Sony and Love</h2>
-<p>through life i missed a lot of good stories.. and having kids growing up they always had the most amazing stories and we would make up stories on the spot and talk about writing them down but forgetting... and then trying but never fully finishing..</p><details><summary style="cursor:pointer;font-weight:bold;color:#593475">Read Dad’s letter</summary><p>this is dedicated to my daughters.. that i want to have this for them to show them we tried and we cared and we were thoughtful and mindful and awesome parents and people who were great at life and told amazing stories,.</p><p>girls.. Sony and Love.. mom Madi .. Daniel my father... Cherish bless your soul.. to my my mother Rhonda Phame brother Zach and Brandon Joshua.. i love u all. God bless us may no man curse.. its been a tough road and heck.. glory can still be ours. lets always remain vigilant and stay fighting. stay true to the truth and follow the light. we are blessed. we have it all.</p><p>life is strange and beautiful and we must love and live... there will be falls... who cares.. thats the fun of it... just to keep on.. learning about ourselves and life.. be kind.. be loving.. be soulful.. follow your passions... love life and be truly yourself... be one of a kind... do artsy things... draw doodle.. sing dance.. swim.. snorkel... trek... laugh.. play the guitar and piano thats a must! it does something special to for the brain....</p><p>and in love... find someone who enjoys what you enjoy... cuz in the end... when its all taken away.. jobs and money... we resort to our arts.. and its nice to able to sing with someone who can sing... if you know what i mean... if you dance.. make sure they have the flow in them too.. find alignment... be love. I AM. thats an old saying.. everything is you... you are everything... God is in you. be the light within.</p><p>love dad - N</p></details></section></main>
 
-  <dialog class="player-dialog" id="playerDialog" aria-labelledby="playerTitle">
-    <div class="player-shell">
-      <div class="player-topbar"><div><p class="now-playing">Now playing</p><h2 id="playerTitle"></h2></div><button class="close-player" type="button" aria-label="Close video player">×</button></div>
-      <div class="video-wrap"><video id="storyVideo" controls playsinline preload="metadata"></video></div>
-      <div class="player-footer"><p id="playerDescription"></p><button class="fullscreen-button" type="button" id="fullscreenButton">Fullscreen</button></div>
-    </div>
-  </dialog>
-
-  <footer><span>WIGGLE WOMS</span><span>© NATE SAVARD</span><a href="/">natesavard.com</a></footer>
-  <script src="storytime.js?v=gator2"></script>
-<div popover="manual" id="wom-pop" aria-hidden="true"><img src="wom-logo.png" alt=""></div>
 <style>
-#wom-pop{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;pointer-events:none;width:min(44vw,32vh,240px);height:fit-content;overflow:visible;z-index:2147483647}
-#wom-pop::backdrop{background:transparent;pointer-events:none}
-#wom-pop img{width:100%;display:block;filter:drop-shadow(0 8px 14px #210c3055)}
-.five,.shelf{cursor:pointer}
+#collectibles {
+  background: #fff2e9;
+  color: #251523;
+  padding: 7vw 6vw;
+  font-family: Arial, sans-serif;
+}
+#collectibles h2 {
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: .9;
+  letter-spacing: -.07em;
+  text-transform: uppercase;
+  margin: 24px 0;
+}
+.wom-clubs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 40px 0;
+}
+.wom-club {
+  border-radius: 28px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.wom-club img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+}
+.wom-club h3 {
+  font-size: clamp(22px, 3vw, 44px);
+  letter-spacing: -.06em;
+  margin: 12px 0;
+}
+.ice-club {background: #d8e9ff;}
+.ball-club {background: #ffd5aa;}
+.hoop-club {background: #fbc3d7;}
+.world-club {background: #c5e9c8;}
+.wom-magic {
+  background: white;
+  border-radius: 32px;
+  padding: 5vw;
+  margin: 24px 0;
+}
+.wom-magic h3, .find-wom h3 {
+  font-size: clamp(34px, 6vw, 80px);
+  letter-spacing: -.06em;
+  line-height: 1;
+  margin: 20px 0;
+}
+.wom-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.wom-feature {
+  padding: 22px;
+  border-radius: 22px;
+  background: #fff2e9;
+}
+.find-wom {
+  background: #251523;
+  color: #fff2e9;
+  border-radius: 32px;
+  padding: 5vw;
+}
+.wom-pill {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid #ffb5ce;
+  border-radius: 50px;
+  margin: 5px;
+  color: #ffb5ce;
+}
+.wom-preview {
+  max-width: 180px;
+  float: right;
+  border-radius: 24px;
+}
+@media(max-width:760px) {
+  .wom-clubs {grid-template-columns: repeat(2,1fr);}
+  .wom-features {grid-template-columns: 1fr;}
+  .wom-club img {height: 120px;}
+  .wom-preview {max-width: 100px;}
+  .mast nav {flex-wrap: wrap; justify-content: flex-end;}
+}
 </style>
+
+<section id="collectibles">
+
+  <p>WIGGLE WOMS / COLLECTIBLES / 2027</p>
+
+  <h2>Little Woms.<br>Big secrets.</h2>
+
+  <p>Meet Pocket Pals. Collectible miniature plush
+  keychains with signature yellow bags, secret
+  pockets and a whole world of magic.</p>
+
+  <div class="wom-clubs">
+
+    <article class="wom-club ice-club">
+      <img src="wom-logo.png" alt="Wiggle Woms">
+      <small>01 / HOCKEY</small>
+      <h3>ICE CLUB</h3>
+      <p>Little legends on ice.</p>
+    </article>
+
+    <article class="wom-club ball-club">
+      <img src="wom-logo.png" alt="Wiggle Woms">
+      <small>02 / BASEBALL</small>
+      <h3>BALL CLUB</h3>
+      <p>Big league little Woms.</p>
+    </article>
+
+    <article class="wom-club hoop-club">
+      <img src="wom-logo.png" alt="Wiggle Woms">
+      <small>03 / BASKETBALL</small>
+      <h3>HOOP CLUB</h3>
+      <p>Small paws. Big game.</p>
+    </article>
+
+    <article class="wom-club world-club">
+      <img src="wom-logo.png" alt="Wiggle Woms">
+      <small>04 / FOOTBALL</small>
+      <h3>WORLD CLUB</h3>
+      <p>One world. A whole team of Woms.</p>
+    </article>
+
+  </div>
+
+  <div class="wom-magic">
+
+    <img class="wom-preview" src="love-star.png"
+         alt="Love with her signature yellow bag">
+
+    <small>THE SECRETS INSIDE</small>
+    <h3>WOM MAGIC™</h3>
+    <p>Every Wom has a secret world inside.</p>
+
+    <div class="wom-features">
+
+      <div class="wom-feature">
+        <h4>DOUBLE SECRET POCKETS</h4>
+        <p>One secret pocket in the signature
+        yellow bag. Another hidden compartment
+        for treasures or a compatible tracker.</p>
+      </div>
+
+      <div class="wom-feature">
+        <h4>THE MAGIC TAP</h4>
+        <p>A planned NFC star charm that unlocks
+        exclusive stories, animations and
+        digital adventures.</p>
+      </div>
+
+      <div class="wom-feature">
+        <h4>WOM WARDROBE</h4>
+        <p>Collect interchangeable jerseys,
+        miniature bags, hats and accessories.</p>
+      </div>
+
+      <div class="wom-feature">
+        <h4>MY WOM PASSPORT</h4>
+        <p>A unique collectible identity,
+        digital adoption certificate,
+        travel stamps and exclusive rewards.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="find-wom">
+    <small>THE NEXT GENERATION OF COLLECTIBLES</small>
+    <h3>FIND MY WOM™</h3>
+    <h4>Never lose your little Wom.</h4>
+
+    <p>Designed around the idea that every Wom
+    can be tracking-ready, with an optional
+    compatible item tracker and private,
+    parent-controlled access.</p>
+
+    <div>
+      <span class="wom-pill">Locate my Wom</span>
+      <span class="wom-pill">Call my Wom</span>
+      <span class="wom-pill">Digital passport</span>
+    </div>
+
+    <p><small>2027 product concept in development.
+    Tracking and NFC features are not active.
+    Sports collections are original concepts,
+    subject to applicable licensing and safety testing.
+    </small></p>
+  </div>
+
+</section>
+
 <script>
-const pop=document.getElementById('wom-pop');
-let motion;
-pop.hidden=true;
-document.addEventListener('click',e=>{
- if(e.target.closest('video')||document.fullscreenElement)return;
- if(!e.target.closest('a,button,summary,.five,.shelf,.bigmark,.story-card'))return;
- motion?.cancel();
- pop.hidden=false;
- if(pop.showPopover&&!pop.matches(':popover-open'))pop.showPopover();
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- motion=pop.animate(calm?[{opacity:.85},{opacity:0}]:[
- {opacity:0,transform:'scale(.35) rotate(-12deg)'},
- {opacity:1,transform:'scale(1.1) rotate(4deg)',offset:.32},
- {opacity:1,transform:'scale(1)',offset:.64},
- {opacity:0,transform:'scale(.8) translateY(-8%)'}],
- {duration:calm?220:640,easing:'ease-out'});
- motion.onfinish=()=>{if(pop.hidePopover)pop.hidePopover();pop.hidden=true};
-});
-</script></body>
-</html>
+(function() {
+  const collection = document.getElementById('collectibles');
+  const stories = document.getElementById('stories');
+  if (collection && stories) {
+    stories.before(collection);
+  }
 
-
-
-
+  const nav = document.querySelector('.mast nav');
+  if (nav && !nav.querySelector('[href="#collectibles"]')) {
+    const link = document.createElement('a');
+    link.href = '#collectibles';
+    link.textContent = 'Collectibles';
+    nav.insertBefore(link, nav.lastElementChild);
+  }
+})();
+</script>
