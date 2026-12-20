@@ -143,6 +143,18 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 #princess button[aria-pressed=true],.princess-link{background:#491c32;color:#fff7ed}
 #princess p{padding:0 14px;line-height:1.5}
 #princess .ears{margin:16px auto 22px}
+</style><style>
+#shoe-charms{padding:4vw;background:#fffaf7;text-align:center;border-radius:30px;margin:40px auto;color:#341828}
+#shoe-charms img{width:100%;display:block;border-radius:18px}
+.shoe-layout{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}
+.shoe-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#shoe-charms button{cursor:pointer;color:inherit;font:bold clamp(11px,1.1vw,18px) Arial;border:2px solid transparent;border-radius:18px;background:#ffe7ed;padding:10px;margin:2px}
+#shoe-charms .shoe-picks button{padding:4px 3px 10px;margin:0;overflow-wrap:anywhere}
+.shoe-picks img{margin-bottom:7px}
+#shoe-charms button[aria-pressed=true]{background:#40172e;color:white}
+#shoe-photo{aspect-ratio:1;object-fit:cover}
+#shoe-charms h3{font:bold 32px Georgia;margin:12px}
+@media(max-width:720px){.shoe-layout{grid-template-columns:1fr}#shoe-charms h2{font-size:10vw}.shoe-picks img{max-height:80px;object-fit:contain}}
 </style></head>
 <body>
   <main>
@@ -166,7 +178,7 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
   keychains with signature yellow bags, secret
   pockets and a whole world of magic.</p>
 
-  <a class="princess-link" href="#princess">Princess Love · 3T–4T ↓</a>
+  <a class="princess-link" href="#shoe-charms">Shoe charms ↓</a> <a class="princess-link" href="#princess">Princess Love · 3T–4T ↓</a>
 <section id="jerseys" aria-label="Jersey collections">
 <small>WIGGLE WOMS &nbsp; / &nbsp; JERSEY COLLECTION</small><h2>Game day.</h2>
 <p>Choose a club, then tap a Wom for a closer look.</p>
@@ -205,7 +217,29 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 
   </div>
 
-  <section id="princess" aria-label="Princess Love collection">
+  <section id="shoe-charms"><small>CHARM CLUB &nbsp; / &nbsp; SHOE CHARMS</small><h2>Little steps.</h2>
+<a href="wom-pair.webp" target="_blank" rel="noopener"><img src="wom-pair.webp" alt="Pink clogs styled with the Woms, digital mockup"></a>
+<p>Pick your favourite Wom. Tap the big picture to zoom in.</p>
+<div class="shoe-layout"><div class="shoe-picks"><button data-char="0" aria-pressed="true"><img src="wom-front-0.webp" alt="">Sony</button><button data-char="1" aria-pressed="false"><img src="wom-front-1.webp" alt="">Luvvy</button><button data-char="2" aria-pressed="false"><img src="wom-front-2.webp" alt="">MoMo</button><button data-char="3" aria-pressed="false"><img src="wom-front-3.webp" alt="">Cherry-Bella</button><button data-char="4" aria-pressed="false"><img src="wom-front-4.webp" alt="">Boo</button><button data-char="5" aria-pressed="false"><img src="wom-front-5.webp" alt="">H</button><button data-char="6" aria-pressed="false"><img src="wom-front-6.webp" alt="">Lumi</button><button data-char="7" aria-pressed="false"><img src="wom-front-7.webp" alt="">Star Bag</button><button data-char="8" aria-pressed="false"><img src="wom-front-8.webp" alt="">Love Stone</button></div>
+<div><a id="shoe-open" href="wom-front-0.webp" target="_blank" rel="noopener"><img id="shoe-photo" src="wom-front-0.webp" alt="Sony front view"></a><h3 aria-live="polite">Sony</h3>
+<button data-angle="0" aria-pressed="true">Front</button><button data-angle="1" aria-pressed="false">Side</button><button data-angle="2" aria-pressed="false">On shoe</button></div></div>
+<p><small>Digital mockups of Wiggle Woms designs. Fit hasn’t been tested. Independent of Crocs. <a href="https://www.crocs.com/p/classic-clog/10001.html?cid=6ZW" target="_blank" rel="noopener" style="color:inherit">See the original Classic Clog photos at Crocs</a>.</small></p></section>
+<script>
+(()=>{
+const panel=document.querySelector('#shoe-charms'),chars=[...panel.querySelectorAll('[data-char]')],angles=[...panel.querySelectorAll('[data-angle]')];
+let c=0,a=0;
+panel.addEventListener('click',e=>{
+e.stopPropagation();const b=e.target.closest('button');if(!b)return;
+if(chars.includes(b))c=chars.indexOf(b);else a=angles.indexOf(b);
+chars.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(c===i)));
+angles.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(a===i)));
+const name=chars[c].textContent;
+panel.querySelector('h3').textContent=name;
+const im=panel.querySelector('#shoe-photo');im.alt=name+' · '+angles[a].textContent;
+im.src=panel.querySelector('#shoe-open').href='wom-'+['front','side','wear'][a]+'-'+c+'.webp';
+})
+})()
+</script><section id="princess" aria-label="Princess Love collection">
 <small>WIGGLE WOMS ATELIER &nbsp; / &nbsp; 3T–4T</small><h2>Princess Love</h2>
 <p>Two ears, a tiny yellow bag and a crown for Luvvy.</p>
 <div class="ears"><button aria-pressed="true">Heart ears</button><button aria-pressed="false">Round ears</button></div>
@@ -330,5 +364,6 @@ root.addEventListener('click',e=>{
 })
 })()
 </script></body></html>
+
 
 
