@@ -26,18 +26,18 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 .crew{background:white;color:#140e16;padding:6vw 5vw;text-align:center}
 .crew h2{font-size:clamp(38px,7vw,125px)}
 .crew img{display:block;width:100%}
-.shelf{display:grid;grid-template-columns:repeat(4,1fr);font:bold clamp(11px,2.4vw,38px) Arial;letter-spacing:-.04em}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);font:bold clamp(11px,2.4vw,38px) Arial;letter-spacing:-.04em}
 .shelf span{padding:12px 0;border-radius:60px;background:#ffb5ce}
-.shelf span:nth-child(2){background:#ffbc76}.shelf span:nth-child(3){background:#aaebc4}.shelf span:last-child{background:#dcbdff}
+.shelf span:nth-child(2){background:#ffbc76}.shelf span:nth-child(3){background:#aaebc4}.shelf span:nth-child(4){background:#dcbdff}
 #about-the-author{margin-top:7vw!important;font-family:Arial,sans-serif}
 .player-dialog{color:#21132f}
 @media(max-width:760px){.banner{padding: max(95vw,350px) 6vw 42px;min-height:0}.bigmark{width:83vw;right:8%;top:67px;transform:rotate(7deg)}.lead{width:100%}.lead h1{font-size:12vw;margin:18px 0}.lead h1 br{display:none}.mast nav{gap:12px}.mast a{letter-spacing:.06em}.crew{padding:50px 2vw}.library{padding:60px 5vw}.section-heading h2{font-size:10vw}}
-</style></head>
+.five{display:flex;align-items:center}.shelf span{font-size:clamp(9px,2.6vw,34px)}.shelf span:last-child{color:#951138}</style></head>
 <body>
   <main>
-    <header class="mast"><a href="#top"><img src="wom-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a><a href="/journal">Journal</a></nav></header>
+    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a><a href="/journal">Journal</a></nav></header>
 <section class="banner" id="top"><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
-<section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><img src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div class="shelf"><span>Sony</span><span>Love</span><span>Cherry-Bella</span><span>Boo</span></div></section>
+<section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><div class="five"><img style="width:80%" src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div style="width:20%;overflow:hidden"><img style="width:400%;max-width:none" src="originals.png" alt="Pink Wiggle Wom with round ears"></div></div><div class="shelf"><span>Sony</span><span>Love</span><span>Cherry-Bella</span><span>Boo</span><span aria-label="New friend">♥</span></div></section>
 <section class="library" id="stories" aria-labelledby="library-title">
       <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">Storytime</h2></div><p class="count" id="storyCount"></p></div>
       <div class="story-grid" id="storyGrid"></div>
