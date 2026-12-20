@@ -155,6 +155,15 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 #shoe-photo{aspect-ratio:1;object-fit:cover}
 #shoe-charms h3{font:bold 32px Georgia;margin:12px}
 @media(max-width:720px){.shoe-layout{grid-template-columns:1fr}#shoe-charms h2{font-size:10vw}.shoe-picks img{max-height:80px;object-fit:contain}}
+</style><style>
+footer#family{display:block;padding:0;background:#fff8eb;color:#391d30;text-align:center;letter-spacing:normal}
+#family a{color:inherit}#family a:hover{text-decoration:underline}
+#family .up{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:40px;background:#ffbbd5;color:#361729;font:700 14px Arial;transform:translateY(-50%)}
+#family nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;padding:4px 5% 24px;font:700 clamp(14px,1.3vw,20px)/2 Arial}
+#family .w-credit{font:700 11px/1.7 Arial;letter-spacing:.14em;text-transform:uppercase;padding:0 18px 12px}
+#family .parade{display:flex;align-items:flex-end;justify-content:center;overflow:hidden;line-height:0}
+#family .parade img{display:block;flex:none;width:61%;max-width:none;mask-image:linear-gradient(transparent,#000 9%);margin-bottom:-1.6%}
+@media(max-width:850px){#family .parade img{width:98%}#family nav{gap:6px 18px}}
 </style></head>
 <body>
   <main>
@@ -320,7 +329,11 @@ im.src=panel.querySelector('#shoe-open').href='wom-'+['front','side','wear'][a]+
     </div>
   </dialog>
 
-  <footer><span>WIGGLE WOMS</span><span>© NATE SAVARD</span><a href="/">natesavard.com</a></footer>
+  <footer id="family">
+<a class="up" href="#top">Back to the top ↑</a>
+<nav aria-label="Footer"><a href="#stories">Stories</a><a href="#dolls">Meet the Woms</a><a href="#jerseys">Jerseys</a><a href="#shoe-charms">Shoe charms</a><a href="#princess">Princess Love</a><a href="#about-the-author">Dad’s letter</a></nav>
+<div class="w-credit">Wiggle Woms &nbsp; © Nate Savard &nbsp; · &nbsp; <a href="/">natesavard.com</a></div>
+<div class="parade"><img loading="lazy" src="wom-parade.webp" alt=""><img loading="lazy" src="wom-parade.webp" alt="The seven Wiggle Woms together"><img loading="lazy" src="wom-parade.webp" alt=""></div></footer>
   <script src="storytime.js?v=gator2"></script>
 <div popover="manual" id="wom-pop" aria-hidden="true"><img src="wom-logo.png" alt=""></div>
 <style>
@@ -364,6 +377,7 @@ root.addEventListener('click',e=>{
 })
 })()
 </script></body></html>
+
 
 
 
