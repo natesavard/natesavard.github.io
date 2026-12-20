@@ -307,28 +307,28 @@ d.onkeydown=e=>{if(e.key==='ArrowLeft')pick(ix-1);if(e.key==='ArrowRight')pick(i
 <dialog id="jerseyZoom"><button aria-label="Close jersey preview">×</button><img alt=""><p></p></dialog></section><div class="wom-clubs">
 
     <article class="wom-club ice-club">
-      <img loading="lazy" src="p3.webp" alt="Sony jersey keychain">
+      <button class="club-logo" type="button" aria-label="Show Wiggle Woms logo over ice club" aria-pressed="false"><img loading="lazy" src="p3.webp" alt="Sony jersey keychain"><img src="wom-logo.png" alt=""></button>
       <small>01 / HOCKEY</small>
       <h3>ICE CLUB</h3>
       <p>Little legends on ice.</p>
     </article>
 
     <article class="wom-club ball-club">
-      <img loading="lazy" src="p4.webp" alt="MoMo jersey keychain">
+      <button class="club-logo" type="button" aria-label="Show Wiggle Woms logo over ball club" aria-pressed="false"><img loading="lazy" src="p4.webp" alt="MoMo jersey keychain"><img src="wom-logo.png" alt=""></button>
       <small>02 / BASEBALL</small>
       <h3>BALL CLUB</h3>
       <p>Big league little Woms.</p>
     </article>
 
     <article class="wom-club hoop-club">
-      <img loading="lazy" src="p5.webp" alt="Cherry-Bella jersey keychain">
+      <button class="club-logo" type="button" aria-label="Show Wiggle Woms logo over hoop club" aria-pressed="false"><img loading="lazy" src="p5.webp" alt="Cherry-Bella jersey keychain"><img src="wom-logo.png" alt=""></button>
       <small>03 / BASKETBALL</small>
       <h3>HOOP CLUB</h3>
       <p>Small paws. Big game.</p>
     </article>
 
     <article class="wom-club world-club">
-      <img loading="lazy" src="p6.webp" alt="Boo jersey keychain">
+      <button class="club-logo" type="button" aria-label="Show Wiggle Woms logo over world club" aria-pressed="false"><img loading="lazy" src="p6.webp" alt="Boo jersey keychain"><img src="wom-logo.png" alt=""></button>
       <small>04 / WORLD SOCCER</small>
       <h3>WORLD CLUB</h3>
       <p>One world. A whole team of Woms.</p>
@@ -537,7 +537,23 @@ document.querySelectorAll('.friends img').forEach((el,k)=>{
 });
 document.querySelectorAll('.parade img').forEach(el=>el.onclick=e=>{e.stopPropagation();const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
 openWom([5,3,0,1,4,2,6,7,8,9,10][[.13,.215,.29,.373,.447,.525,.612,.695,.785,.885,1.01].findIndex(t=>x<t)])})
-})()</script><script>document.getElementById("storyCount").textContent=(document.getElementById("storyGrid").children.length+3)+" stories"</script></body></html>
+})()</script><script>document.getElementById("storyCount").textContent=(document.getElementById("storyGrid").children.length+3)+" stories"</script><style>
+.club-logo{width:100%;display:grid;border:0;background:none;padding:0;cursor:pointer}
+.club-logo img{grid-area:1/1;display:block;transition:opacity .18s,transform .32s cubic-bezier(.2,.9,.3,1.32)}
+.club-logo img+img{opacity:0;transform:rotate(-10deg) scale(.64);pointer-events:none}
+.wom-club:has(.club-logo:focus-visible,.club-logo[aria-pressed=true]) .club-logo img:first-child{opacity:0}
+.wom-club:has(.club-logo:focus-visible,.club-logo[aria-pressed=true]) .club-logo img+img{opacity:1;transform:none}
+@media(hover:hover){.wom-club:hover .club-logo img:first-child{opacity:0}.wom-club:hover .club-logo img+img{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.club-logo img{transition:none}}
+</style>
+<script>
+document.querySelectorAll('.club-logo').forEach(b=>{
+const reset=()=>b.setAttribute('aria-pressed','false');
+b.onclick=e=>{e.stopPropagation();b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
+b.onblur=reset;b.parentElement.onpointerleave=e=>{if(e.pointerType==='mouse')reset()};
+})
+</script></body></html>
+
 
 
 
