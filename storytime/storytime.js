@@ -1,8 +1,9 @@
 // Add future stories here. Keep the MP4 and cover artwork in /storytime/assets.
 const stories = [
+  {id:'gator-river',label:'New episode',title:'Sony, Love and the Gator River Bandits',description:'The river has lost its song. Can four little Woms and a tiny dog bring back the beat?',longDescription:'Follow the boom-bap down Gator River with Sony, Love, Cherry-Bella, Boo and H.',duration:'7 min',video:'gator.mp4',cover:'gator-river.jpg'},
   {
     id: 'tokyo-safari-hd',
-    label: 'Featured episode',
+    label: 'Tokyo adventure',
     title: 'Tokyo Safari: Four Wiggle Woms',
     description: 'A glowing night-time journey through Tokyo with all four Wiggle Woms.',
     longDescription: 'Follow the four Wiggle Woms through a sparkling Tokyo night, where lanterns glow, cherry blossoms drift, and every new friend points toward a little more magic.',
@@ -41,7 +42,9 @@ function openStory(id) {
   const story = stories.find(item => item.id === id);
   if (!story) return;
   video.pause();
-  video.src = story.video;
+  video.replaceChildren();
+if (id==='gator-river') video.append(Object.assign(document.createElement('track'),{kind:'captions',label:'English',srclang:'en',src:'gator.vtt'}));
+video.src = story.video;
   video.poster = story.cover;
   title.textContent = story.title;
   description.textContent = story.longDescription;
@@ -53,3 +56,4 @@ function closePlayer() { video.pause(); video.removeAttribute('src'); video.load
 closeButton.addEventListener('click', closePlayer);
 dialog.addEventListener('click', event => { if (event.target === dialog) closePlayer(); });
 fullscreenButton.addEventListener('click', () => { if (video.requestFullscreen) video.requestFullscreen(); });
+
