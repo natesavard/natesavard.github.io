@@ -169,10 +169,22 @@ footer#family{display:block;padding:0;background:#fff8eb;color:#391d30;text-alig
   <main>
     <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#crystals">Crystals</a><a href="#jerseys">Jerseys</a><a href="#collectibles">Collectibles</a><a href="#about-the-author">About</a></nav></header>
 <section class="banner" id="top"><div class="ww" aria-hidden="true"><img src="g0.webp" alt="" style="left:14%;top:18%;width:6%;animation-delay:-0s"><img src="g1.webp" alt="" style="left:31%;top:9%;width:5%;animation-delay:-2s"><img src="g2.webp" alt="" style="left:45%;top:24%;width:7%;animation-delay:-4s"><img src="g3.webp" alt="" style="left:92%;top:69%;width:6%;animation-delay:-6s"><img src="g4.webp" alt="" style="left:4%;top:34%;width:4%;animation-delay:-8s"><img src="g5.webp" alt="" style="left:51%;top:78%;width:5%;animation-delay:-10s"><img src="g6.webp" alt="" style="left:86%;top:14%;width:5%;animation-delay:-12s"><img src="g7.webp" alt="" style="left:67%;top:86%;width:4%;animation-delay:-14s"><img src="g8.webp" alt="" style="left:23%;top:29%;width:3%;animation-delay:-16s"></div><button class="still" aria-label="Pause motion">Ⅱ</button><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
-<section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><div class="five"><img style="width:80%" src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div style="width:20%;overflow:hidden"><img style="width:100%;max-width:none" src="love-star.png" alt="Love with fluffy round ears, freckles and a gold star charm on her yellow bag"></div></div><div class="shelf"><span>Sony</span><span>MoMo</span><span>Cherry-Bella</span><span>Boo</span><span>Love</span></div></section>
+<style>
+#dolls{background:#fff6ea;color:#30162a}
+#dolls .core,#dolls .pals{display:grid;gap:clamp(4px,1vw,20px);grid-template-columns:repeat(5,1fr);margin:28px auto;max-width:1400px}
+#dolls .pals{grid-template-columns:repeat(6,1fr);max-width:940px}
+#dolls button{min-width:0;border:none;padding:0;cursor:pointer;background:transparent;color:inherit;font:900 clamp(12px,2.5vw,40px)/1.2 Arial}
+#dolls button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:48% 48% 14% 14%;margin-bottom:12px}
+#dolls button:hover img{outline:3px solid #ff85ac}
+#dolls .pals button{align-self:start;font-size:clamp(11px,1.25vw,19px)}
+#dolls .pals img{border-radius:50%}
+#dolls h3{font:900 clamp(22px,3vw,42px) Arial;margin:52px auto 10px;letter-spacing:-.04em}
+@media(max-width:640px){#dolls .pals{grid-template-columns:repeat(3,1fr);max-width:330px;gap:15px}}
+</style><section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The main five</small><h2>Meet the Woms</h2><div class="core"><button type="button" data-wom="0"><img loading="lazy" src="looks-2-0.webp" alt=""><span>Sony</span></button><button type="button" data-wom="1"><img loading="lazy" src="looks-2-1.webp" alt=""><span>Luvvy</span></button><button type="button" data-wom="9"><img loading="lazy" src="looks-2-9.webp" alt=""><span>Poppy</span></button><button type="button" data-wom="2"><img loading="lazy" src="looks-2-2.webp" alt=""><span>MoMo</span></button><button type="button" data-wom="4"><img loading="lazy" src="looks-2-4.webp" alt=""><span>Boo</span></button></div><h3>Friends around the Wom world</h3><div class="pals"><button type="button" data-wom="10"><img loading="lazy" src="looks-0-10.webp" alt=""><span>Dee the Dragon</span></button><button type="button" data-wom="3"><img loading="lazy" src="looks-0-3.webp" alt=""><span>Cherry-Bella</span></button><button type="button" data-wom="5"><img loading="lazy" src="looks-0-5.webp" alt=""><span>H</span></button><button type="button" data-wom="6"><img loading="lazy" src="looks-0-6.webp" alt=""><span>Midnight Lumi</span></button><button type="button" data-wom="7"><img loading="lazy" src="looks-0-8.webp" alt=""><span>Rainbow Lumi</span></button><button type="button" data-wom="8"><img loading="lazy" src="looks-0-7.webp" alt=""><span>Angel</span></button></div></section>
+
 <div class="friends"><img src="p0.webp" alt="H the parti Pomeranian"><div><small>NEW FRIENDS</small><h2>H &amp; the two Lumis</h2><p>H follows a trail of hoofprints. One set sparkles like moonlight. The other leaves tiny rainbows in every puddle.</p><a href="#stories">Meet Lumi in Aisle Nine ↓</a></div><div class="lumiPair"><img src="looks-0-6.webp" alt="Midnight Lumi with her Moonstone"><img src="p1.webp" alt="Rainbow Lumi with her pastel mane"></div></div><section class="library" id="stories" aria-labelledby="library-title">
       <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">Storytime</h2></div><p class="count" id="storyCount"></p></div>
-      <a id="oak" href="oak.html" style="display:flex;align-items:center;gap:4%;background:#dbf7ec;border-radius:28px;overflow:hidden;text-decoration:none;color:#102f36;margin:24px 0;padding-right:4%"><img style="width:38%;max-height:360px;object-fit:cover" src="oak.webp" alt="Sony and Luvvy discover a glowing door in the old oak"><span style="padding:16px 0"><small style="font:bold clamp(10px,1.2vw,17px) Arial;color:#146463">NEW · READ TOGETHER · 9:22</small><strong style="display:block;font:900 clamp(24px,5vw,74px)/.98 Georgia;letter-spacing:-.04em;margin:12px 0">The Magic Tree Portal</strong><span style="font:bold clamp(13px,1.7vw,23px) Arial">▶ Play read-along</span></span></a><div style="display:flex;gap:24px;flex-wrap:wrap;margin:0 0 38px"><a style="color:#ffcda9;font-weight:bold" href="The-Magic-Tree-Portal.pdf" download>↓ Illustrated book (PDF)</a><a style="color:#ffcda9;font-weight:bold" href="oak.mp4" download>↓ Read-along video (MP4)</a><a href="#moon-collection" style="color:#ffe195;font-weight:bold">✦ Collectibles &amp; cards</a></div><a id="fluff" href="fluff.html" style="display:flex;align-items:center;gap:4%;background:#fff1d9;border-radius:28px;overflow:hidden;text-decoration:none;color:#392536;margin:24px 0;padding-right:4%"><img style="width:38%;max-height:360px;object-fit:cover" src="fluff.webp" alt="Dad with Hula and Junee"><span style="padding:16px 0"><small style="font:bold clamp(10px,1.2vw,17px) Arial;color:#9a3729">READ TOGETHER · 8:51</small><strong style="display:block;font:900 clamp(24px,5vw,74px)/.98 Georgia;letter-spacing:-.04em;margin:12px 0">Oh, for Fluff’s Sake!</strong><span style="font:bold clamp(13px,1.7vw,23px) Arial">▶ Play read-along</span></span></a><div style="display:flex;gap:24px;flex-wrap:wrap;margin:0 0 38px"><a style="color:#ffcda9;font-weight:bold" href="Oh-for-Fluffs-Sake.pdf" download>↓ Illustrated book (PDF)</a><a style="color:#ffcda9;font-weight:bold" href="fluff.mp4" download>↓ Read-along video (MP4)</a></div><div class="story-grid" id="storyGrid"></div>
+      <a id="oak" href="oak.html?v=dragon" style="display:flex;align-items:center;gap:4%;background:#dbf7ec;border-radius:28px;overflow:hidden;text-decoration:none;color:#102f36;margin:24px 0;padding-right:4%"><img style="width:38%;max-height:360px;object-fit:cover" src="oak.webp" alt="Sony and Luvvy discover a glowing door in the old oak"><span style="padding:16px 0"><small style="font:bold clamp(10px,1.2vw,17px) Arial;color:#146463">NEW · READ TOGETHER · 9:19</small><strong style="display:block;font:900 clamp(24px,5vw,74px)/.98 Georgia;letter-spacing:-.04em;margin:12px 0">The Magic Tree Portal</strong><span style="font:bold clamp(13px,1.7vw,23px) Arial">▶ Play read-along</span></span></a><div style="display:flex;gap:24px;flex-wrap:wrap;margin:0 0 38px"><a style="color:#ffcda9;font-weight:bold" href="The-Magic-Tree-Portal.pdf?v=dragon" download>↓ Illustrated book (PDF)</a><a style="color:#ffcda9;font-weight:bold" href="oak.mp4?v=dragon" download>↓ Read-along video (MP4)</a><a href="#moon-collection" style="color:#ffe195;font-weight:bold">✦ Collectibles &amp; cards</a></div><a id="fluff" href="fluff.html" style="display:flex;align-items:center;gap:4%;background:#fff1d9;border-radius:28px;overflow:hidden;text-decoration:none;color:#392536;margin:24px 0;padding-right:4%"><img style="width:38%;max-height:360px;object-fit:cover" src="fluff.webp" alt="Dad with Hula and Junee"><span style="padding:16px 0"><small style="font:bold clamp(10px,1.2vw,17px) Arial;color:#9a3729">READ TOGETHER · 8:51</small><strong style="display:block;font:900 clamp(24px,5vw,74px)/.98 Georgia;letter-spacing:-.04em;margin:12px 0">Oh, for Fluff’s Sake!</strong><span style="font:bold clamp(13px,1.7vw,23px) Arial">▶ Play read-along</span></span></a><div style="display:flex;gap:24px;flex-wrap:wrap;margin:0 0 38px"><a style="color:#ffcda9;font-weight:bold" href="Oh-for-Fluffs-Sake.pdf" download>↓ Illustrated book (PDF)</a><a style="color:#ffcda9;font-weight:bold" href="fluff.mp4" download>↓ Read-along video (MP4)</a></div><div class="story-grid" id="storyGrid"></div>
       
     </section>
   
@@ -209,6 +221,10 @@ body:has(#gemView[open]){overflow:hidden}
 .friends .lumiPair{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0;gap:4px}.friends .lumiPair img{width:100%;max-width:100%;border-radius:18%}
 #gemCards{grid-template-columns:repeat(5,1fr);max-width:1320px}
 .friends img,.parade img{cursor:pointer}
+#gemCards button:last-child{grid-column:1/-1;display:grid;grid-template-columns:42% 1fr;align-items:center;justify-self:center;max-width:610px;width:100%;border-radius:22px;overflow:hidden;background:linear-gradient(115deg,#1a423e,#222338);color:#ecffed;border:1px solid #f6cf8f66}
+#gemCards button:last-child img{grid-row:1/4;border-radius:0}
+#gemCards button:last-child b{align-self:end;font-size:clamp(21px,4vw,36px)}
+#gemCards button:last-child:after{content:"Meet Dee  →";font:700 14px Arial;color:#9df3c9;align-self:start}
 #gemSecret{margin:auto;max-width:540px;padding:24px;background:#ffffff0d;border-radius:30px}
 #gemSecret i{display:block;width:88px;height:88px;background:conic-gradient(#ffd886,#fff,#ff9ab5,#96ddff,#fff,#ba99ef,#ffd886);clip-path:polygon(50% 0,62% 31%,86% 14%,69% 38%,100% 50%,69% 62%,86% 86%,62% 69%,50% 100%,38% 69%,14% 86%,31% 62%,0 50%,31% 38%,14% 14%,38% 31%);margin:0 auto 15px}
 @media(max-width:740px){#gemCards{grid-template-columns:repeat(2,1fr)}#gemInside{display:block}#gemView #gemHero img{height:42dvh}#gemInfo{padding:14px}#gemInfo p{font-size:14px;margin:8px auto}#gemStrip button{max-width:55px}}
@@ -249,7 +265,7 @@ body:has(#gemView[open]){overflow:hidden}
 #treasure button:first-child{position:absolute;top:18px;right:18px}
 @media(max-width:680px){#moon-collection .oakIntro{display:flex;flex-direction:column;gap:24px}#oakShelf div{grid-template-columns:repeat(2,1fr)}#moon-collection small{font-size:10px}}
 </style>
-<section id="moon-collection"><div class="oakIntro"><button aria-label="Open the Magic Tree Portal locket" data-treasure="4"><img loading="lazy" src="treasure-4.webp" alt="The golden oak locket"></button><div><small>THE MAGIC TREE PORTAL &nbsp; / &nbsp; COLLECTION 01</small><h2>The Thirteenth<br><i>Moon</i></h2><p>Open the oak. Catch a spark from Luvvy’s skirt. Pick a treasure to see it up close and find the moment it came from.</p><p>Print twelve little notes from the ten Woms and the two Pips. Slip one under a pillow tonight.</p><a download href="Moon-Cards.pdf">↓ Keepsake cards</a><a href="oak.html">Play the story →</a></div></div>
+<section id="moon-collection"><div class="oakIntro"><button aria-label="Open the Magic Tree Portal locket" data-treasure="4"><img loading="lazy" src="treasure-4.webp" alt="The golden oak locket"></button><div><small>THE MAGIC TREE PORTAL &nbsp; / &nbsp; COLLECTION 01</small><h2>The Thirteenth<br><i>Moon</i></h2><p>Open the oak. Catch a spark from Luvvy’s skirt. Pick a treasure to see it up close and find the moment it came from.</p><p>Print twelve little notes from the ten Woms, Dee the Dragon and Pip. Slip one under a pillow tonight.</p><a download href="Moon-Cards.pdf?v=dragon">↓ Keepsake cards</a><a href="oak.html?v=dragon">Play the story →</a></div></div>
 <div id="oakShelf"><h3>Luvvy’s dress &amp; Sony’s jewels</h3><div id="oakDress"></div><h3>Inside the oak</h3><div id="oakObjects"></div><p>Collector artwork from the story. The printable cards are free to keep.</p></div></section>
 <dialog id="treasure" aria-labelledby="oakTitle"><button aria-label="Close treasure">×</button><img alt=""><h3 id="oakTitle"></h3><small></small><p></p><button>← Previous</button> <button>Next →</button></dialog>
 <script>
@@ -261,7 +277,7 @@ const pieces=[
 [3,'Sony’s treasure',24,'The bravest thing Sony says all evening is “Sometimes I’m scared at night, too.”'],
 [4,'The portal locket',4,'A little golden door to carry home. Listen carefully for a request for raspberry jam.'],
 [5,'Angel’s airship',11,'Captain, navigator, or handle? Angel has an important job on this flight.'],
-[6,'Pip’s little moon',22,'It takes both paws to hold a moon. Especially when you have the hiccups.'],
+[6,'Dee’s little moon',22,'It takes both paws to hold a moon. Especially when you have the hiccups.'],
 [7,'Sony’s moon bracelet',30,'A little circle of light inspired by the nests on Pip’s clock.']];
 const d=document.querySelector('#treasure'),buttons=d.querySelectorAll('button');let ix;
 function pick(k){ix=(k+pieces.length)%pieces.length;const [id,title,page,desc]=pieces[ix],im=d.querySelector('img');im.src='treasure-'+id+'.webp';im.alt=title;d.querySelector('h3').textContent=title;d.querySelector('small').textContent='STORY PAGE '+page+'   /   '+(ix+1)+' OF '+pieces.length;d.querySelector('p').textContent=desc;if(!d.open)d.showModal();d.scrollTop=0}
@@ -427,7 +443,7 @@ im.src=panel.querySelector('#shoe-open').href='wom-'+['front','side','wear'][a]+
 <a class="up" href="#top">Back to the top ↑</a>
 <nav aria-label="Footer"><a href="#stories">Stories</a><a href="#dolls">Meet the Woms</a><a href="#crystals">Crystals</a><a href="#jerseys">Jerseys</a><a href="#shoe-charms">Shoe charms</a><a href="#princess">Princess Love</a><a href="#about-the-author">Dad’s letter</a></nav>
 <div class="w-credit">Wiggle Woms &nbsp; © Nate Savard &nbsp; · &nbsp; <a href="/">natesavard.com</a></div>
-<div class="parade"><img loading="lazy" src="unicorn-parade.webp" alt=""><img loading="lazy" src="unicorn-parade.webp" alt="The Woms with Midnight Lumi, Rainbow Lumi and Angel"><img loading="lazy" src="unicorn-parade.webp" alt=""></div></footer>
+<div class="parade"><img loading="lazy" src="dragon-parade.webp" alt=""><img loading="lazy" src="dragon-parade.webp" alt="All ten Woms with Dee the Dragon"><img loading="lazy" src="dragon-parade.webp" alt=""></div></footer>
   <script src="storytime.js?v=gator2"></script>
 <div popover="manual" id="wom-pop" aria-hidden="true"><img src="wom-logo.png" alt=""></div>
 <style>
@@ -481,7 +497,7 @@ const team=[
 ['H','Black Opal','When a trail disappears, H’s opal lights up every paw print on the way home.'],
 ['Midnight Lumi','Moonstone','A star catches in Lumi’s midnight curls. One tap of her golden horn turns the moonlight into stairs to a hidden world.'],
 ['Rainbow Lumi','Rainbow Prism','The original unicorn flicks her rainbow mane. Seven ribbons of light dance across the sky. “Follow the colours! Visit the first seven friends, then look for a little gold halo.”'],
-['Angel','Keeper of the Pearl Star','Angel hears a tiny chime every time a friend finds a crystal. When all seven ring together, her pearl star opens. What’s inside?'],['Poppy','Pink Tourmaline','Poppy can hear the tiniest sounds in the garden. When a flower rings like a bell, she listens for the friend who needs her. “You can bloom in your own time.”']];
+['Angel','Keeper of the Pearl Star','Angel hears a tiny chime every time a friend finds a crystal. When all seven ring together, her pearl star opens. What’s inside?'],['Poppy','Pink Tourmaline','Poppy can hear the tiniest sounds in the garden. When a flower rings like a bell, she listens for the friend who needs her. “You can bloom in your own time.”'],['Dee the Dragon','Acorn Night-Light','His friends call him Dee. When one little hiccup makes every star in the sky jump, he’s Danny Chaos. Under the oak, he tells Sony, “You’re living in God. Everything you touch and see is God.”']];
 const art=(l,i)=>'looks-'+l+'-'+(i===7?8:i===8?7:i)+'.webp',looks=['Crystal','Royal gala','City style','Sleepover'];
 let pos,who,unlocked=false;
 function thumb(root,url,label,act){
@@ -512,14 +528,16 @@ team.forEach(([name,gem],i)=>{
 $('Close').onclick=()=>d.close();$('Hero').onclick=()=>d.classList.toggle('zoom');
 d.querySelectorAll('.gemArrow').forEach((b,k)=>b.onclick=()=>show(pos+(k?1:-1)));
 d.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(pos+(e.key==='ArrowRight'?1:-1))}};
-const order=[0,2,3,4,1,5,6,7];
-document.querySelectorAll('.shelf span,.friends img').forEach((el,k)=>{
+document.querySelectorAll('#dolls [data-wom]').forEach(b=>b.onclick=e=>{e.stopPropagation();openWom(Number(b.dataset.wom))});
+const order=[5,6,7];
+document.querySelectorAll('.friends img').forEach((el,k)=>{
  const i=order[k];el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Open '+team[i][0]+' gallery');
  el.onclick=e=>{e.stopPropagation();openWom(i)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}
 });
-document.querySelectorAll('.five,.parade img').forEach(el=>el.onclick=e=>{e.stopPropagation();const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
-openWom(el.matches('.five')?order[Math.min(4,Math.floor(5*x))]:[5,3,0,1,4,2,6,7,8][[.16,.26,.353,.455,.56,.66,.765,.87,1.01].findIndex(t=>x<t)])})
+document.querySelectorAll('.parade img').forEach(el=>el.onclick=e=>{e.stopPropagation();const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+openWom([5,3,0,1,4,2,6,7,8,9,10][[.13,.215,.29,.373,.447,.525,.612,.695,.785,.885,1.01].findIndex(t=>x<t)])})
 })()</script><script>document.getElementById("storyCount").textContent=(document.getElementById("storyGrid").children.length+2)+" stories"</script></body></html>
+
 
 
 
