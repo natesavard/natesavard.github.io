@@ -134,6 +134,15 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 #jerseyZoom{width:min(86vw,73vh,670px);padding:0;border:0;border-radius:22px;text-align:center;background:#fff1df;color:#291321;font-weight:bold}#jerseyZoom::backdrop{background:#160916cc}
 #jerseyZoom button{position:absolute;right:12px;top:12px;border-radius:50%;width:42px;height:42px;background:#291321;color:white;font-size:25px}
 @media(max-width:760px){.jersey-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#jerseys .jersey-tabs button{font-size:13px;padding:12px}.jersey-grid strong{font-size:14px}.mast nav{max-width:70%}}
+</style><style>
+#princess{text-align:center;background:#ffe5e3;border-radius:30px;overflow:hidden;margin:40px 0;color:#491c32;padding:clamp(22px,4vw,64px) 0 22px}
+#princess h2{font:italic 500 clamp(42px,7vw,112px)/1 Georgia,serif;text-transform:none;letter-spacing:-.055em;margin:15px 0}
+#princess img{display:block;width:100%;height:auto}
+#princess a{display:block}
+#princess button,.princess-link{display:inline-block;background:#fff7ed;color:#491c32;border:1px solid #a6617255;padding:12px 18px;border-radius:32px;font:bold 14px Arial;cursor:pointer;text-decoration:none;margin:4px}
+#princess button[aria-pressed=true],.princess-link{background:#491c32;color:#fff7ed}
+#princess p{padding:0 14px;line-height:1.5}
+#princess .ears{margin:16px auto 22px}
 </style></head>
 <body>
   <main>
@@ -157,7 +166,8 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
   keychains with signature yellow bags, secret
   pockets and a whole world of magic.</p>
 
-  <section id="jerseys" aria-label="Jersey collections">
+  <a class="princess-link" href="#princess">Princess Love · 3T–4T ↓</a>
+<section id="jerseys" aria-label="Jersey collections">
 <small>WIGGLE WOMS &nbsp; / &nbsp; JERSEY COLLECTION</small><h2>Game day.</h2>
 <p>Choose a club, then tap a Wom for a closer look.</p>
 <div class="jersey-tabs"><button aria-pressed="true" data-club="0">Vintage Ice</button><button aria-pressed="false" data-club="1">Ice Club</button><button aria-pressed="false" data-club="2">Ball Club</button><button aria-pressed="false" data-club="3">Hoop Club</button><button aria-pressed="false" data-club="4">World Club</button></div>
@@ -195,7 +205,17 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 
   </div>
 
-  <div class="atelier"><div><small>WIGGLE WOMS ATELIER</small><h3>Love, dressed in pearls.</h3><p>A ruby pink heart, a tiny gold clasp and a yellow bag just big enough for a secret.</p></div><img src="p2.webp" alt="Love in pearls"><img src="p8.webp" alt="Love in a satin presentation box"></div>
+  <section id="princess" aria-label="Princess Love collection">
+<small>WIGGLE WOMS ATELIER &nbsp; / &nbsp; 3T–4T</small><h2>Princess Love</h2>
+<p>Two ears, a tiny yellow bag and a crown for Luvvy.</p>
+<div class="ears"><button aria-pressed="true">Heart ears</button><button aria-pressed="false">Round ears</button></div>
+<a  href="princess-heart.webp" target="_blank" rel="noopener"><img loading="lazy" width="1672" height="941" src="princess-heart.webp" alt="Luvvy with heart ears on a butter-yellow princess tee, golden rose dress and pink Lumi top. Open full size."></a><a style="display:none" href="princess-round.webp" target="_blank" rel="noopener"><img loading="lazy" width="1672" height="941" src="princess-round.webp" alt="Luvvy with round ears on a butter-yellow princess tee, golden rose dress and pink Lumi top. Open full size."></a>
+<p>Rosebud Tee &nbsp; · &nbsp; Golden Rose Dress &nbsp; · &nbsp; Luvvy &amp; Lumi Top</p>
+<small>Design preview · Tap the artwork to enlarge</small></section>
+<script>
+(()=>{const p=document.querySelector('#princess');p.querySelectorAll('button').forEach((b,i)=>b.onclick=e=>{e.stopPropagation();p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));p.querySelectorAll('a').forEach((a,j)=>a.style.display=i===j?'block':'none')})})()
+</script>
+<div class="atelier"><div><small>WIGGLE WOMS ATELIER</small><h3>Love, dressed in pearls.</h3><p>A ruby pink heart, a tiny gold clasp and a yellow bag just big enough for a secret.</p></div><img src="p2.webp" alt="Love in pearls"><img src="p8.webp" alt="Love in a satin presentation box"></div>
 <div class="atelier"><img src="p7.webp" alt="Gold charm chain"><div><h3>Charm Club</h3><p>Pick a charm to see it up close.</p><div class="picks"><button aria-label="Lucky Star" data-gem="0" aria-pressed="true"><img src="g0.webp" alt=""></button><button aria-label="Love Stone" data-gem="1" aria-pressed="false"><img src="g1.webp" alt=""></button><button aria-label="Treasure Bag" data-gem="2" aria-pressed="false"><img src="g2.webp" alt=""></button><button aria-label="Cherry Kiss" data-gem="3" aria-pressed="false"><img src="g3.webp" alt=""></button><button aria-label="Moon Magic" data-gem="4" aria-pressed="false"><img src="g4.webp" alt=""></button><button aria-label="Violet Skies" data-gem="5" aria-pressed="false"><img src="g5.webp" alt=""></button><button aria-label="Little Darling" data-gem="6" aria-pressed="false"><img src="g6.webp" alt=""></button><button aria-label="Lucky Wom" data-gem="7" aria-pressed="false"><img src="g7.webp" alt=""></button><button aria-label="Secret Keeper" data-gem="8" aria-pressed="false"><img src="g8.webp" alt=""></button></div></div><figure aria-live="polite"><img src="g0.webp" alt=""><figcaption>Lucky Star</figcaption></figure></div><div class="wom-magic">
 
     <img class="wom-preview" src="love-star.png"
@@ -310,4 +330,5 @@ root.addEventListener('click',e=>{
 })
 })()
 </script></body></html>
+
 
