@@ -120,10 +120,24 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
   .wom-preview {max-width: 100px;}
   .mast nav {flex-wrap: wrap; justify-content: flex-end;}
 }
-</style><link rel="stylesheet" href="wonderland.css"></head>
+</style><link rel="stylesheet" href="wonderland.css"><style>
+#jerseys{padding:clamp(20px,4vw,70px);background:#291321;color:#fff1df;border-radius:32px;margin:48px 0}
+#jerseys h2{color:#ffb9ce;margin:14px 0}
+#jerseys button{font:inherit;cursor:pointer;border:0}
+.jersey-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:24px 0}
+#jerseys .jersey-tabs button{border-radius:30px;color:inherit;background:#ffffff14;padding:12px 17px;font-weight:bold}
+#jerseys button[aria-pressed=true]{background:#ffdc85;color:#291321}
+.jersey-grid:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.jersey-grid button{background:#fff1df;color:#291321;border-radius:18px;overflow:hidden;padding:0 0 18px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.jersey-grid img,#jerseyZoom img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.jersey-grid small{margin-top:9px;text-transform:uppercase;letter-spacing:.12em}.jersey-grid strong{padding:0 5px}
+#jerseyZoom{width:min(86vw,73vh,670px);padding:0;border:0;border-radius:22px;text-align:center;background:#fff1df;color:#291321;font-weight:bold}#jerseyZoom::backdrop{background:#160916cc}
+#jerseyZoom button{position:absolute;right:12px;top:12px;border-radius:50%;width:42px;height:42px;background:#291321;color:white;font-size:25px}
+@media(max-width:760px){.jersey-grid:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#jerseys .jersey-tabs button{font-size:13px;padding:12px}.jersey-grid strong{font-size:14px}.mast nav{max-width:70%}}
+</style></head>
 <body>
   <main>
-    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#collectibles">Collectibles</a><a href="#about-the-author">About</a></nav></header>
+    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#jerseys">Jerseys</a><a href="#collectibles">Collectibles</a><a href="#about-the-author">About</a></nav></header>
 <section class="banner" id="top"><div class="ww" aria-hidden="true"><img src="g0.webp" alt="" style="left:14%;top:18%;width:6%;animation-delay:-0s"><img src="g1.webp" alt="" style="left:31%;top:9%;width:5%;animation-delay:-2s"><img src="g2.webp" alt="" style="left:45%;top:24%;width:7%;animation-delay:-4s"><img src="g3.webp" alt="" style="left:92%;top:69%;width:6%;animation-delay:-6s"><img src="g4.webp" alt="" style="left:4%;top:34%;width:4%;animation-delay:-8s"><img src="g5.webp" alt="" style="left:51%;top:78%;width:5%;animation-delay:-10s"><img src="g6.webp" alt="" style="left:86%;top:14%;width:5%;animation-delay:-12s"><img src="g7.webp" alt="" style="left:67%;top:86%;width:4%;animation-delay:-14s"><img src="g8.webp" alt="" style="left:23%;top:29%;width:3%;animation-delay:-16s"></div><button class="still" aria-label="Pause motion">Ⅱ</button><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
 <section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><div class="five"><img style="width:80%" src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div style="width:20%;overflow:hidden"><img style="width:100%;max-width:none" src="love-star.png" alt="Love with fluffy round ears, freckles and a gold star charm on her yellow bag"></div></div><div class="shelf"><span>Sony</span><span>MoMo</span><span>Cherry-Bella</span><span>Boo</span><span>Love</span></div></section>
 <div class="friends"><img src="p0.webp" alt="H the parti Pomeranian"><div><small>NEW FRIENDS</small><h2>H &amp; Lumi</h2><p>One has a mohawk. One has a golden horn. Both carry secrets in their little yellow bags.</p><a href="#stories">Meet Lumi in Aisle Nine ↓</a></div><img src="p1.webp" alt="Lumi the unicorn"></div><section class="library" id="stories" aria-labelledby="library-title">
@@ -143,7 +157,13 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
   keychains with signature yellow bags, secret
   pockets and a whole world of magic.</p>
 
-  <div class="wom-clubs">
+  <section id="jerseys" aria-label="Jersey collections">
+<small>WIGGLE WOMS &nbsp; / &nbsp; JERSEY COLLECTION</small><h2>Game day.</h2>
+<p>Choose a club, then tap a Wom for a closer look.</p>
+<div class="jersey-tabs"><button aria-pressed="true" data-club="0">Vintage Ice</button><button aria-pressed="false" data-club="1">Ice Club</button><button aria-pressed="false" data-club="2">Ball Club</button><button aria-pressed="false" data-club="3">Hoop Club</button><button aria-pressed="false" data-club="4">World Club</button></div>
+<div class="jersey-grid" id="club0" ><button data-look="Sony · Vancouver Canucks" aria-label="Enlarge Sony in Vancouver Canucks jersey"><img src="jersey-0-0.webp" alt="Sony in Vancouver Canucks jersey"><small>Sony</small><strong>Vancouver Canucks</strong></button><button data-look="MoMo · Calgary Flames" aria-label="Enlarge MoMo in Calgary Flames jersey"><img src="jersey-0-1.webp" alt="MoMo in Calgary Flames jersey"><small>MoMo</small><strong>Calgary Flames</strong></button><button data-look="Cherry-Bella · Los Angeles Kings" aria-label="Enlarge Cherry-Bella in Los Angeles Kings jersey"><img src="jersey-0-2.webp" alt="Cherry-Bella in Los Angeles Kings jersey"><small>Cherry-Bella</small><strong>Los Angeles Kings</strong></button><button data-look="Boo · Québec Nordiques" aria-label="Enlarge Boo in Québec Nordiques jersey"><img src="jersey-0-3.webp" alt="Boo in Québec Nordiques jersey"><small>Boo</small><strong>Québec Nordiques</strong></button></div><div class="jersey-grid" id="club1" hidden><button data-look="Sony · Calgary Flames" aria-label="Enlarge Sony in Calgary Flames jersey"><img src="jersey-1-0.webp" alt="Sony in Calgary Flames jersey"><small>Sony</small><strong>Calgary Flames</strong></button><button data-look="MoMo · Florida Panthers" aria-label="Enlarge MoMo in Florida Panthers jersey"><img src="jersey-1-1.webp" alt="MoMo in Florida Panthers jersey"><small>MoMo</small><strong>Florida Panthers</strong></button><button data-look="Cherry-Bella · Los Angeles Kings" aria-label="Enlarge Cherry-Bella in Los Angeles Kings jersey"><img src="jersey-1-2.webp" alt="Cherry-Bella in Los Angeles Kings jersey"><small>Cherry-Bella</small><strong>Los Angeles Kings</strong></button><button data-look="Boo · New York Rangers" aria-label="Enlarge Boo in New York Rangers jersey"><img src="jersey-1-3.webp" alt="Boo in New York Rangers jersey"><small>Boo</small><strong>New York Rangers</strong></button></div><div class="jersey-grid" id="club2" hidden><button data-look="Sony · Los Angeles Dodgers" aria-label="Enlarge Sony in Los Angeles Dodgers jersey"><img src="jersey-2-0.webp" alt="Sony in Los Angeles Dodgers jersey"><small>Sony</small><strong>Los Angeles Dodgers</strong></button><button data-look="MoMo · New York Yankees" aria-label="Enlarge MoMo in New York Yankees jersey"><img src="jersey-2-1.webp" alt="MoMo in New York Yankees jersey"><small>MoMo</small><strong>New York Yankees</strong></button><button data-look="Cherry-Bella · Toronto Blue Jays" aria-label="Enlarge Cherry-Bella in Toronto Blue Jays jersey"><img src="jersey-2-2.webp" alt="Cherry-Bella in Toronto Blue Jays jersey"><small>Cherry-Bella</small><strong>Toronto Blue Jays</strong></button><button data-look="Boo · Boston Red Sox" aria-label="Enlarge Boo in Boston Red Sox jersey"><img src="jersey-2-3.webp" alt="Boo in Boston Red Sox jersey"><small>Boo</small><strong>Boston Red Sox</strong></button></div><div class="jersey-grid" id="club3" hidden><button data-look="Sony · Los Angeles Lakers" aria-label="Enlarge Sony in Los Angeles Lakers jersey"><img src="jersey-3-0.webp" alt="Sony in Los Angeles Lakers jersey"><small>Sony</small><strong>Los Angeles Lakers</strong></button><button data-look="MoMo · Chicago Bulls" aria-label="Enlarge MoMo in Chicago Bulls jersey"><img src="jersey-3-1.webp" alt="MoMo in Chicago Bulls jersey"><small>MoMo</small><strong>Chicago Bulls</strong></button><button data-look="Cherry-Bella · Golden State Warriors" aria-label="Enlarge Cherry-Bella in Golden State Warriors jersey"><img src="jersey-3-2.webp" alt="Cherry-Bella in Golden State Warriors jersey"><small>Cherry-Bella</small><strong>Golden State Warriors</strong></button><button data-look="Boo · Toronto Raptors" aria-label="Enlarge Boo in Toronto Raptors jersey"><img src="jersey-3-3.webp" alt="Boo in Toronto Raptors jersey"><small>Boo</small><strong>Toronto Raptors</strong></button></div><div class="jersey-grid" id="club4" hidden><button data-look="Sony · Canada" aria-label="Enlarge Sony in Canada jersey"><img src="jersey-4-0.webp" alt="Sony in Canada jersey"><small>Sony</small><strong>Canada</strong></button><button data-look="MoMo · Brazil" aria-label="Enlarge MoMo in Brazil jersey"><img src="jersey-4-1.webp" alt="MoMo in Brazil jersey"><small>MoMo</small><strong>Brazil</strong></button><button data-look="Cherry-Bella · Argentina" aria-label="Enlarge Cherry-Bella in Argentina jersey"><img src="jersey-4-2.webp" alt="Cherry-Bella in Argentina jersey"><small>Cherry-Bella</small><strong>Argentina</strong></button><button data-look="Boo · Japan" aria-label="Enlarge Boo in Japan jersey"><img src="jersey-4-3.webp" alt="Boo in Japan jersey"><small>Boo</small><strong>Japan</strong></button></div>
+<p><small>Unofficial fan artwork. No team affiliation or endorsement.</small></p>
+<dialog id="jerseyZoom"><button aria-label="Close jersey preview">×</button><img alt=""><p></p></dialog></section><div class="wom-clubs">
 
     <article class="wom-club ice-club">
       <img loading="lazy" src="p3.webp" alt="Sony jersey keychain">
@@ -274,4 +294,20 @@ document.addEventListener('click',e=>{
  {duration:calm?220:640,easing:'ease-out'});
  motion.onfinish=()=>{if(pop.hidePopover)pop.hidePopover();pop.hidden=true};
 });
-</script><script src="wonderland.js"></script></body></html>
+</script><script src="wonderland.js"></script><script>
+(()=>{
+const root=document.querySelector('#jerseys'),zoom=root.querySelector('dialog');
+root.addEventListener('click',e=>{
+ e.stopPropagation();
+ const b=e.target.closest('button');
+ if(!b)return;
+ if(b.hasAttribute('data-club')){
+ root.querySelectorAll('[data-club]').forEach(t=>t.setAttribute('aria-pressed',String(b===t)));
+ root.querySelectorAll('.jersey-grid').forEach(g=>g.hidden=g.id!=='club'+b.dataset.club)
+ }else if(b.dataset.look){
+ const im=zoom.querySelector('img');im.src=b.querySelector('img').src;im.alt=b.dataset.look;zoom.querySelector('p').textContent=b.dataset.look;zoom.showModal()
+ }else zoom.close()
+})
+})()
+</script></body></html>
+
