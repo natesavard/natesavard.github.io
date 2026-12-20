@@ -3,36 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#170d2d">
+  <meta name="theme-color" content="#0d0b0e">
   <meta name="description" content="Wiggle Woms — magical storytime adventures from Nate Savard.">
   <title>Wiggle Woms · Storytime</title>
   <link rel="stylesheet" href="storytime.css">
-</head>
+<style>
+body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
+.mast{position:absolute;z-index:2;inset:0 5vw auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px}
+.mast img{width:clamp(76px,9vw,136px);display:block}
+.mast nav{display:flex;gap:clamp(10px,2vw,34px)}
+.mast a,.tag,.crew small{color:inherit;text-transform:uppercase;text-decoration:none;font:bold clamp(9px,.83vw,13px) Arial;letter-spacing:.14em}
+.mast a:hover{color:#ff87ab}
+.banner{position:relative;isolation:isolate;overflow:hidden;min-height:96svh;display:flex;align-items:flex-end;padding:12vw 6vw 7vh;background:radial-gradient(ellipse at 80% 40%,#502037,transparent 64%)}
+.bigmark{position:absolute;z-index:-1;width:min(56vw,86svh);right:1%;top:52%;transform:translateY(-50%) rotate(9deg)}
+.lead{width:45%;text-shadow:0 3px 15px #0009}
+.tag{border-top:1px solid #fff8;padding-top:16px;color:#ff9db9;display:block}
+.lead h1,.section-heading h2,.crew h2{font:1000 clamp(48px,7.6vw,148px)/.88 Arial;letter-spacing:-.075em;text-transform:uppercase;margin:24px 0}
+.lead h1{font-size:min(7.65vw,13svh)}
+.lead button{border:none;cursor:pointer;background:#ffa5c3;color:#180e16;border-radius:50px;padding:17px 26px;font:bold 15px Arial}
+.library{max-width:1600px;padding:6vw}
+.story-card{color:#221329}.count,.library .eyebrow{color:#ffb2c8}
+.crew{background:white;color:#140e16;padding:6vw 5vw;text-align:center}
+.crew h2{font-size:clamp(38px,7vw,125px)}
+.crew img{display:block;width:100%}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);font:bold clamp(11px,2.4vw,38px) Arial;letter-spacing:-.04em}
+.shelf span{padding:12px 0;border-radius:60px;background:#ffb5ce}
+.shelf span:nth-child(2){background:#ffbc76}.shelf span:nth-child(3){background:#aaebc4}.shelf span:last-child{background:#dcbdff}
+#about-the-author{margin-top:7vw!important;font-family:Arial,sans-serif}
+.player-dialog{color:#21132f}
+@media(max-width:760px){.banner{padding: max(95vw,350px) 6vw 42px;min-height:0}.bigmark{width:83vw;right:8%;top:67px;transform:rotate(7deg)}.lead{width:100%}.lead h1{font-size:12vw;margin:18px 0}.lead h1 br{display:none}.mast nav{gap:12px}.mast a{letter-spacing:.06em}.crew{padding:50px 2vw}.library{padding:60px 5vw}.section-heading h2{font-size:10vw}}
+</style></head>
 <body>
   <main>
-    <header class="site-header">
-      <a class="home-link" href="/" aria-label="Back to NateSavard.com">NATE SAVARD</a>
-      <p class="library-label">Storytime Library</p>
-    </header>
-
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow">A little library of big, bright adventures</p>
-        <h1 id="page-title">Wiggle<br><em>Woms</em></h1>
-        <p class="intro">Join Sony, Love, Cherry-Bella, Boo and H on a moonlit mission to bring the music back to Gator River.</p>
-        <button class="watch-primary" type="button" data-play="gator-river">Watch the newest story <span aria-hidden="true">✦</span></button>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="moon"></div>
-        <div class="art-window"><img src="gator-river.jpg" alt=""></div>
-        <span class="star star-one">✦</span><span class="star star-two">✧</span><span class="star star-three">✦</span>
-      </div>
-    </section>
-
-    <section class="library" aria-labelledby="library-title">
-      <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">The library</h2></div><p class="count" id="storyCount"></p></div>
+    <header class="mast"><a href="#top"><img src="wom-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a><a href="/journal">Journal</a></nav></header>
+<section class="banner" id="top"><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
+<section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><img src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div class="shelf"><span>Sony</span><span>Love</span><span>Cherry-Bella</span><span>Boo</span></div></section>
+<section class="library" id="stories" aria-labelledby="library-title">
+      <div class="section-heading"><div><p class="eyebrow">Open a story</p><h2 id="library-title">Storytime</h2></div><p class="count" id="storyCount"></p></div>
       <div class="story-grid" id="storyGrid"></div>
-      <aside class="future-note"><span aria-hidden="true">✦</span><div><strong>More tales are on their way.</strong><br>Come back soon for another Wiggle Woms adventure.</div></aside>
+      
     </section>
   <section id="about-the-author" style="max-width:740px;margin:0 auto 5rem;padding:clamp(22px,5vw,56px);background:#ffe9ee;color:#29183e;border-radius:30px;font-size:1.13rem;line-height:1.7">
 <p class="eyebrow">About the author · Nate Savard</p>
@@ -51,5 +60,6 @@
   <script src="storytime.js?v=gator2"></script>
 </body>
 </html>
+
 
 
