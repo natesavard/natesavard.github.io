@@ -35,7 +35,7 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 .five{display:flex;align-items:center}.five>div{background:white}.shelf span{font-size:clamp(9px,2.6vw,34px)}.shelf span:last-child{color:#951138}</style></head>
 <body>
   <main>
-    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a><a href="/journal">Journal</a></nav></header>
+    <header class="mast"><a href="#top"><img src="round-logo.png" alt="Wiggle Woms"></a><nav><a href="#stories">Stories</a><a href="#dolls">Dolls</a><a href="#about-the-author">About</a></nav></header>
 <section class="banner" id="top"><img class="bigmark" alt="" src="wom-logo.png"><div class="lead"><span class="tag">Nate Savard &nbsp; / &nbsp; Wiggle Woms &nbsp;</span><h1>Gator<br> River<br> Bandits</h1><button data-play="gator-river">▶ &nbsp; Watch the story &nbsp; · &nbsp; 7 min</button></div></section>
 <section id="dolls" class="crew"><small>Wiggle Woms &nbsp; / &nbsp; The dolls</small><h2>Meet the Woms</h2><div class="five"><img style="width:80%" src="woms.png" alt="Four plush Wiggle Woms with yellow bags"><div style="width:20%;overflow:hidden"><img style="width:100%;max-width:none" src="love-star.png" alt="Love with fluffy round ears, freckles and a gold star charm on her yellow bag"></div></div><div class="shelf"><span>Sony</span><span>MoMo</span><span>Cherry-Bella</span><span>Boo</span><span>Love</span></div></section>
 <section class="library" id="stories" aria-labelledby="library-title">
@@ -58,7 +58,33 @@ body,html{background:#0d0b0e;color:#fff7ed;font-family:Arial,sans-serif}
 
   <footer><span>WIGGLE WOMS</span><span>© NATE SAVARD</span><a href="/">natesavard.com</a></footer>
   <script src="storytime.js?v=gator2"></script>
-</body>
+<div popover="manual" id="wom-pop" aria-hidden="true"><img src="wom-logo.png" alt=""></div>
+<style>
+#wom-pop{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;pointer-events:none;width:min(44vw,32vh,240px);height:fit-content;overflow:visible;z-index:2147483647}
+#wom-pop::backdrop{background:transparent;pointer-events:none}
+#wom-pop img{width:100%;display:block;filter:drop-shadow(0 8px 14px #210c3055)}
+.five,.shelf{cursor:pointer}
+</style>
+<script>
+const pop=document.getElementById('wom-pop');
+let motion;
+pop.hidden=true;
+document.addEventListener('click',e=>{
+ if(e.target.closest('video')||document.fullscreenElement)return;
+ if(!e.target.closest('a,button,summary,.five,.shelf,.bigmark,.story-card'))return;
+ motion?.cancel();
+ pop.hidden=false;
+ if(pop.showPopover&&!pop.matches(':popover-open'))pop.showPopover();
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ motion=pop.animate(calm?[{opacity:.85},{opacity:0}]:[
+ {opacity:0,transform:'scale(.35) rotate(-12deg)'},
+ {opacity:1,transform:'scale(1.1) rotate(4deg)',offset:.32},
+ {opacity:1,transform:'scale(1)',offset:.64},
+ {opacity:0,transform:'scale(.8) translateY(-8%)'}],
+ {duration:calm?220:640,easing:'ease-out'});
+ motion.onfinish=()=>{if(pop.hidePopover)pop.hidePopover();pop.hidden=true};
+});
+</script></body>
 </html>
 
 
