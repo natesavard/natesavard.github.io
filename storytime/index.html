@@ -214,7 +214,7 @@ footer#family{display:block;padding:0;background:#fff8eb;color:#391d30;text-alig
 #gemView.zoom #gemHero{cursor:zoom-out}
 #gemView.zoom #gemHero img{height:90dvh}
 #gemStrip{display:flex;justify-content:center;gap:7px;margin:16px auto}
-#gemStrip button{width:22%}
+#gemStrip button{width:18%}
 #gemView .gemArrow{width:46px;height:46px;border-radius:50%;background:#ffffff20;font-size:24px}
 #gemLabel{display:inline-block;min-width:52%;font-weight:bold}
 body:has(#gemView[open]){overflow:hidden}
@@ -233,7 +233,7 @@ body:has(#gemView[open]){overflow:hidden}
 <section id="crystals"><small>WIGGLE WOMS &nbsp; ✦ &nbsp; THE CRYSTAL HUNT</small>
 <h2>Wom Crystals</h2>
 <p>“Wiggle, wiggle… shine!” A crystal floats out of a little yellow bag, spins and opens. Will it call a friend or open a door to another world?</p>
-<p>Tap a friend to see four looks. Find the first seven crystals. Rainbow Lumi can give you a clue. Visit Angel to reveal the eighth.</p>
+<p>Tap a friend to explore their looks. Find Dee’s gumbo night in his gallery. Find the first seven crystals. Rainbow Lumi can give you a clue. Visit Angel to reveal the eighth.</p>
 <div id="gemCards"></div><div id="gemSecret" aria-live="polite">0 / 7 found</div></section>
 <dialog id="gemView" aria-labelledby="gemName"><button id="gemClose" aria-label="Close gallery">×</button><div id="gemInside">
 <button id="gemHero" aria-label="Toggle larger picture"><img alt=""></button>
@@ -497,16 +497,17 @@ const team=[
 ['H','Black Opal','When a trail disappears, H’s opal lights up every paw print on the way home.'],
 ['Midnight Lumi','Moonstone','A star catches in Lumi’s midnight curls. One tap of her golden horn turns the moonlight into stairs to a hidden world.'],
 ['Rainbow Lumi','Rainbow Prism','The original unicorn flicks her rainbow mane. Seven ribbons of light dance across the sky. “Follow the colours! Visit the first seven friends, then look for a little gold halo.”'],
-['Angel','Keeper of the Pearl Star','Angel hears a tiny chime every time a friend finds a crystal. When all seven ring together, her pearl star opens. What’s inside?'],['Poppy','Pink Tourmaline','Poppy can hear the tiniest sounds in the garden. When a flower rings like a bell, she listens for the friend who needs her. “You can bloom in your own time.”'],['Dee the Dragon','Acorn Night-Light','His friends call him Dee. When one little hiccup makes every star in the sky jump, he’s Danny Chaos. Under the oak, he tells Sony, “You’re living in God. Everything you touch and see is God.”']];
+['Angel','Keeper of the Pearl Star','Angel hears a tiny chime every time a friend finds a crystal. When all seven ring together, her pearl star opens. What’s inside?'],['Poppy','Pink Tourmaline','Poppy can hear the tiniest sounds in the garden. When a flower rings like a bell, she listens for the friend who needs her. “You can bloom in your own time.”'],['Dee the Dragon','Acorn Night-Light','His friends call him Dee. When he hiccups and the stars jump, he’s Danny Chaos. Dee comes from Baton Rouge, Louisiana. He loves crawfish and oysters and makes the best gumbo in the Wom world. Under the oak, he tells Sony, “You’re living in God. Everything you touch and see is God.”']];
 const art=(l,i)=>'looks-'+l+'-'+(i===7?8:i===8?7:i)+'.webp',looks=['Crystal','Royal gala','City style','Sleepover'];
 let pos,who,unlocked=false;
 function thumb(root,url,label,act){
  const b=document.createElement('button');b.innerHTML='<img loading="lazy" alt="" src="'+url+'">';b.setAttribute('aria-label',label);b.onclick=act;root.append(b);return b
 }
 function show(n){
- pos=(n+4)%4;
- const im=$('Hero').firstElementChild;im.src=art(pos,who);im.alt=team[who][0]+' · '+looks[pos];
- $('Label').textContent=looks[pos];
+ const count=who===10?5:4;pos=(n+count)%count;
+ if(who===10)$('Bio').textContent=pos===4?'Back home in Baton Rouge, Louisiana, Dee puts a big pot of gumbo on the stove. “How many bowls, MoMo?” “Just one.” MoMo rolls in a bathtub.':team[10][2];
+ const im=$('Hero').firstElementChild;im.src=art(pos,who);im.alt=team[who][0]+' · '+(looks[pos]||'Gumbo night');
+ $('Label').textContent=looks[pos]||'Gumbo night';
  Array.from(strip.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===pos));
 }
 function openWom(i){
@@ -516,7 +517,7 @@ function openWom(i){
  const secret='The Eternity Crystal! Clear as glass until seven colours shine together. Angel blinks and it vanishes. Where did it go?';
  $('Secret').innerHTML=unlocked?'<i></i>'+secret:seen.size===7?'All seven found! Tap Angel to open the Pearl Star.':seen.size+' / 7 found';
  $('Name').textContent=name;$('Gem').textContent=gem.toUpperCase();$('Bio').textContent=i===8&&unlocked?secret:bio;
- strip.replaceChildren();looks.forEach((t,k)=>thumb(strip,art(k,i),t,()=>show(k)));
+ strip.replaceChildren();(i===10?[...looks,"Gumbo night"]:looks).forEach((t,k)=>thumb(strip,art(k,i),t,()=>show(k)));
  $('Hint').textContent=seen.size===7&&!unlocked?'✦ VISIT ANGEL NEXT ✦':'TAP THE PORTRAIT TO ZOOM';
  d.classList.remove('zoom');show(0);d.showModal();d.scrollTop=0
 }
@@ -537,6 +538,7 @@ document.querySelectorAll('.friends img').forEach((el,k)=>{
 document.querySelectorAll('.parade img').forEach(el=>el.onclick=e=>{e.stopPropagation();const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
 openWom([5,3,0,1,4,2,6,7,8,9,10][[.13,.215,.29,.373,.447,.525,.612,.695,.785,.885,1.01].findIndex(t=>x<t)])})
 })()</script><script>document.getElementById("storyCount").textContent=(document.getElementById("storyGrid").children.length+2)+" stories"</script></body></html>
+
 
 
 
