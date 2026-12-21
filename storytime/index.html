@@ -455,7 +455,21 @@ im.src=panel.querySelector('#shoe-open').href='wom-'+['front','side','wear'][a]+
 <a class="up" href="#top">Back to the top ↑</a>
 <nav aria-label="Footer"><a href="#stories">Stories</a><a href="#dolls">Meet the Woms</a><a href="#crystals">Crystals</a><a href="#jerseys">Jerseys</a><a href="#shoe-charms">Shoe charms</a><a href="#princess">Princess Love</a><a href="#about-the-author">Dad’s letter</a></nav>
 <div class="w-credit">Wiggle Woms &nbsp; © Nate Savard &nbsp; · &nbsp; <a href="/">natesavard.com</a></div>
-<div class="parade"><img loading="lazy" src="dragon-parade.webp" alt=""><img loading="lazy" src="dragon-parade.webp" alt="All ten Woms with Dee the Dragon"><img loading="lazy" src="dragon-parade.webp" alt=""></div></footer>
+<button id="paradeSwitch" type="button" style="cursor:pointer;background:transparent;border:0;color:#734a53;font:700 14px Arial;padding:12px 20px;text-decoration:underline;text-underline-offset:4px">See pencil sketch</button><div class="parade"><img loading="lazy" src="dragon-parade.webp" alt=""><img loading="lazy" src="dragon-parade.webp" alt="All ten Woms with Dee the Dragon"><img loading="lazy" src="dragon-parade.webp" alt=""></div></footer>
+<script>
+(()=>{
+ const toggle=document.getElementById('paradeSwitch');
+ const line=document.querySelector('#family .parade');
+ let pencil=false;
+ function render(on){
+ pencil=on;
+ line.querySelectorAll('img').forEach(img=>img.src=on?'pencil-parade.webp':'dragon-parade.webp');
+ toggle.textContent=on?'See full colour':'See pencil sketch';
+ }
+ toggle.onclick=e=>{e.stopPropagation();render(!pencil)};
+ if(Math.random()<.25)render(true);
+})();
+</script>
   <script src="storytime.js?v=gator2"></script>
 <div popover="manual" id="wom-pop" aria-hidden="true"><img src="wom-logo.png" alt=""></div>
 <style>
@@ -511,15 +525,22 @@ const team=[
 ['Rainbow Lumi','Rainbow Prism','The original unicorn flicks her rainbow mane. Seven ribbons of light dance across the sky. “Follow the colours! Visit the first seven friends, then look for a little gold halo.”'],
 ['Angel','Keeper of the Pearl Star','Angel hears a tiny chime every time a friend finds a crystal. When all seven ring together, her pearl star opens. What’s inside?'],['Poppy','Pink Tourmaline','Poppy can hear the tiniest sounds in the garden. When a flower rings like a bell, she listens for the friend who needs her. “You can bloom in your own time.”'],['Dee the Dragon','Acorn Night-Light','His friends call him Dee. When he hiccups and the stars jump, he’s Danny Chaos. Dee comes from Baton Rouge, Louisiana. He loves crawfish and oysters and makes the best gumbo in the Wom world. Under the oak, he tells Sony, “You’re living in God. Everything you touch and see is God.”']];
 const art=(l,i)=>'looks-'+l+'-'+(i===7?8:i===8?7:i)+'.webp',looks=['Crystal','Royal gala','City style','Sleepover'];
-let pos,who,unlocked=false;
+let pos,who,unlocked=false,album;
+function portraits(i){
+ const order=[2,3,1,0];
+ if(i===10)order.push(4);
+ const list=order.map(k=>({url:art(k,i),title:looks[k]||'Gumbo night'}));
+ if(i===7||i===9)list.unshift({url:i===7?'cut-rainbow.webp':'cut-poppy.webp',title:'Pocket Pal',bg:i===7?'#e1dcff':'#ffe0eb'});
+ return list
+}
 function thumb(root,url,label,act){
  const b=document.createElement('button');b.innerHTML='<img loading="lazy" alt="" src="'+url+'">';b.setAttribute('aria-label',label);b.onclick=act;root.append(b);return b
 }
 function show(n){
- const count=who===10?5:4;pos=(n+count)%count;
+ const count=album.length;pos=(n+count)%count;const pic=album[pos];
  if(who===10)$('Bio').textContent=pos===4?'Back home in Baton Rouge, Louisiana, Dee puts a big pot of gumbo on the stove. “How many bowls, MoMo?” “Just one.” MoMo rolls in a bathtub.':team[10][2];
- const im=$('Hero').firstElementChild;im.src=art(pos,who);im.alt=team[who][0]+' · '+(looks[pos]||'Gumbo night');
- $('Label').textContent=looks[pos]||'Gumbo night';
+ const im=$('Hero').firstElementChild;im.style.backgroundColor=pic.bg||'';im.src=pic.url;im.alt=team[who][0]+' · '+(pic.title);
+ $('Label').textContent=pic.title;
  Array.from(strip.children).forEach((b,k)=>b.setAttribute('aria-pressed',k===pos));
 }
 function openWom(i){
@@ -529,7 +550,7 @@ function openWom(i){
  const secret='The Eternity Crystal! Clear as glass until seven colours shine together. Angel blinks and it vanishes. Where did it go?';
  $('Secret').innerHTML=unlocked?'<i></i>'+secret:seen.size===7?'All seven found! Tap Angel to open the Pearl Star.':seen.size+' / 7 found';
  $('Name').textContent=name;$('Gem').textContent=gem.toUpperCase();$('Bio').textContent=i===8&&unlocked?secret:bio;
- strip.replaceChildren();(i===10?[...looks,"Gumbo night"]:looks).forEach((t,k)=>thumb(strip,art(k,i),t,()=>show(k)));
+ strip.replaceChildren();album=portraits(i);album.forEach((pic,k)=>{const button=thumb(strip,pic.url,pic.title,()=>show(k));button.firstElementChild.style.backgroundColor=pic.bg||''});
  $('Hint').textContent=seen.size===7&&!unlocked?'✦ VISIT ANGEL NEXT ✦':'TAP THE PORTRAIT TO ZOOM';
  d.classList.remove('zoom');show(0);d.showModal();d.scrollTop=0
 }
@@ -583,6 +604,7 @@ b.onblur=reset;b.parentElement.onpointerleave=e=>{if(e.pointerType==='mouse')res
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#dolls :is(.five,.plush-friends) button:hover::after{animation:womHello .65s ease-out}}
 @media(prefers-reduced-motion:no-preference){#dolls :is(.five,.plush-friends) button:focus-visible::after{animation:womHello .65s ease-out}}
 </style></body></html>
+
 
 
 
