@@ -2,9 +2,6 @@ name: Release Studio renderer
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
   schedule:
     - cron: '*/5 * * * *'
 
@@ -28,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$STUDIO_URL" && test -n "$RUNNER_TOKEN" || { echo 'Renderer secrets are not configured.'; exit 1; }
-          curl --fail-with-body --silent --show-error \
+          curl -H "X-Studio-Renderer: 2" --fail-with-body --silent --show-error \
             -H "Authorization: Bearer $RUNNER_TOKEN" \
             "$STUDIO_URL/upload/api/runner/jobs/next" > job.json
           test "$(jq -r '.job // empty' job.json)" = "true" || exit 0
@@ -48,12 +45,12 @@ jobs:
           set -euo pipefail
           # Media objects are deliberately private: the renderer must authenticate for
           # every chunk it retrieves from the Worker.
-          jq -r '.audio_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$url"; done > master.audio
-          jq -r '.visual_chunks[]' job.json | while read -r url; do curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$url"; done > visual.mp4
+          jq -r '.audio_chunks[]' job.json | while read -r url; do curl --retry 4 --fail --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" -o part.tmp "$url" && cat part.tmp || exit 1; done > master.audio
+          jq -r '.visual_chunks[]' job.json | while read -r url; do curl --retry 4 --fail --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" -o part.tmp "$url" && cat part.tmp || exit 1; done > visual.mp4
           seconds="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 master.audio)"
           test -n "$seconds" || { echo 'Could not determine the audio duration.'; exit 1; }
           ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart landscape.mp4
-          ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 320k -movflags +faststart portrait.mp4
+          ffmpeg -nostdin -y -stream_loop -1 -i visual.mp4 -i master.audio -t "$seconds" -map 0:v:0 -map 1:a:0 -vf 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,format=yuv420p' -c:v libx264 -preset veryfast -c:a aac -b:a 128k -ar 48000 -r 30 -movflags +faststart portrait.mp4
 
       - name: Return rendered files and status
         if: steps.job.outputs.claimed == 'true'
@@ -62,25 +59,10 @@ jobs:
           upload="$(jq -r .upload_url job.json)"
           for asset in landscape portrait; do
             split -b 19000000 -d -a 6 "$asset.mp4" "$asset.chunk."
-            n=0; for chunk in "$asset".chunk.*; do curl --fail-with-body --silent --show-error -X PUT -H "Authorization: Bearer $RUNNER_TOKEN" -H "X-Release-Asset: $asset" -H "X-Release-Chunk: $n" --data-binary @"$chunk" "$upload"; n=$((n+1)); done
+            n=0; for chunk in "$asset".chunk.*; do curl --retry 4 --retry-max-time 120 --fail-with-body --silent --show-error -X PUT -H "Authorization: Bearer $RUNNER_TOKEN" -H "X-Release-Asset: $asset" -H "X-Release-Chunk: $n" --data-binary @"$chunk" "$upload"; n=$((n+1)); done
             rm -f "$asset".chunk.*
           done
-          curl --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"rendered"}' "$(jq -r .status_url job.json)"
-
-      - name: Publish landscape video to YouTube
-        if: steps.job.outputs.claimed == 'true'
-        run: |
-          set -euo pipefail
-          token="$(curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$STUDIO_URL/upload/api/runner/youtube-token" | jq -r .access_token)"
-          test -n "$token" && test "$token" != "null"
-          release_id="$(jq -r .id job.json)"
-          curl --fail-with-body --silent --show-error -H "Authorization: Bearer $RUNNER_TOKEN" "$STUDIO_URL/upload/api/runner/releases/$release_id/youtube-metadata" > youtube.json
-          curl --fail-with-body --silent --show-error -D youtube.headers -o /dev/null -X POST \
-            -H "Authorization: Bearer $token" -H 'Content-Type: application/json; charset=UTF-8' \
-            --data-binary @youtube.json 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status'
-          upload_url="$(awk 'BEGIN{IGNORECASE=1}/^location:/{sub(/\r$/, "", $2); print $2}' youtube.headers)"
-          test -n "$upload_url"
-          curl --fail-with-body --silent --show-error -X PUT -H "Authorization: Bearer $token" -H 'Content-Type: video/mp4' --data-binary @landscape.mp4 "$upload_url" > youtube-result.json
+          curl --retry 4 --retry-max-time 120 --fail-with-body --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"rendered"}' "$(jq -r .status_url job.json)"
 
       - name: Mark a failed render
         if: failure() && steps.job.outputs.claimed == 'true'
@@ -88,3 +70,4 @@ jobs:
           RUNNER_TOKEN: ${{ secrets.RELEASE_STUDIO_RUNNER_TOKEN }}
         run: |
           curl --silent --show-error -X POST -H "Authorization: Bearer $RUNNER_TOKEN" -H 'Content-Type: application/json' --data '{"state":"failed","message":"GitHub Actions rendering failed. Open the run log for details, then retry."}' "$(jq -r .status_url job.json)" || true
+
