@@ -5,7 +5,7 @@ triggers = { crons = ["* * * * *"] }
 
 [vars]
 META_APP_ID = "1167430069383829"
-META_CONFIG_ID = "29656867883955447"
+META_CONFIG_ID = "1210569648111632"
 
 [[d1_databases]]
 binding = "DB"
