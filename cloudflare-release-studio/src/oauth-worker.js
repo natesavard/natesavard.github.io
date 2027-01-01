@@ -1,3 +1,4 @@
+import { instagramLogin, tick, reel } from './publish.js';
 import studio from './worker.js';
 
 const encoder = new TextEncoder();
@@ -68,21 +69,13 @@ async function decrypt(value, env) {
   return new TextDecoder().decode(plaintext);
 }
 
-function renderer(request, env) { return request.headers.get('authorization') === `Bearer ${env.RELEASE_STUDIO_RUNNER_TOKEN}`; }
-
 async function youtubeAccessToken(env) {
   const connection = await env.DB.prepare("SELECT encrypted_refresh_token FROM studio_connections WHERE provider='youtube'").first();
   if (!connection) return json({ error: 'YouTube has not been connected in Release Studio.' }, 409);
   const form = new URLSearchParams({ client_id: env.YOUTUBE_CLIENT_ID, client_secret: env.YOUTUBE_CLIENT_SECRET, refresh_token: await decrypt(connection.encrypted_refresh_token, env), grant_type: 'refresh_token' });
   const response = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: form });
   const payload = await response.json();
-  return response.ok ? json({ access_token: payload.access_token }) : json({ error: 'Google token refresh failed.' }, 502);
-}
-
-async function youtubeMetadata(id, env) {
-  const release = await env.DB.prepare('SELECT title,description,visibility FROM studio_releases WHERE id=?').bind(id).first();
-  if (!release) return json({ error: 'Release not found.' }, 404);
-  return json({ snippet: { title: release.title, description: release.description, categoryId: '10' }, status: { privacyStatus: release.visibility } });
+  return response.ok ? json({ access_token: payload.access_token }) : json({ reason: payload.error }, response.status);
 }
 
 async function connect(request, env) {
@@ -100,7 +93,7 @@ async function connect(request, env) {
 async function callback(request, env) {
   try {
   const url = new URL(request.url), state = url.searchParams.get('state'), code = url.searchParams.get('code');
-  if (!state || !code) return new Response('YouTube authorization was cancelled.', { status: 400 });
+  if (!state || !/^[a-f0-9]{32}$/.test(state) || !code) return new Response('YouTube authorization was cancelled.', { status: 400 });
   const record = await env.DB.prepare("SELECT verifier FROM studio_oauth_states WHERE state=? AND expires_at>datetime('now')").bind(state).first();
   if (!record) return new Response('YouTube authorization expired. Return to Release Studio and try again.', { status: 400 });
   const form = new URLSearchParams({ code, client_id: env.YOUTUBE_CLIENT_ID, client_secret: env.YOUTUBE_CLIENT_SECRET, redirect_uri: `${url.origin}/upload/oauth/youtube/callback`, grant_type: 'authorization_code', code_verifier: record.verifier });
@@ -117,15 +110,24 @@ async function callback(request, env) {
   }
 }
 
+const auth={encrypt,decrypt,youtube:youtubeAccessToken}
 export default {
+  async scheduled(event,env,ctx){
+    // Give each platform its own invocation and subrequest budget.
+    await tick(env,Math.floor(event.scheduledTime/60000)%2?'instagram':'youtube',auth)
+  },
   async fetch(request, env, context) {
     const path = new URL(request.url).pathname;
     if (path === '/upload/connect/youtube') return signedIn(request, env) ? connect(request, env) : denied();
     if (path === '/upload/oauth/youtube/callback') return callback(request, env);
-    if (path === '/upload/api/runner/youtube-token') return renderer(request, env) ? youtubeAccessToken(env) : new Response('Unauthorized', { status: 401 });
-    const metadata = path.match(/^\/upload\/api\/runner\/releases\/([a-f0-9]{32})\/youtube-metadata$/);
-    if (metadata) return renderer(request, env) ? youtubeMetadata(metadata[1], env) : new Response('Unauthorized', { status: 401 });
-    const response = await studio.fetch(request, env, context);
+    if(path==='/upload/connect/instagram'||path==='/upload/oauth/instagram/callback')
+      return signedIn(request,env)?instagramLogin(request,env,auth):denied()
+    const ticket=path.match(/^\/upload\/reel\/([a-f0-9]{64})$/)
+    if(ticket)return reel(request,env,ticket[1])
+    const response = await studio.fetch(request, env, async()=>{
+      const row=await env.DB.prepare("SELECT encrypted_refresh_token FROM studio_connections WHERE provider='instagram'").first()
+      return row?JSON.parse(await decrypt(row.encrypted_refresh_token,env)):{}
+    });
     if (path !== '/upload' && path !== '/upload/') return response;
     const html = await response.text();
     const initial = html.replace('<main>', `${studioDecor}<main>`).replace('placeholder="Description / release notes"></textarea>', `placeholder="Description / release notes">${defaultDescription}</textarea>`).replace('</style>', `</style>${studioAtmosphere}${studioMotion}`);
@@ -134,3 +136,4 @@ export default {
     return new Response(initial, { status: response.status, headers });
   }
 };
+
