@@ -54,7 +54,7 @@ async function run(r, e, p) {
   if (p.endsWith("/jobs/next") && r.method === "GET") {
     if(r.headers.get('X-Studio-Renderer')!=='2')return json({job:false})
     let q = await e.DB.prepare(
-      `SELECT r.*,v.source_key visual_key FROM studio_releases r JOIN studio_visuals v ON v.id=r.visual_id WHERE r.state='queued' ORDER BY r.created_at LIMIT 1`,
+      `SELECT r.*,v.source_key visual_key FROM studio_releases r JOIN studio_visuals v ON v.id=r.visual_id WHERE r.state='queued' AND json_extract(r.destinations,'$[0]')='render-v2' ORDER BY r.created_at LIMIT 1`,
     ).first();
     if (!q) return json({ job: false });
     let keys = async (k) =>

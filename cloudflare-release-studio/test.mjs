@@ -32,9 +32,11 @@ assert.equal((await repeated.json()).id,id)
 assert.equal(db.prepare('select count(*) n from studio_releases').get().n,1)
 assert.equal(db.prepare('select count(*) n from studio_posts').get().n,2)
 const runner={Authorization:'Bearer test'}
+db.prepare("insert into studio_releases(id,title,source_key,visual_id,destinations,state,created_at,updated_at) values(?,?,?,?,?,'queued',?,?)").run('d'.repeat(32),'legacy queued','legacy source',visual_id,'[\"render\"]','2000-01-01','2000-01-01')
 assert.equal((await (await call('runner/jobs/next',null,runner)).json()).job,false)
 const job=await (await call('runner/jobs/next',null,{...runner,'X-Studio-Renderer':'2'})).json()
 assert.equal(job.id,id)
+assert.equal(db.prepare('select state from studio_releases where id=?').get('d'.repeat(32)).state,'queued')
 const postState=id=>db.prepare('select state from studio_releases where id=?').get(id).state
 const status='runner/releases/'+id+'/status'
 const originalList=e.MEDIA.list
