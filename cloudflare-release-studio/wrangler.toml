@@ -3,6 +3,10 @@ main = "src/oauth-worker.js"
 compatibility_date = "2026-12-05"
 triggers = { crons = ["* * * * *"] }
 
+[vars]
+META_APP_ID = "1167430069383829"
+META_CONFIG_ID = "29656867883955447"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "nate-release-studio"

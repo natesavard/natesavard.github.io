@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import studio from './src/oauth-worker.js'
 import raw from './src/worker.js'
-import {tick,validate,media} from './src/publish.js'
+import {tick,validate,media,instagramLogin} from './src/publish.js'
 const db=new DatabaseSync(':memory:')
 for(const f of ['schema.sql','publishing.sql','publishing.sql'])db.exec(readFileSync(f,'utf8'))
 const DB={prepare(sql){
@@ -97,3 +97,48 @@ assert.equal(post('instagram').status,'review')
 await tick(e,'youtube',{...auth,youtube:async()=>Response.json({reason:'invalid_grant'},{status:400})})
 assert.match(db.prepare("select message from studio_posts where release_id=?").get(old).message,/Reconnect/)
 console.log('PASS uncertain Instagram receipt and Google invalid_grant')
+
+const metaEnv={...e,META_APP_ID:'12345',META_CONFIG_ID:'67890',META_APP_SECRET:'test-secret',OAUTH_ENCRYPTION_KEY:'test-key'}
+const metaStart=await instagramLogin(new Request(origin+'/upload/connect/instagram'),metaEnv,auth)
+const loginUrl=new URL(metaStart.headers.get('location'))
+assert.equal(loginUrl.hostname,'www.facebook.com')
+assert.equal(loginUrl.searchParams.get('config_id'),'67890')
+const metaState=loginUrl.searchParams.get('state')
+const metaCookie=metaStart.headers.get('set-cookie').split(';')[0]
+let seen=[]
+globalThis.fetch=async(url,options={})=>{
+  url=String(url);seen.push(url)
+  if(url.includes('oauth/access_token'))return Response.json({access_token:'test-meta-token',expires_in:5184000})
+  assert.equal(options.headers.Authorization,'Bearer test-meta-token')
+  if(url.includes('assigned_instagram_accounts'))return Response.json({data:[{id:'987',username:'test-user'}]})
+  if(url.includes('client_business_id'))return Response.json({client_business_id:'654'})
+  throw Error('Unexpected Meta API call')
+}
+const invalid=await instagramLogin(new Request(origin+'/upload/oauth/instagram/callback?code=test&state='+metaState),metaEnv,auth)
+assert.equal(invalid.status,400)
+const callback=await instagramLogin(new Request(origin+'/upload/oauth/instagram/callback?code=test&state='+metaState,{headers:{cookie:metaCookie}}),metaEnv,auth)
+assert.equal(callback.status,302)
+const linked=JSON.parse(db.prepare("select encrypted_refresh_token from studio_connections where provider='instagram'").get().encrypted_refresh_token)
+assert.equal(linked.kind,'unified')
+assert.equal(linked.user,'987')
+assert.equal(linked.business,'654')
+assert.equal(linked.config,'67890')
+assert.ok(linked.expiresAt>Math.floor(Date.now()/1000))
+assert.equal(seen.length,3)
+assert.equal((await instagramLogin(new Request(origin+'/upload/oauth/instagram/callback?code=test&state='+metaState,{headers:{cookie:metaCookie}}),metaEnv,auth)).status,400)
+db.prepare("update studio_posts set status='queued',remote_id=NULL,session=NULL,due=0,account=? where release_id=? and platform='instagram'").run('987',id)
+globalThis.fetch=async(url,options={})=>{
+  url=String(url)
+  assert.ok(url.startsWith('https://graph.facebook.com/v27.0/'))
+  assert.equal(options.headers.Authorization,'Bearer test-meta-token')
+  if(url.endsWith('/media'))return Response.json({id:'unified-container'})
+  if(url.includes('status_code'))return Response.json({status_code:'FINISHED'})
+  if(url.endsWith('/media_publish'))return Response.json({id:'unified-receipt'})
+  throw Error('Unexpected unified publication call')
+}
+await tick(metaEnv,'instagram',auth)
+assert.equal(post('instagram').session,'unified-container')
+db.exec("update studio_posts set due=0 where platform='instagram'")
+await tick(metaEnv,'instagram',auth)
+assert.equal(post('instagram').remote_id,'unified-receipt')
+console.log('PASS Unified Login state validation, token exchange, account discovery and encrypted-storage handoff')

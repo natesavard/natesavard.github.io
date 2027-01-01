@@ -3,6 +3,7 @@ const uid = () => crypto.randomUUID().replaceAll('-','')
 const query = (e,sql,...args) => e.DB.prepare(sql).bind(...args)
 const reply = (message,status=200) => new Response(message,{status,headers:{'Cache-Control':'no-store'}})
 const graph = 'https://graph.instagram.com/v24.0/'
+const metaGraph = 'https://graph.facebook.com/v27.0/'
 const origin = 'https://natesavard.com'
 class Problem extends Error {
   constructor(message,status='failed'){super(message);this.status=status}
@@ -133,24 +134,31 @@ async function youtube(e,j,save,auth){
   await save('queued','Uploaded '+Math.floor(100*offset/f.size)+'%',null,null,1,true)
 }
 export async function instagramLogin(r,e,auth){
-  if(!e.IG_APP_ID||!e.IG_APP_SECRET||!e.OAUTH_ENCRYPTION_KEY)return reply('Instagram app setup required.',503)
+  if(!e.META_APP_ID||!e.META_CONFIG_ID||!e.META_APP_SECRET||!e.OAUTH_ENCRYPTION_KEY)return reply('Instagram app setup required.',503)
   const url=new URL(r.url),redirect_uri=origin+'/upload/oauth/instagram/callback'
   if(url.pathname==='/upload/connect/instagram'){
     const state='ig-'+uid()
     await query(e,"INSERT INTO studio_oauth_states VALUES(?, 'instagram', datetime('now','+10 minutes'), datetime('now'))",state).run()
-    return new Response(null,{status:302,headers:{Location:'https://www.instagram.com/oauth/authorize?'+new URLSearchParams({client_id:e.IG_APP_ID,redirect_uri,response_type:'code',scope:'instagram_business_basic,instagram_business_content_publish',state}),'Set-Cookie':'ig_state='+state+'; Path=/upload; Secure; HttpOnly; SameSite=Lax; Max-Age=600'}})
+    return new Response(null,{status:302,headers:{Location:'https://www.facebook.com/dialog/oauth?'+new URLSearchParams({client_id:e.META_APP_ID,config_id:e.META_CONFIG_ID,redirect_uri,response_type:'code',state}),'Set-Cookie':'ig_state='+state+'; Path=/upload; Secure; HttpOnly; SameSite=Lax; Max-Age=600'}})
   }
   const state=url.searchParams.get('state'),code=url.searchParams.get('code')
   if(!code||!state?.startsWith('ig-')||!r.headers.get('cookie')?.split('; ').includes('ig_state='+state)||!(await query(e,"DELETE FROM studio_oauth_states WHERE state=? AND verifier='instagram' AND expires_at>datetime('now') RETURNING state",state).first()))return reply('Restart Instagram connection.',400)
-  const form=new FormData()
-  for(const [k,v] of Object.entries({client_id:e.IG_APP_ID,client_secret:e.IG_APP_SECRET,grant_type:'authorization_code',redirect_uri,code}))form.append(k,v)
-  const short=await (await fetch('https://api.instagram.com/oauth/access_token',{method:'POST',body:form})).json()
-  if(!short.access_token)return reply('Instagram declined access.',400)
-  const long=await (await fetch('https://graph.instagram.com/access_token?'+new URLSearchParams({grant_type:'ig_exchange_token',client_secret:e.IG_APP_SECRET,access_token:short.access_token}))).json()
-  if(!long.access_token)return reply('Instagram token exchange failed.',400)
-  const account=await (await fetch(graph+'me?fields=user_id,username',{headers:{Authorization:'Bearer '+long.access_token}})).json()
-  if(!account.user_id||!account.username)return reply('Could not verify Instagram account.',400)
-  const value=await auth.encrypt(JSON.stringify({user:account.user_id,name:account.username,token:long.access_token}),e)
+  const exchange=await fetch(metaGraph+'oauth/access_token?'+new URLSearchParams({client_id:e.META_APP_ID,client_secret:e.META_APP_SECRET,code,redirect_uri}))
+  const token=await exchange.json().catch(()=>({}))
+  if(!exchange.ok||!token.access_token)return reply('Meta could not complete the account connection. Try connecting again.',400)
+  const headers={Authorization:'Bearer '+token.access_token}
+  const [businessResponse,accountsResponse]=await Promise.all([
+    fetch(metaGraph+'me?fields=client_business_id',{headers}),
+    fetch(metaGraph+'me/assigned_instagram_accounts?fields=id,username',{headers})
+  ])
+  const business=await businessResponse.json().catch(()=>({}))
+  const accounts=await accountsResponse.json().catch(()=>({}))
+  if(!businessResponse.ok||!accountsResponse.ok||!business.client_business_id||!Array.isArray(accounts.data))return reply('Meta could not verify the selected Instagram account. Check the app permissions and try again.',400)
+  if(accounts.data.length!==1||accounts.paging?.next)return reply('Select exactly one Instagram account when connecting the studio, then try again.',409)
+  const account=accounts.data[0]
+  if(!account.id||!account.username)return reply('Meta did not return a usable Instagram account.',400)
+  const expiresAt=Number(token.expires_in)>0?now()+Number(token.expires_in):null
+  const value=await auth.encrypt(JSON.stringify({user:String(account.id),name:account.username,token:token.access_token,kind:'unified',business:String(business.client_business_id),config:e.META_CONFIG_ID,expiresAt}),e)
   await query(e,"INSERT OR REPLACE INTO studio_connections VALUES('instagram',?,datetime('now'))",value).run()
   return Response.redirect(origin+'/upload',302)
 }
@@ -159,14 +167,15 @@ async function instagram(e,j,save,auth){
   if(!row)throw new Problem('Connect Instagram.')
   const account=JSON.parse(await auth.decrypt(row.encrypted_refresh_token,e))
   if(account.user!==j.account)throw new Problem('Reconnect the original Instagram account.')
-  if(Date.now()-Date.parse(row.updated_at.replace(' ','T')+'Z')>30*86400000){
+  if(account.kind==='unified'&&account.expiresAt&&account.expiresAt<=now()+86400)throw new Problem('Instagram authorization is expiring or expired. Reconnect Instagram.')
+  if(account.kind!=='unified'&&Date.now()-Date.parse(row.updated_at.replace(' ','T')+'Z')>30*86400000){
     const refresh=await check(await fetch('https://graph.instagram.com/refresh_access_token?'+new URLSearchParams({grant_type:'ig_refresh_token',access_token:account.token})),'Instagram refresh')
     account.token=(await refresh.json()).access_token
     if(!account.token)throw new Problem('Reconnect Instagram.')
     await query(e,"UPDATE studio_connections SET encrypted_refresh_token=?,updated_at=datetime('now') WHERE provider='instagram' AND encrypted_refresh_token=?",await auth.encrypt(JSON.stringify(account),e),row.encrypted_refresh_token).run()
   }
   const call=async(path,body,unsafe=false)=>{
-    const response=await fetch(graph+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+account.token},body:body?new URLSearchParams(body):undefined})
+    const response=await fetch((account.kind==='unified'?metaGraph:graph)+path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+account.token},body:body?new URLSearchParams(body):undefined})
     return (await check(response,'Instagram '+path.split('/').pop(),unsafe)).json()
   }
   if(!j.session){
