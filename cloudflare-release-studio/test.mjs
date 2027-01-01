@@ -35,8 +35,14 @@ const runner={Authorization:'Bearer test'}
 assert.equal((await (await call('runner/jobs/next',null,runner)).json()).job,false)
 const job=await (await call('runner/jobs/next',null,{...runner,'X-Studio-Renderer':'2'})).json()
 assert.equal(job.id,id)
+const postState=id=>db.prepare('select state from studio_releases where id=?').get(id).state
 const status='runner/releases/'+id+'/status'
-await call(status,{state:'rendered'},runner)
+const originalList=e.MEDIA.list
+e.MEDIA.list=async()=>({objects:[]})
+assert.equal((await call(status,{state:'rendered'},runner)).status,409)
+assert.equal(postState(id),'rendering')
+e.MEDIA.list=originalList
+assert.equal((await call(status,{state:'rendered'},runner)).status,200)
 await call(status,{state:'failed'},runner)
 assert.equal((await (await call('status')).json()).releases[0].state,'rendered')
 const post=p=>db.prepare('select * from studio_posts where platform=?').get(p)

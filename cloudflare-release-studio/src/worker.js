@@ -1,5 +1,5 @@
 import {controls, live} from './ui.js'
-import {retry} from './publish.js'
+import {retry, media, validate} from './publish.js'
 const CHUNK = 20_000_000,
   MAX = 2_000_000_000;
 const json = (x, s = 200) =>
@@ -100,6 +100,16 @@ async function run(r, e, p) {
     let x = await r.json(),
       s = ["rendered", "failed"].includes(x.state) ? x.state : "failed",
       t = now();
+    // A successful status callback is not proof that all upload chunks arrived.
+    // Never release a partial render into either publishing queue.
+    if (s === 'rendered') {
+      try {
+        await validate(await media(e, m[1], 'landscape'));
+        await validate(await media(e, m[1], 'portrait'));
+      } catch (error) {
+        return json({ error: 'Saved render is incomplete; it was not queued for publication.' }, 409);
+      }
+    }
     const key='studio/renders/'+m[1]
     await e.DB.batch([
       e.DB.prepare("UPDATE studio_releases SET state=?,progress=?,message=?,landscape_key=coalesce(?,landscape_key),portrait_key=coalesce(?,portrait_key),updated_at=? WHERE id=? AND state='rendering'")
