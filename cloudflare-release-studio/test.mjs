@@ -26,6 +26,11 @@ const call=(path,data,headers)=>raw.fetch(request('/api/'+path,data,headers),e,a
 const finish='uploads/'+'b'.repeat(32)+'/finish'
 const visual_id=(await (await call(finish,{kind:'visual'})).json()).id
 const {id}=await (await call(finish,{kind:'release',visual_id,title:'test',ig:true,account:'123',feed:true})).json()
+const repeated=await call(finish,{kind:'release',visual_id,title:'test',ig:true,account:'123',feed:true})
+assert.equal(repeated.status,200)
+assert.equal((await repeated.json()).id,id)
+assert.equal(db.prepare('select count(*) n from studio_releases').get().n,1)
+assert.equal(db.prepare('select count(*) n from studio_posts').get().n,2)
 const runner={Authorization:'Bearer test'}
 assert.equal((await (await call('runner/jobs/next',null,runner)).json()).job,false)
 const job=await (await call('runner/jobs/next',null,{...runner,'X-Studio-Renderer':'2'})).json()
@@ -71,7 +76,7 @@ db.exec("update studio_posts set due=0")
 await tick(e,'instagram',auth)
 assert.equal(post('instagram').remote_id,'insta')
 assert.equal(post('instagram').ticket,null)
-const old=(await (await call(finish,{kind:'release',visual_id,yt:false})).json()).id
+const old=(await (await call('uploads/'+'c'.repeat(32)+'/finish',{kind:'release',visual_id,yt:false})).json()).id
 db.prepare("update studio_releases set state='failed',destinations='[\"render\"]' where id=?").run(old)
 assert.equal((await call('retry/'+old+'/youtube',{})).status,202)
 assert.equal((await call('retry/'+old+'/youtube',{})).status,409)

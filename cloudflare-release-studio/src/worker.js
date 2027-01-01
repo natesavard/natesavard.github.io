@@ -190,7 +190,12 @@ export default {
           .run();
         return json({ id: k }, 201);
       }
-      let k = id();
+      // A lost finish response must not create a second release on retry. The
+      // upload ID is already unique and durable, so it is also the release ID.
+      const sourceKey = "studio/uploads/" + m[1];
+      const existing = await e.DB.prepare("SELECT id FROM studio_releases WHERE source_key=? LIMIT 1").bind(sourceKey).first();
+      if (existing) return json({ id: existing.id }, 200);
+      let k = m[1];
       const platforms=[]
       if(x.yt!==false)platforms.push('youtube')
       if(x.ig===true){
@@ -198,13 +203,13 @@ export default {
         platforms.push('instagram')
       }
       await e.DB.batch([e.DB.prepare(
-        "INSERT INTO studio_releases(id,title,description,source_key,visual_id,visibility,destinations,state,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+        "INSERT OR IGNORE INTO studio_releases(id,title,description,source_key,visual_id,visibility,destinations,state,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
       )
         .bind(
           k,
           String(x.title || "").slice(0, 100),
           String(x.description || "").slice(0, 5000),
-          "studio/uploads/" + m[1],
+          sourceKey,
           x.visual_id,
           x.visibility || "private",
           JSON.stringify(['render-v2',...platforms]),
@@ -212,7 +217,7 @@ export default {
           t,
           t,
         )
-        ,...platforms.map(platform=>e.DB.prepare('INSERT INTO studio_posts(release_id,platform,caption,feed,account) VALUES(?,?,?,?,?)')
+        ,...platforms.map(platform=>e.DB.prepare('INSERT OR IGNORE INTO studio_posts(release_id,platform,caption,feed,account) VALUES(?,?,?,?,?)')
           .bind(k,platform,String(x.caption||x.title||'').slice(0,2200),x.feed?1:0,platform==='instagram'?x.account:null))])
       return json({ id: k }, 202);
     }
