@@ -20,7 +20,10 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "gallery": [
+      "/atelier-media/savard-start-stop-model.webp"
+    ]
   },
   {
     "id": "0108f94d-324d-412b-b276-2acb0d48f86e",
@@ -234,7 +237,8 @@
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "shopVisible": false
   },
   {
     "id": "b54ffbcd-f78e-4ecf-a635-4a4e117f7d74",
@@ -258,7 +262,8 @@
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "shopVisible": false
   },
   {
     "id": "86e0ec3c-4ac2-4abd-9aee-2ccb3d8957eb",
@@ -690,7 +695,8 @@
       "signature": false,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "shopVisible": false
   },
   {
     "id": "1eb0e63e-8bf3-4af4-8e69-62d1d175c0c0",
@@ -714,7 +720,8 @@
       "signature": false,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "shopVisible": false
   },
   {
     "id": "1d88d0e7-a551-4108-85eb-bfd1b86642e2",
