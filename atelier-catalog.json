@@ -1,5 +1,28 @@
 [
   {
+    "id": "savard-start-stop-tee",
+    "name": "SAVARD START / STOP Tee",
+    "collection": "Signature Collection",
+    "price": 140,
+    "description": "Washed charcoal, boxy distressed tee with exposed seams, a mirrored START / STOP street-art graphic on the front and straight black SAVARD lettering across the back.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "",
+    "image": "/atelier-media/savard-start-stop-front.png",
+    "alt": "/atelier-media/savard-start-stop-back.png",
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
     "id": "0108f94d-324d-412b-b276-2acb0d48f86e",
     "name": "Nate Savard - love freak",
     "collection": "Signature Collection",
