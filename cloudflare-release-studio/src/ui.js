@@ -33,10 +33,20 @@ async function refresh(){
    box.className='job'
    const add=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;box.append(n);return n}
    add('b',r.title)
-   add('div','Render · '+r.state+' '+r.progress+'% · '+r.message).className='muted'
+   const cancelled=r.state==='failed' && r.message==='Cancelled before rendering; not sent to publishing.'
+   add('div',cancelled?'Cancelled before rendering · not sent to publishing':r.state==='queued'?'Server received the file · waiting for the renderer to start': 'Render · '+r.state+' '+r.progress+'% · '+r.message).className='muted'
+   add('div','Received: '+new Date(r.created_at).toLocaleString()+(r.renderer_claimed_at?' · Renderer started: '+new Date(r.renderer_claimed_at).toLocaleString():'')).className='muted'
+   if(r.state==='queued'){
+     add('button','Cancel pending release').onclick=async ev=>{
+       if(!confirm('Cancel “'+r.title+'” before rendering and publishing?'))return
+       ev.target.disabled=true
+       try{const response=await api('cancel/'+r.id,{method:'POST',body:'{}'});if(!response.ok)alert(await response.text());await refresh()}catch{alert('Could not confirm cancellation. Refresh status.')}
+     }
+   }
    const posts=x.posts.filter(p=>p.release_id===r.id)
    if(!posts.length&&['rendered','failed'].includes(r.state)&&r.destinations==='["render"]')posts.push({platform:'youtube',status:'review',message:'Legacy failure · check saved files on retry'})
    for(const p of posts){
+     if(cancelled)continue
      const label=p.platform==='youtube'?'YouTube':'Instagram'
      add('p',label+' · '+p.status+' · '+p.message)
      if(p.remote_id){

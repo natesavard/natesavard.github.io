@@ -140,13 +140,20 @@ export default {
       x;
     const action=a.match(/^retry\/([a-f0-9]{32})\/(youtube|instagram)$/)
     if(action)return retry(r,e,action[1],action[2])
+    const cancel = a.match(/^cancel\/([a-f0-9]{32})$/)
+    if (r.method === "POST" && cancel) {
+      if (r.headers.get('origin') !== new URL(r.url).origin || !r.headers.get('content-type')?.startsWith('application/json')) return json({error:'Invalid request origin'},403)
+      const result = await e.DB.prepare("UPDATE studio_releases SET state='failed',message='Cancelled before rendering; not sent to publishing.',updated_at=? WHERE id=? AND state='queued'").bind(now(),cancel[1]).run()
+      if (!result.meta.changes) return json({error:'This release is no longer waiting to render. Refresh its status.'},409)
+      return json({ok:true})
+    }
     if (r.method === "GET" && a === "status") {
       let [v, q, c] = await Promise.all([
         e.DB.prepare(
           `SELECT id,name,status FROM studio_visuals WHERE status='ready' ORDER BY created_at DESC`,
         ).all(),
         e.DB.prepare(
-          "SELECT id,title,state,progress,message,created_at,destinations,visibility FROM studio_releases ORDER BY created_at DESC LIMIT 100",
+          "SELECT id,title,state,progress,message,created_at,updated_at,renderer_claimed_at,destinations,visibility FROM studio_releases ORDER BY created_at DESC LIMIT 100",
         ).all(),
         e.DB.prepare(
           `SELECT provider FROM studio_connections WHERE provider='youtube'`,
