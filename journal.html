@@ -60,6 +60,10 @@ h2{font-size:clamp(65px,10.8vw,175px);font-weight:900;letter-spacing:-.085em;lin
 @media(max-width:650px){.ns-journal-archive-links{gap:10px 16px;font-size:10px}}
 </style>
 
+<style id="ns-sublevel-portal-style">
+.ns-sublevel-door{color:#b8c8b7!important}.site-header .ns-sublevel-door{font-size:19px;line-height:.65;text-shadow:0 0 12px #a9d6ac88;transition:color .25s,text-shadow .25s}.ns-sublevel-door:hover,.ns-sublevel-door:focus-visible{color:#d1ffce!important;text-shadow:0 0 15px #a9d6ac}
+@media(max-width:450px){.site-header nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}.site-header .ns-sublevel-door{font-size:16px}}
+</style>
 <style id="ns-journal-live-posts-style">
 .ns-live-journal-entry .writing{max-width:760px;white-space:pre-line}
 .ns-live-journal-entry .writing a{color:#ff5c51;text-decoration:underline;text-underline-offset:4px}
@@ -71,7 +75,7 @@ h2{font-size:clamp(65px,10.8vw,175px);font-weight:900;letter-spacing:-.085em;lin
 </head>
 <body>
 <div class="ns-transition" aria-hidden="true"><img class="ns-transition-mark" src="/assets/ns-chrome-monogram.webp" alt=""></div>
-<header class="site-header"><nav><a href="https://natesavard.com">HOME</a><a href="#entry-01">JOURNAL</a><a href="#end">INDEX</a><a href="/cmd/" title="Private journal editor — GitHub sign-in">WRITE / LOGIN</a></nav></header>
+<header class="site-header"><nav><a href="https://natesavard.com">HOME</a><a href="#entry-01">JOURNAL</a><a href="#end">INDEX</a><a href="/cmd/" title="Private journal editor — GitHub sign-in">WRITE / LOGIN</a><a class="ns-sublevel-door" href="/sublevel/" aria-label="Descend into SUBLEVEL" title="There is another level below">⟐</a></nav></header>
 <main id="journal-track">
 <!-- Editing guide: edit headings and paragraphs in the ten original articles below. The looped copies are generated automatically and never edited by hand. Add new images inside images/ and change --photo on new articles. -->
 <!-- ENTRY 01 -->
@@ -110,12 +114,12 @@ NS / UNSCRIPTED.</p><p>Let Love and Fate find us all</p><!-- I have nothing but 
 <!-- ENTRY 09 -->
 <article class="entry left" style="--photo:url('images/frame-09.jpg');--image-ratio:0.62500" id="entry-09"><div class="shade"></div><div class="entry-content"><div class="meta"><span>NS / JOURNAL</span><span>VISUAL STUDY / 009</span><span>09 / 10</span></div><h2>CONTACT SHEET</h2><div class="writing"><p>i love you sony and love forever</p><p>daddy loves you forever</p><!-- i love you: <p>forever and ever.</p> --></div></div><span class="edge-number">09</span></article>
 <!-- ENTRY 10 -->
-<article class="entry right" style="--photo:url('images/frame-10.jpg');--image-ratio:0.69000" id="entry-10"><div class="shade"></div><div class="entry-content"><div class="meta"><span>NS / JOURNAL</span><span>ARCHIVE / 010</span><span>10 / 10</span></div><h2>NO FINAL VERSION</h2><div class="writing"><p>An archive that keeps changing.</p><p>Keep writing here.</p><!-- ADD MORE PARAGRAPHS HERE: <p>Your writing here.</p> --><nav class="ns-journal-archive-links" aria-label="Journal archive destinations"><span>EXPLORE THE ARCHIVE</span><a href="/main.html">PORTAL</a><a href="/gemstone-field-distortion-paradox.html">GEMSTONE</a><a href="/scrapbook.html">SCRAPBOOK</a></nav></div></div><span class="edge-number">10</span></article>
+<article class="entry right" style="--photo:url('images/frame-10.jpg');--image-ratio:0.69000" id="entry-10"><div class="shade"></div><div class="entry-content"><div class="meta"><span>NS / JOURNAL</span><span>ARCHIVE / 010</span><span>10 / 10</span></div><h2>NO FINAL VERSION</h2><div class="writing"><p>An archive that keeps changing.</p><p>Keep writing here.</p><!-- ADD MORE PARAGRAPHS HERE: <p>Your writing here.</p> --><nav class="ns-journal-archive-links" aria-label="Journal archive destinations"><span>EXPLORE THE ARCHIVE</span><a href="/main.html">PORTAL</a><a href="/gemstone-field-distortion-paradox.html">GEMSTONE</a><a href="/scrapbook.html">SCRAPBOOK</a><a class="ns-sublevel-door" href="/sublevel/" aria-label="Descend into SUBLEVEL" title="There is another level below">⟐ BELOW</a></nav></div></div><span class="edge-number">10</span></article>
 </main>
-<footer class="end" id="end"><nav class="ns-journal-archive-links" aria-label="Journal archive destinations"><span>EXPLORE THE ARCHIVE</span><a href="/main.html">PORTAL</a><a href="/gemstone-field-distortion-paradox.html">GEMSTONE</a><a href="/scrapbook.html">SCRAPBOOK</a></nav><strong>NATE SAVARD / JOURNAL</strong><span>LIVE 2026 oct 11 / NO FINAL VERSION</span><a href="https://natesavard.com">RETURN TO MAIN SITE ↗</a></footer>
+<footer class="end" id="end"><nav class="ns-journal-archive-links" aria-label="Journal archive destinations"><span>EXPLORE THE ARCHIVE</span><a href="/main.html">PORTAL</a><a href="/gemstone-field-distortion-paradox.html">GEMSTONE</a><a href="/scrapbook.html">SCRAPBOOK</a><a class="ns-sublevel-door" href="/sublevel/" aria-label="Descend into SUBLEVEL" title="There is another level below">⟐ BELOW</a></nav><strong>NATE SAVARD / JOURNAL</strong><span>LIVE 2026 oct 11 / NO FINAL VERSION</span><a href="https://natesavard.com">RETURN TO MAIN SITE ↗</a></footer>
 <button type="button" class="motion-control" id="motion-control" aria-pressed="false" aria-label="Pause automatic journal movement">PAUSE MOTION</button>
 <button type="button" class="envy-to-top" id="envy-to-top" aria-label="Return to top" title="Return to top"><img src="/envy-cross.png" alt=""></button>
-<script src="/journal-posts-loader.js?v=20261202-full-text"></script>
+<script src="/journal-posts-loader.js?v=20270102-sublevel"></script>
 <script>
 (async()=>{
 'use strict';
@@ -158,3 +162,4 @@ document.addEventListener('click',event=>{if(event.defaultPrevented||event.butto
 </script>
 <script src="/ns-primary-navigation.js?v=29" defer></script>
 </body></html>
+

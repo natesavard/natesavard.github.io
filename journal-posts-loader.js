@@ -238,7 +238,7 @@
       if (!response.ok) throw new Error('Journal feed unavailable: ' + response.status);
       const data = await response.json();
       if (!Array.isArray(data)) throw new Error('Journal feed is not a list');
-      const posts = data.filter(p => p && typeof p === 'object' && p.published !== false && p.title)
+      const posts = data.filter(p => p && typeof p === 'object' && p.published !== false && p.collection !== 'sublevel' && p.title)
         .slice(0, MAX_POSTS)
         .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       const track = document.getElementById('journal-track');
@@ -254,3 +254,4 @@
     }
   })();
 })();
+

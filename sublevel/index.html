@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101410">
+<meta name="description" content="SUBLEVEL / The underground archive of Nate Savard. Speculation, research and fictional lore.">
+<title>SUBLEVEL — Nate Savard</title>
+<link rel="stylesheet" href="/sublevel/sublevel.css">
+<script src="/sublevel/sublevel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#archive">Skip to archive</a>
+<header class="topbar">
+  <a class="wordmark" href="/sublevel/" aria-label="Sublevel home"><span class="sigil" aria-hidden="true">⟐</span><span>NS<span class="dim"> / </span>SUBLEVEL</span></a>
+  <nav aria-label="Sublevel navigation"><a href="#archive">Archive</a><a href="#connections">Connections</a><a class="surface" href="/journal.html">↑ Surface</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-art" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="overline"><span class="signal"></span> NATE SAVARD / UNDERGROUND ARCHIVE</div>
+      <h1 id="hero-title">SUB<span>LEVEL</span><span class="hero-dot">.</span></h1>
+      <p class="hero-line">Everything buried<br>eventually resurfaces.</p>
+      <p class="intro">The rabbit hole. The basement. The lore.<br>A living archive of questions, theories and imagined worlds.</p>
+      <a class="primary" href="#archive">Descend into the archive <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="hero-bottom"><span>DEPTH / 00</span><span class="hero-disclaimer">PUBLIC CREATIVE ARCHIVE · NOT AN ACTUAL RESTRICTED FACILITY</span><span>⟐</span></div>
+  </section>
+  <section class="archive section" id="archive" aria-labelledby="archive-heading">
+    <div class="section-head">
+      <div><div class="overline">Archive directory</div><h2 id="archive-heading">The files<span>.</span></h2></div>
+      <div class="count" id="count" aria-live="polite">Loading files…</div>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" aria-label="Filter archive"></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Search files or tags" aria-label="Search files"></label>
+    </div>
+    <div class="tagbar" id="tags" aria-label="Filter by tag" hidden></div>
+    <p class="status" id="archive-status" role="status">Accessing archive…</p>
+    <div class="file-grid" id="files"></div>
+    <noscript><p>Enable JavaScript to read the archive.</p></noscript>
+  </section>
+  <section class="connection-section section" id="connections" aria-labelledby="connections-heading">
+    <div class="section-head"><div><div class="overline">Cross-reference directory</div><h2 id="connections-heading">Follow the signal<span>.</span></h2></div><p class="section-note">Open a file to follow its references. Some records can only be reached from another dossier.</p></div>
+    <div class="connection-grid" id="network"></div>
+    <h3 class="external-heading">Connected worlds</h3>
+    <div class="worlds">
+      <a href="/gemstone-field-distortion-paradox.html"><span class="world-art gemstone" aria-hidden="true"></span><span><small>PROJECT / 01</small><strong>Gemstone Paradox</strong><span>Enter the project ↗</span></span></a>
+      <a href="/starboy.html"><span class="world-art starboy" aria-hidden="true"></span><span><small>STORY WORLD / 02</small><strong>NLX Starboy</strong><span>Enter the story ↗</span></span></a>
+      <a href="/insomnia-world.html"><span class="world-art insomnia" aria-hidden="true"></span><span><small>LOST DIMENSIONS / 03</small><strong>Insomnia</strong><span>Enter the world ↗</span></span></a>
+    </div>
+  </section>
+</main>
+<footer class="footer"><a class="wordmark" href="/sublevel/"><span class="sigil" aria-hidden="true">⟐</span> NS / SUBLEVEL</a><span>Personal theories, research &amp; fiction are identified by type. Unlisted files are public but intentionally absent from the directory.</span><a href="/journal.html">Return to the surface ↑</a></footer>
+<dialog id="dossier" aria-labelledby="dossier-title">
+  <div class="dossier-shell">
+    <div class="dossier-top"><button type="button" id="close-file" class="close-file">← Return to archive</button><span class="dossier-code" id="dossier-code"></span></div>
+    <article id="dossier-content"></article>
+  </div>
+</dialog>
+</body>
+</html>
