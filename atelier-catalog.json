@@ -212,6 +212,491 @@
     }
   },
   {
+    "id": "savard-archive-red-logo",
+    "name": "RED LOGO TEE",
+    "collection": "Vault / Life Force Energy",
+    "price": 195,
+    "description": "Black T-shirt with the original red NATE SAVARD graphic.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-03.webp",
+    "alt": "",
+    "gallery": [
+      "/nls-life-force-red-logo.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-distressed-streetwear",
+    "name": "DISTRESSED STREETWEAR",
+    "collection": "Vault / Life Force Energy",
+    "price": 285,
+    "description": "Distressed black NATE SAVARD tee with white splatter details.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-02.webp",
+    "alt": "",
+    "gallery": [
+      "/nls-life-force-distressed-black.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-blue-venus",
+    "name": "BLUE VENUS FLYTRAP",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Blue washed SAVARD Venus flytrap graphic tee.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-blue-venus-flytrap.webp",
+    "alt": "",
+    "gallery": [
+      "/nls-life-force-blue-venus.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-venus-flytrap",
+    "name": "VENUS FLYTRAP / I",
+    "collection": "Vault / Life Force Energy",
+    "price": 295,
+    "description": "Earth-tone washed tee with Venus flytrap graphics and NS details.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-01.webp",
+    "alt": "",
+    "gallery": [
+      "/ns-envy-07.webp",
+      "/nls-life-force-venus-lookbook.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-earth-tone",
+    "name": "Nate Savard Earth Tone Lookbook",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Earth-tone graphic tee from the original lookbook.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/nls-life-force-earth-tone.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-vintage-racing-ls",
+    "name": "Savard 85 Vintage Racing Long Sleeve",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Two-tone blue and charcoal racing long sleeve with original NATE SAVARD artwork.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/nls-life-force-speedway-85.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-muscle-tee",
+    "name": "MUSCLE TEE",
+    "collection": "Vault",
+    "price": 245,
+    "description": "Distressed sleeveless NATE SAVARD graphic tee.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-04.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-speedway-jersey",
+    "name": "SPEEDWAY JERSEY",
+    "collection": "Vault",
+    "price": 395,
+    "description": "Original blue and black Speedway racing jersey with NATE SAVARD chest lettering.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-05.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-fw25",
+    "name": "FW25 TECHNICAL",
+    "collection": "Vault",
+    "price": 325,
+    "description": "Distressed earth-tone graphic tee from the FW25 archive.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-08.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-alien-graphic",
+    "name": "ALIEN GRAPHIC",
+    "collection": "Vault / Life Force Energy",
+    "price": 275,
+    "description": "Distressed earth-tone alien graphic tee, also shown as the Lost Dimensions archive studies.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-09.webp",
+    "alt": "",
+    "gallery": [
+      "/nls-life-force-lost-dimensions-i.webp",
+      "/nls-life-force-lost-dimensions-ii.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-blue85",
+    "name": "Savard 85 Blue Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Washed blue SAVARD 85 racing-logo tee.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-blue85.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-tealchrome",
+    "name": "NS Teal Chrome Hoodie",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Teal distressed zip hoodie with oversized chrome NS graphic.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-tealchrome.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-psychokinesis",
+    "name": "Psychokinesis Pro Tour Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Distressed black graphic tee with purple and green Psychokinesis Pro Tour artwork.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-psychokinesis.webp",
+    "alt": "",
+    "gallery": [
+      "/ns-envy-11.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-minthood",
+    "name": "Distressed Mint NS Hoodie",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Washed mint zip hoodie with distressed detailing and NS graphics.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-minthood.webp",
+    "alt": "",
+    "gallery": [
+      "/ns-envy-12.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-layered",
+    "name": "Nate Savard Layered Blue Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Distressed blue layered tee with long cream sleeves and original NS graphics.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-layered.webp",
+    "alt": "",
+    "gallery": [
+      "/ns-envy-13.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-racing",
+    "name": "Speedway 85 Racing Jersey",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Blue, black and cream racing jersey with oversized NS monogram.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-drop-racing.webp",
+    "alt": "",
+    "gallery": [
+      "/ns-envy-10.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-archive-08",
+    "name": "Archive Study 08 — Chrome Seam Tee",
+    "collection": "Vault",
+    "price": 0,
+    "description": "Black washed tee with chrome star emblem and long seam graphic.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-envy-17.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-flame-cap",
+    "name": "FLAME DISTRESSED CAP",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Distressed black SAVARD cap with flame embroidery.",
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-hat-flames.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-distressed-caps",
+    "name": "DISTRESSED CAPS / BLACK + BLUE",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Original distressed cap designs in black and blue.",
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "edition": "Archive design",
+    "image": "/ns-hats-distressed.webp",
+    "alt": "",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
     "id": "0108f94d-324d-412b-b276-2acb0d48f86e",
     "name": "Nate Savard - love freak",
     "collection": "Signature Collection",
@@ -373,7 +858,9 @@
     "legacy": true,
     "gallery": [
       "/envy-cross-tee-lookbook.png",
-      "/envy-cross.png"
+      "/envy-cross.png",
+      "/nls-life-force-chrome-cross.webp",
+      "/ns-drop-vneck.webp"
     ]
   },
   {
