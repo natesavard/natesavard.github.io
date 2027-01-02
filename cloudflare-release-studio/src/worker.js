@@ -150,7 +150,7 @@ export default {
     if (r.method === "GET" && a === "status") {
       let [v, q, c] = await Promise.all([
         e.DB.prepare(
-          `SELECT id,name,status FROM studio_visuals WHERE status='ready' ORDER BY created_at DESC`,
+          `SELECT id,name,status FROM studio_visuals WHERE status='ready' ORDER BY (id='c490bc4af4154fe68e4314d63e609c02') DESC, created_at DESC`,
         ).all(),
         e.DB.prepare(
           "SELECT id,title,state,progress,message,created_at,updated_at,renderer_claimed_at,destinations,visibility FROM studio_releases ORDER BY created_at DESC LIMIT 100",
