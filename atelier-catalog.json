@@ -213,10 +213,10 @@
   },
   {
     "id": "savard-archive-red-logo",
-    "name": "RED LOGO TEE",
+    "name": "Nate Savard Red Logo Tee",
     "collection": "Vault / Life Force Energy",
     "price": 195,
-    "description": "Black T-shirt with the original red NATE SAVARD graphic.",
+    "description": "Black T-shirt with the original red NATE SAVARD graphic. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -226,9 +226,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-03.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-red-logo-front.png",
+    "alt": "/atelier-media/floating/restored-red-logo-back.png",
     "gallery": [
+      "/ns-envy-03.webp",
       "/nls-life-force-red-logo.webp"
     ],
     "visible": true,
@@ -236,14 +237,17 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "aliases": [
+      "RED LOGO TEE"
+    ]
   },
   {
     "id": "savard-archive-distressed-streetwear",
-    "name": "DISTRESSED STREETWEAR",
+    "name": "Nate Savard Distressed Black Tee",
     "collection": "Vault / Life Force Energy",
     "price": 285,
-    "description": "Distressed black NATE SAVARD tee with white splatter details.",
+    "description": "Distressed black NATE SAVARD tee with white splatter details. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -253,9 +257,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-02.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-distressed-streetwear-front.png",
+    "alt": "/atelier-media/floating/restored-distressed-streetwear-back.png",
     "gallery": [
+      "/ns-envy-02.webp",
       "/nls-life-force-distressed-black.webp"
     ],
     "visible": true,
@@ -263,14 +268,17 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "aliases": [
+      "DISTRESSED STREETWEAR"
+    ]
   },
   {
     "id": "savard-archive-blue-venus",
-    "name": "BLUE VENUS FLYTRAP",
+    "name": "Savard Blue Venus Flytrap Tee",
     "collection": "Life Force Energy",
     "price": 0,
-    "description": "Blue washed SAVARD Venus flytrap graphic tee.",
+    "description": "Blue washed SAVARD Venus flytrap graphic tee. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -280,9 +288,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-blue-venus-flytrap.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-blue-venus-front.png",
+    "alt": "/atelier-media/floating/restored-blue-venus-back.png",
     "gallery": [
+      "/ns-blue-venus-flytrap.webp",
       "/nls-life-force-blue-venus.webp"
     ],
     "visible": true,
@@ -290,7 +299,10 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "aliases": [
+      "BLUE VENUS FLYTRAP"
+    ]
   },
   {
     "id": "savard-archive-venus-flytrap",
@@ -307,9 +319,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-01.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-venus-flytrap-front.png",
+    "alt": "/atelier-media/floating/restored-venus-flytrap-back.png",
     "gallery": [
+      "/ns-envy-01.webp",
       "/ns-envy-07.webp",
       "/nls-life-force-venus-lookbook.webp"
     ],
@@ -318,14 +331,18 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "aliases": [
+      "VENUS FLYTRAP / II",
+      "Nate Savard Venus Flytrap Lookbook"
+    ]
   },
   {
     "id": "savard-archive-earth-tone",
     "name": "Nate Savard Earth Tone Lookbook",
     "collection": "Life Force Energy",
     "price": 0,
-    "description": "Earth-tone graphic tee from the original lookbook.",
+    "description": "Earth-tone graphic tee from the original lookbook. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -335,9 +352,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/nls-life-force-earth-tone.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-earth-tone-front.png",
+    "alt": "/atelier-media/floating/restored-earth-tone-back.png",
+    "gallery": [
+      "/nls-life-force-earth-tone.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -350,7 +369,7 @@
     "name": "Savard 85 Vintage Racing Long Sleeve",
     "collection": "Life Force Energy",
     "price": 0,
-    "description": "Two-tone blue and charcoal racing long sleeve with original NATE SAVARD artwork.",
+    "description": "Two-tone blue and charcoal racing long sleeve with original NATE SAVARD artwork. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -360,9 +379,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/nls-life-force-speedway-85.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-vintage-racing-ls-front.png",
+    "alt": "/atelier-media/floating/restored-vintage-racing-ls-back.png",
+    "gallery": [
+      "/nls-life-force-speedway-85.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -385,9 +406,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-04.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-muscle-tee-front.png",
+    "alt": "/atelier-media/floating/restored-muscle-tee-back.png",
+    "gallery": [
+      "/ns-envy-04.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -410,9 +433,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-05.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-speedway-jersey-front.png",
+    "alt": "/atelier-media/floating/restored-speedway-jersey-back.png",
+    "gallery": [
+      "/ns-envy-05.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -435,9 +460,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-08.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-fw25-front.png",
+    "alt": "/atelier-media/floating/restored-fw25-back.png",
+    "gallery": [
+      "/ns-envy-08.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -460,9 +487,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-09.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-alien-graphic-front.png",
+    "alt": "/atelier-media/floating/restored-alien-graphic-back.png",
     "gallery": [
+      "/ns-envy-09.webp",
       "/nls-life-force-lost-dimensions-i.webp",
       "/nls-life-force-lost-dimensions-ii.webp"
     ],
@@ -471,14 +499,18 @@
       "home": false,
       "signature": false,
       "vault": false
-    }
+    },
+    "aliases": [
+      "Savard Lost Dimensions Archive I",
+      "Savard Lost Dimensions Archive II"
+    ]
   },
   {
     "id": "savard-archive-blue85",
     "name": "Savard 85 Blue Tee",
     "collection": "Vault",
     "price": 0,
-    "description": "Washed blue SAVARD 85 racing-logo tee.",
+    "description": "Washed blue SAVARD 85 racing-logo tee. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -488,9 +520,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-blue85.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-blue85-front.png",
+    "alt": "/atelier-media/floating/restored-blue85-back.png",
+    "gallery": [
+      "/ns-drop-blue85.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -513,9 +547,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-tealchrome.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-tealchrome-front.png",
+    "alt": "/atelier-media/floating/restored-tealchrome-back.png",
+    "gallery": [
+      "/ns-drop-tealchrome.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -538,9 +574,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-psychokinesis.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-psychokinesis-front.png",
+    "alt": "/atelier-media/floating/restored-psychokinesis-back.png",
     "gallery": [
+      "/ns-drop-psychokinesis.webp",
       "/ns-envy-11.webp"
     ],
     "visible": true,
@@ -565,9 +602,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-minthood.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-minthood-front.png",
+    "alt": "/atelier-media/floating/restored-minthood-back.png",
     "gallery": [
+      "/ns-drop-minthood.webp",
       "/ns-envy-12.webp"
     ],
     "visible": true,
@@ -592,9 +630,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-layered.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-layered-front.png",
+    "alt": "/atelier-media/floating/restored-layered-back.png",
     "gallery": [
+      "/ns-drop-layered.webp",
       "/ns-envy-13.webp"
     ],
     "visible": true,
@@ -619,9 +658,10 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-drop-racing.webp",
-    "alt": "",
+    "image": "/atelier-media/floating/restored-racing-front.png",
+    "alt": "/atelier-media/floating/restored-racing-back.png",
     "gallery": [
+      "/ns-drop-racing.webp",
       "/ns-envy-10.webp"
     ],
     "visible": true,
@@ -636,7 +676,7 @@
     "name": "Archive Study 08 — Chrome Seam Tee",
     "collection": "Vault",
     "price": 0,
-    "description": "Black washed tee with chrome star emblem and long seam graphic.",
+    "description": "Black washed tee with chrome star emblem and long seam graphic. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "XS",
       "S",
@@ -646,9 +686,11 @@
       "XXL"
     ],
     "edition": "Archive design",
-    "image": "/ns-envy-17.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-archive-08-front.png",
+    "alt": "/atelier-media/floating/restored-archive-08-back.png",
+    "gallery": [
+      "/ns-envy-17.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -661,14 +703,16 @@
     "name": "FLAME DISTRESSED CAP",
     "collection": "Life Force Energy",
     "price": 0,
-    "description": "Distressed black SAVARD cap with flame embroidery.",
+    "description": "Distressed black SAVARD cap with flame embroidery. Reverse or unseen front shown as a proposed mockup; original archive imagery follows.",
     "sizes": [
       "ONE SIZE"
     ],
     "edition": "Archive design",
-    "image": "/ns-hat-flames.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-flame-cap-front.png",
+    "alt": "/atelier-media/floating/restored-flame-cap-back.png",
+    "gallery": [
+      "/ns-hat-flames.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
@@ -678,17 +722,41 @@
   },
   {
     "id": "savard-archive-distressed-caps",
-    "name": "DISTRESSED CAPS / BLACK + BLUE",
+    "name": "Distressed Cap — Black",
     "collection": "Life Force Energy",
     "price": 0,
-    "description": "Original distressed cap designs in black and blue.",
+    "description": "Original distressed black NATE SAVARD cap; one of the existing black and blue archive colorways.",
     "sizes": [
       "ONE SIZE"
     ],
     "edition": "Archive design",
-    "image": "/ns-hats-distressed.webp",
-    "alt": "",
-    "gallery": [],
+    "image": "/atelier-media/floating/restored-distressed-black-cap-front.png",
+    "alt": "/atelier-media/floating/restored-distressed-black-cap-back.png",
+    "gallery": [
+      "/ns-hats-distressed.webp"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-archive-distressed-caps-blue",
+    "name": "Distressed Cap — Blue",
+    "collection": "Life Force Energy",
+    "price": 0,
+    "description": "Original distressed blue NATE SAVARD cap; one of the existing black and blue archive colorways.",
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "edition": "Archive design",
+    "image": "/atelier-media/floating/restored-distressed-blue-cap-front.png",
+    "alt": "/atelier-media/floating/restored-distressed-blue-cap-back.png",
+    "gallery": [
+      "/ns-hats-distressed.webp"
+    ],
     "visible": true,
     "placements": {
       "home": false,
