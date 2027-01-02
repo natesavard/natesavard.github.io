@@ -13,8 +13,8 @@
       "XL"
     ],
     "edition": "",
-    "image": "/atelier-media/savard-start-stop-front.png",
-    "alt": "/atelier-media/savard-start-stop-back.png",
+    "image": "/atelier-media/floating/start-stop-front.png",
+    "alt": "/atelier-media/floating/start-stop-back.png",
     "visible": true,
     "placements": {
       "home": false,
@@ -24,6 +24,192 @@
     "gallery": [
       "/atelier-media/savard-start-stop-model.webp"
     ]
+  },
+  {
+    "id": "savard-capsule-globe-ls",
+    "name": "SAVARD Globe Long Sleeve",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Rust-orange washed long-sleeve concept with a faded black globe graphic, circled NS initials and straight SAVARD back print.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/globe-ls-front.png",
+    "alt": "/atelier-media/floating/globe-ls-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-ugly-smile",
+    "name": "SAVARD Ugly Smile Tee",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Bone-wash graphic tee concept with a surreal multi-eye skull, distressed orange text and a restrained SAVARD back mark.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/ugly-smile-front.png",
+    "alt": "/atelier-media/floating/ugly-smile-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-black-zip",
+    "name": "SAVARD Distressed Zip Hoodie",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Washed charcoal zip hoodie concept with distressed NATE SAVARD lettering and painterly splatter details.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/black-zip-front.png",
+    "alt": "/atelier-media/floating/black-zip-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-navy-cap",
+    "name": "NS Navy Monogram Cap",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Washed navy cap concept with cream embroidered NS initials, SAVARD rear lettering, leather strap and metal buckle.",
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/navy-cap-front.png",
+    "alt": "/atelier-media/floating/navy-cap-back.png",
+    "gallery": [
+      "/atelier-media/floating/navy-cap-interior.png"
+    ],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-patch-hood",
+    "name": "SAVARD Camo Patchwork Hoodie",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Distressed charcoal cropped hoodie concept with camo hood, patchwork sleeve, tonal SAVARD and NS details.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/patch-hood-front.png",
+    "alt": "/atelier-media/floating/patch-hood-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-gothic-zip",
+    "name": "SAVARD Thorn Zip Hoodie",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Tonal black zip hoodie concept with spiked SAVARD typography and a thorned NS back graphic.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/gothic-zip-front.png",
+    "alt": "/atelier-media/floating/gothic-zip-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-taupe-cap",
+    "name": "NS Solar Cap",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Taupe cap concept with black solar embroidery, NS initials, SAVARD brim and rear detail.",
+    "sizes": [
+      "ONE SIZE"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/taupe-cap-front.png",
+    "alt": "/atelier-media/floating/taupe-cap-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
+  },
+  {
+    "id": "savard-capsule-blue-varsity",
+    "name": "SAVARD Blue Varsity Hoodie",
+    "collection": "SAVARD CAPSULE",
+    "price": 0,
+    "description": "Washed royal blue pullover concept with cream collegiate SAVARD lettering and small NS back mark.",
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "edition": "Design concept",
+    "image": "/atelier-media/floating/blue-varsity-front.png",
+    "alt": "/atelier-media/floating/blue-varsity-back.png",
+    "gallery": [],
+    "visible": true,
+    "placements": {
+      "home": false,
+      "signature": false,
+      "vault": false
+    }
   },
   {
     "id": "0108f94d-324d-412b-b276-2acb0d48f86e",
@@ -39,14 +225,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-image-1796415638752.png",
-    "alt": "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-alt-1796415652710.jpeg",
+    "image": "/atelier-media/floating/love-freak-front.png",
+    "alt": "/atelier-media/floating/love-freak-back.png",
     "visible": true,
     "placements": {
       "home": true,
       "signature": true,
       "vault": true
-    }
+    },
+    "gallery": [
+      "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-image-1796415638752.png",
+      "/atelier-media/0108f94d-324d-412b-b276-2acb0d48f86e-alt-1796415652710.jpeg"
+    ]
   },
   {
     "id": "2fc4fc24-3383-4090-a23a-44b56304c2b2",
@@ -62,14 +252,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-image-1796415738928.png",
-    "alt": "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-alt-1796415747878.png",
+    "image": "/atelier-media/floating/archive-04-front.png",
+    "alt": "/atelier-media/floating/archive-04-back.png",
     "visible": true,
     "placements": {
       "home": true,
       "signature": true,
       "vault": true
-    }
+    },
+    "gallery": [
+      "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-image-1796415738928.png",
+      "/atelier-media/2fc4fc24-3383-4090-a23a-44b56304c2b2-alt-1796415747878.png"
+    ]
   },
   {
     "id": "f13c0a9a-cab1-4272-8801-bf523e112944",
@@ -85,15 +279,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envy-shirt-legacy-tee.png",
-    "alt": "/",
+    "image": "/atelier-media/floating/legacy-front.png",
+    "alt": "/atelier-media/floating/legacy-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envy-shirt-legacy-tee.png"
+    ]
   },
   {
     "id": "f750eebf-5586-4b42-abfa-38bb2ad4b902",
@@ -109,15 +306,19 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envy-cross-hood-board.png",
-    "alt": "/envy-cross-hood-lookbook.png",
+    "image": "/atelier-media/floating/vicuna-front.png",
+    "alt": "/atelier-media/floating/vicuna-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envy-cross-hood-lookbook.png",
+      "/envy-cross-hood-board.png"
+    ]
   },
   {
     "id": "f3b5fc38-cdba-474f-95c5-305c4bbd9523",
@@ -133,15 +334,19 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envy-cross-tee-board.png",
-    "alt": "/envy-cross-tee-fuck-up-lookbook.png",
+    "image": "/atelier-media/floating/fuck-up-front.png",
+    "alt": "/atelier-media/floating/fuck-up-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envy-cross-tee-fuck-up-lookbook.png",
+      "/envy-cross-tee-board.png"
+    ]
   },
   {
     "id": "743e99e2-94b2-4200-a3d0-82304a38e7d3",
@@ -157,15 +362,19 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envy-cross-tee-lookbook.png",
-    "alt": "/envy-cross.png",
+    "image": "/atelier-media/floating/crossback-front.png",
+    "alt": "/atelier-media/floating/crossback-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envy-cross-tee-lookbook.png",
+      "/envy-cross.png"
+    ]
   },
   {
     "id": "f66a53a1-d7a8-4ebe-9a0f-2cd4a5f3587e",
@@ -303,15 +512,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envy-signature-tee-board.png",
-    "alt": "/",
+    "image": "/atelier-media/floating/legacy-front.png",
+    "alt": "/atelier-media/floating/legacy-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": true,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envy-signature-tee-board.png"
+    ]
   },
   {
     "id": "0c82af44-e5fc-427e-86a3-a8fd6ebd070c",
@@ -351,15 +563,19 @@
       "XL"
     ],
     "edition": "",
-    "image": "/nls-star-85-fs.avif",
-    "alt": "/nls-star-85-fs-hover.avif",
+    "image": "/atelier-media/floating/nls-star-front.png",
+    "alt": "/atelier-media/floating/nls-star-back.png",
     "visible": true,
     "placements": {
       "home": true,
       "signature": false,
       "vault": false
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/nls-star-85-fs.avif",
+      "/nls-star-85-fs-hover.avif"
+    ]
   },
   {
     "id": "24c5b6e3-b80a-4186-b16d-5a3f64bbfc33",
@@ -857,15 +1073,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/envvy%20electro%20magnetic%20anti%20gravity%20tee%20power.png",
-    "alt": "/",
+    "image": "/atelier-media/floating/crossback-front.png",
+    "alt": "/atelier-media/floating/crossback-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/envvy%20electro%20magnetic%20anti%20gravity%20tee%20power.png"
+    ]
   },
   {
     "id": "2b95c4da-c5e2-42b0-b3b8-8a3a067cc31d",
@@ -905,15 +1124,19 @@
       "XL"
     ],
     "edition": "",
-    "image": "/nls-star-85-fs.avif",
-    "alt": "/nls-star-85-fs-hover.avif",
+    "image": "/atelier-media/floating/nls-star-front.png",
+    "alt": "/atelier-media/floating/nls-star-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/nls-star-85-fs.avif",
+      "/nls-star-85-fs-hover.avif"
+    ]
   },
   {
     "id": "c0e77c2b-fa9e-476b-911c-79110750ea6a",
@@ -929,15 +1152,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/assets/lost-dimensions-insomnia-2026-tee.png",
-    "alt": "/",
+    "image": "/atelier-media/floating/lost-dimensions-front.png",
+    "alt": "/atelier-media/floating/lost-dimensions-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/assets/lost-dimensions-insomnia-2026-tee.png"
+    ]
   },
   {
     "id": "48dabf1c-0abd-4b40-a777-f1afd05f0a89",
@@ -953,15 +1179,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/assets/envy-crystal-v-neck-tee.webp",
-    "alt": "/",
+    "image": "/atelier-media/floating/legacy-front.png",
+    "alt": "/atelier-media/floating/legacy-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/assets/envy-crystal-v-neck-tee.webp"
+    ]
   },
   {
     "id": "dca9ad1c-21fb-4f9c-99d1-bc9beac6e68b",
@@ -977,15 +1206,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/assets/chrome-star-distressed-tee.webp",
-    "alt": "/",
+    "image": "/atelier-media/floating/chrome-star-front.png",
+    "alt": "/atelier-media/floating/chrome-star-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/assets/chrome-star-distressed-tee.webp"
+    ]
   },
   {
     "id": "e3d1af19-ebca-4b18-bc4c-edd441cfb173",
@@ -1001,15 +1233,18 @@
       "XL"
     ],
     "edition": "",
-    "image": "/assets/envy-legacy-tee.webp",
-    "alt": "/",
+    "image": "/atelier-media/floating/legacy-front.png",
+    "alt": "/atelier-media/floating/legacy-back.png",
     "visible": true,
     "placements": {
       "home": false,
       "signature": false,
       "vault": true
     },
-    "legacy": true
+    "legacy": true,
+    "gallery": [
+      "/assets/envy-legacy-tee.webp"
+    ]
   },
   {
     "id": "008d63b3-9ffc-4770-8f86-671b021a3751",
