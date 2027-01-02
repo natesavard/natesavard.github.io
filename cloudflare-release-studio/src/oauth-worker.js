@@ -3,7 +3,7 @@ import studio from './worker.js';
 
 const encoder = new TextEncoder();
 const json = (value, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-const defaultDescription = `#Techno #HouseMusic #ElectronicMusic
+const defaultDescription = `#Techno #HouseMusic #ElectronicMusic #dub #dubstep #housemusic2027 #techno2027 #beatport #beatporttop100 #dubstep2027 #natesavard
 
 NATE SAVARD ✠ A journey through the underground — dark, hypnotic techno, house music, dubstep, and downtempo soundscapes built for altered states and late-night sonic exploration.
 
@@ -11,7 +11,7 @@ Otherworldly soundscapes, transformation, altered states, and the spaces between
 Dark • Hypnotic • Psychedelic • Futuristic Electronic Music
 Sonic exploration | Psychedelic frequencies | Underground sound
 
-Fusing Melodic Techno, Hard Techno, Tech House, Afro House, Bass Music, and Downtempo into a continuous underground experience.
+Fusing Melodic Techno, Hard Techno, Tech House, Afro House, Bass Music, Hip-Hop and Downtempo into a continuous underground experience.
 
 ✠ Explore the sound: https://natesavard.com
 
@@ -24,7 +24,7 @@ Blue sapphire dragons • Grand pro tour • Time traveller • Powerful mystic
 NATE SAVARD
 https://natesavard.com
 
-#NateSavard #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic #MelodicTechno #Dubstep #Downtempo #BassMusic #DJSet #RaveCulture #EDM2026 #NewMusic2026`;
+#NateSavard #UndergroundElectronic #PsychedelicElectronic #ExperimentalElectronic #MelodicTechno #Dubstep #Downtempo #BassMusic #DJSet #RaveCulture #EDM2027 #NewMusic2027 #fashion2027 #Top10`;
 
 // Presentation only: injected into the Studio document server-side. The uploader
 // markup, scripts, endpoints, authentication, and storage behavior stay intact.
